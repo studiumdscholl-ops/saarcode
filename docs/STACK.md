@@ -4,7 +4,7 @@
 
 ## Kriterien
 1. Einfach (und kostenlos) zu hosten
-2. In Moodle verlinkbar oder per iframe einbettbar
+2. In Moodle verlinkbar/einbettbar, idealerweise **echte Moodle-Anbindung (LTI 1.3)**
 3. KI-Tutor über eine API anbindbar, Key bleibt auf dem Server
 4. Inhalte als Dateien versioniert (Markdown/JSON in Git)
 5. Gut präsentierbar und später zur Plattform ausbaubar
@@ -23,9 +23,36 @@
 **Ablauf bis M3 ohne Datenbank:** Fortschritt liegt zunächst im Browser
 (`localStorage`). Supabase kommt erst mit M4 dazu – das MVP bleibt so klein wie möglich.
 
-**Moodle:** Die App läuft unter eigener URL; im Kurs als Link-Aktivität oder per
-iframe eingebunden. Kein LTI nötig für das Projekt (LTI wäre später für die
-Plattform-Vision möglich).
+## Moodle-Anbindung (gewünscht)
+Drei Stufen, jede baut auf der vorigen auf:
+
+| Stufe | Was | Aufwand | Voraussetzung |
+|---|---|---|---|
+| 1 | Link-Aktivität im Moodle-Kurs | minimal | keine |
+| 2 | Einbettung per iframe (Textseite/Label) | gering | App erlaubt Einbettung von der Moodle-Domain (`frame-ancestors`) |
+| 3 | **LTI 1.3 (Externes Tool)** | mittel | Tool muss in Moodle registriert werden (Kursverwaltung oder Moodle-Admin der htw saar) |
+
+**Ziel ist Stufe 3, LTI 1.3:**
+- **Single Sign-on:** Studierende starten die App aus Moodle und sind direkt eingeloggt
+  (Name, Rolle Lehrende/Studierende, Kurs-ID kommen aus dem LTI-Launch).
+- **Noten zurück an Moodle** (LTI Assignment and Grade Services): z. B. Ergebnis der
+  Prüfungsvorbereitung oder Kursfortschritt landet im Moodle-Bewertungsbuch.
+- Optional **Deep Linking:** Lehrende wählen in Moodle gezielt ein Kapitel als Aktivität aus.
+
+**Wie es zum Stack passt:** LTI 1.3 ist OIDC + signierte JWTs. Next.js-Server-Routen
+übernehmen die Endpunkte (Login-Initiierung, Launch, JWKS); Bibliotheken wie `ltijs`
+oder eine schlanke eigene Umsetzung mit `jose` sind möglich (wird bei M6 entschieden).
+Plattform-Registrierungen (Moodle-Issuer, Client-ID, Keys) liegen in der Datenbank (Supabase).
+
+**Vision nicht verbauen:** LTI ist nur ein *Adapter*. Die App hat eigene Konten (Supabase Auth);
+ein LTI-Launch verknüpft einen Moodle-Nutzer mit einem WebWerkstatt-Konto. Ohne Moodle
+funktioniert alles weiter, und andere LMS (ILIAS, Canvas) könnten später über denselben
+LTI-Adapter angebunden werden.
+
+**Risiko:** Für LTI muss jemand mit Rechten das Tool im htw-saar-Moodle registrieren.
+Das früh mit Prof. Abawi / der Moodle-Administration klären. Zum Entwickeln und für die
+Demo reicht eine eigene Moodle-Testinstanz (z. B. per Docker) oder die öffentliche
+LTI-Referenzumgebung, falls die Freigabe an der Hochschule dauert.
 
 ## Alternativen
 
@@ -41,4 +68,5 @@ Plattform-Vision möglich).
 - [ ] Framework: Next.js (empfohlen) oder Alternative
 - [ ] Hosting: Vercel (empfohlen)
 - [ ] Backend ab M4: Supabase (empfohlen)
+- [ ] Moodle-Anbindung über LTI 1.3 anstreben (empfohlen; Freigabe an der htw saar klären)
 - [ ] LLM-Anbieter für den Tutor (Kosten: für ein Semester mit kleinem Kurs voraussichtlich wenige Euro)

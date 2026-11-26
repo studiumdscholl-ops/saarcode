@@ -14,7 +14,7 @@ Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten
 | M3 | KI-Tutor | Tutor zum aktuellen Kapitel, serverseitig angebunden | 35 h |
 | M4 | Konten & Level | Login, Fortschritt geräteübergreifend, Level/XP | 35 h |
 | M5 | Gruppen & Chat | Lerngruppen, Gruppen-Chat | 40 h |
-| M6 | Moodle & Präsentation | In Moodle verlinkt/eingebettet, Demo, Folien, Doku | 30 h |
+| M6 | Moodle & Präsentation | LTI-1.3-Anbindung (SSO, Noten), Demo, Folien, Doku | 45 h |
 | | Puffer | Bugs, Feedback, Unvorhergesehenes | 20–40 h |
 
 ---
@@ -27,6 +27,7 @@ Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten
 - [ ] GitHub-Repo unter `studiumdscholl-ops`
 - [ ] Projektgerüst + erstes Deployment („Hello WebWerkstatt“ online)
 - [ ] Design-Tokens mit htw-saar-Moodle-Farben
+- [ ] **Früh klären:** Darf WebWerkstatt als LTI-Tool im htw-saar-Moodle registriert werden? (Prof. Abawi / Moodle-Admin)
 
 ## M1 – MVP (vorführbar)
 Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschritt.
@@ -67,7 +68,11 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [ ] Moderation light (Nachricht löschen, Gruppe verlassen)
 
 ## M6 – Moodle-Integration & Präsentation
-- [ ] Im Moodle-Kurs verlinken (Link-Aktivität) oder per iframe einbetten
+- [ ] Stufe 1/2: im Moodle-Kurs verlinken bzw. per iframe einbetten (geht schon ab M1)
+- [ ] Stufe 3: **LTI 1.3** – Login-Initiierung, Launch, JWKS-Endpunkt
+- [ ] Moodle-Nutzer beim Launch mit WebWerkstatt-Konto verknüpfen (Rolle, Kurs)
+- [ ] Noten/Fortschritt an das Moodle-Bewertungsbuch zurückmelden (AGS)
+- [ ] Test gegen eigene Moodle-Instanz (Docker), dann Registrierung im htw-saar-Moodle
 - [ ] Demo-Konto und Demo-Daten für die Vorführung
 - [ ] Präsentation: Problem → Lösung → Live-Demo → Wie mit KI gebaut wurde → Learnings
 - [ ] Projektdoku (Architektur, Content-Prozess, KI-Einsatz) für die Bewertung

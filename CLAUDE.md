@@ -65,7 +65,9 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
 Eine eigenständige **Lernplattform für Hochschulen**, unabhängig von Moodle, mit mehr
 Modulen und kreativeren Lernformaten. Konsequenzen für heute:
 - Kurse sind **Daten**, keine Sonderfälle im Code (ein dritter Kurs = neuer Ordner).
-- Keine Moodle-spezifische Logik im Kern; Moodle-Anbindung (Link/iframe) bleibt eine dünne Schicht.
+- Keine Moodle-spezifische Logik im Kern. Die Moodle-Anbindung ist ein **Adapter**:
+  Link/iframe, idealerweise **LTI 1.3** (Single Sign-on, Noten zurück an Moodle).
+  Die App hat eigene Konten und funktioniert auch ohne Moodle.
 
 ## Konventionen
 - **Sprache:** Antworten und Doku auf Deutsch; Code, Bezeichner und Kommentare dürfen Englisch sein.
@@ -82,3 +84,4 @@ Modulen und kreativeren Lernformaten. Konsequenzen für heute:
 - [ ] Gruppe: allein oder mit wem?
 - [ ] Exakte Moodle-Farben der htw saar (Hex-Werte oder Screenshot)
 - [ ] GitHub-Repository anlegen
+- [ ] LTI-1.3-Registrierung im htw-saar-Moodle möglich? (Prof. Abawi / Moodle-Admin fragen)
