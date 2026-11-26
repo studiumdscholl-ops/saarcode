@@ -1,49 +1,565 @@
+/* ==========================================================================
+   Design tokens – the only place colors are defined.
+   Modeled on the Moodle look (white navbar, light-gray page, Moodle orange accent).
+   PROVISIONAL: exact htw saar Moodle values still to be confirmed from a screenshot.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-accent: #f98012;        /* Moodle orange: buttons, progress, highlights */
+  --color-accent-hover: #e06f05;
+  --color-accent-text: #a64b00;   /* darker orange for text/links on white (contrast) */
+  --color-accent-soft: #fff3e6;
+
+  --color-text: #1d2125;          /* Moodle body text */
+  --color-text-muted: #6a737b;
+  --color-page: #f5f6f7;
+  --color-surface: #ffffff;
+  --color-border: #dee2e6;
+  --color-navbar: #ffffff;
+
+  --color-success: #357a32;
+  --color-success-soft: #e7f3e6;
+  --color-info-soft: #f0f2f4;
+
+  --color-code-bg: #282c34;
+  --color-code-text: #e6e6e6;
+
+  --radius: 0.5rem;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --page-width: 72rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-
-html {
-  height: 100%;
-}
-
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
-
 body {
-  min-height: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-page);
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
 a {
-  color: inherit;
+  color: var(--color-accent-text);
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-weight: 700;
+}
+h1 {
+  font-size: 1.875rem;
+  margin: 0 0 0.5rem;
+}
+.muted {
+  color: var(--color-text-muted);
+  margin: 0.25rem 0 0;
+}
+.lead {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  max-width: 48rem;
+}
+
+/* ---------- Navbar (Moodle-style) ---------- */
+.navbar {
+  background: var(--color-navbar);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.navbar-inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.brand:hover {
+  color: var(--color-text);
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.375rem;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.navbar-links a {
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 1.05rem 0;
+  border-bottom: 3px solid var(--color-accent);
+}
+
+/* ---------- Page ---------- */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+.footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+.footer-inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+.breadcrumb {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+.breadcrumb a {
+  color: var(--color-text-muted);
+}
+.section-title {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.card-body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+.intro {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+.intro p {
+  margin: 0;
+  max-width: 48rem;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+.course-card h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+.course-card h3 a {
+  color: var(--color-text);
   text-decoration: none;
 }
+.course-card h3 a:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+.course-card-banner {
+  height: 6.5rem;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 12px, transparent 12px 24px),
+    var(--color-accent);
+  color: rgba(255, 255, 255, 0.95);
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.course-card .progress,
+.course-card .badge {
+  margin-top: 1rem;
+}
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-info-soft);
+  color: var(--color-text-muted);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+.course-card .badge {
+  margin-left: 0;
+}
+.badge-draft {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+.badge-approved {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* ---------- Progress ---------- */
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.375rem;
+}
+.progress-percent {
+  font-weight: 700;
+  color: var(--color-text);
+}
+.progress-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-info-soft);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+.button-primary {
+  background: var(--color-accent);
+  color: #1d2125;
+}
+.button-primary:hover {
+  background: var(--color-accent-hover);
+  color: #1d2125;
+}
+.button-secondary {
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Course page ---------- */
+.course-header {
+  margin-bottom: 1rem;
+}
+.mode-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+.mode-tab {
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.mode-tab.is-active {
+  border-bottom-color: var(--color-accent);
+}
+.mode-tab.is-disabled {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+.course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+.chapter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.chapter-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.chapter-item:last-child {
+  border-bottom: none;
+}
+.chapter-item-text {
+  flex: 1;
+  min-width: 0;
+}
+.chapter-link {
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.chapter-link:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+.chapter-number {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+.chapter-duration {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.chapter-check {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
+}
+.chapter-check.is-done {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+.sidebar-card {
+  position: sticky;
+  top: 5rem;
+  margin-top: 3.25rem;
+}
+.sidebar-title {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+.sidebar-card .button {
+  display: block;
+  margin-top: 1rem;
+}
+.continue-done {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+/* ---------- Chapter page ---------- */
+.chapter {
+  max-width: 50rem;
+  margin: 0 auto;
+}
+.chapter-header .chapter-number {
+  margin: 0 0 0.25rem;
+}
+.objectives {
+  background: var(--color-accent-soft);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.objectives h2 {
+  font-size: 0.9375rem;
+  margin: 0 0 0.25rem;
+}
+.objectives ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.prose {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.5rem 2rem 1.5rem;
+}
+.prose h2 {
+  font-size: 1.375rem;
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.prose blockquote {
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  background: var(--color-info-soft);
+  border-left: 4px solid var(--color-text-muted);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.prose blockquote p {
+  margin: 0;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.prose th {
+  background: var(--color-info-soft);
+}
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-info-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}
+.prose pre {
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+.prose pre code {
+  font-family: var(--font-mono);
+}
+.chapter-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.chapter-pager {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+.pager-link {
+  font-weight: 600;
+}
+.pager-next {
+  text-align: right;
+}
+
+/* ---------- Syntax highlighting (highlight.js classes) ---------- */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: #f9a24d;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-selector-class,
+.hljs-selector-id {
+  color: #a8d48a;
+}
+.hljs-number,
+.hljs-literal {
+  color: #e6c07b;
+}
+.hljs-comment {
+  color: #8b949e;
+  font-style: italic;
+}
+.hljs-tag,
+.hljs-name {
+  color: #7fc6d6;
+}
+.hljs-attribute,
+.hljs-property,
+.hljs-title {
+  color: #e5e5a0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 48rem) {
+  .course-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar-card {
+    position: static;
+    margin-top: 0;
+    order: -1;
+  }
+  .prose {
+    padding: 0.25rem 1rem 1rem;
+  }
+  h1 {
+    font-size: 1.5rem;
   }
 }
