@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getChapter, getCourse, getCourses } from "@/lib/content";
 import { Markdown } from "@/components/markdown";
 import { CompleteButton } from "@/components/progress";
+import { getChapterQuiz } from "@/lib/quiz";
 
 export function generateStaticParams() {
   return getCourses().flatMap((c) => c.chapters.map((kapitel) => ({ kurs: c.id, kapitel })));
@@ -29,6 +30,7 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
   const nextId = course.chapters[index + 1];
   const prev = prevId ? getChapter(kurs, prevId) : undefined;
   const next = nextId ? getChapter(kurs, nextId) : undefined;
+  const quiz = getChapterQuiz(kurs, kapitel);
 
   return (
     <article className="chapter">
@@ -60,6 +62,17 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
       <Markdown>{chapter.body}</Markdown>
 
       <footer className="chapter-footer">
+        {quiz && (
+          <aside className="quiz-teaser">
+            <div>
+              <strong>Teste dein Wissen</strong>
+              <p className="muted">{quiz.questions.length} Fragen zu diesem Kapitel, mit sofortiger Rückmeldung.</p>
+            </div>
+            <Link className="button button-ghost" href={`/kurse/${course.id}/${chapter.id}/quiz`}>
+              Quiz starten
+            </Link>
+          </aside>
+        )}
         <CompleteButton courseId={course.id} chapterId={chapter.id} />
         <div className="chapter-pager">
           {prev ? (

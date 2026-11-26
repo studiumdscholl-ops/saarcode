@@ -71,7 +71,7 @@
       "id": "dom-methoden",
       "type": "gap",
       "question": "Ergänze die passenden Methoden.",
-      "text": "Ein Element suchst du mit `document.{{querySelector}}(\"#knopf\")`, auf einen Klick wartest du mit `knopf.{{addEventListener}}(\"click\", …)`.",
+      "text": "Ein Element suchst du mit der Methode {{querySelector|document.querySelector}}, auf einen Klick wartest du mit der Methode {{addEventListener}}.",
       "explanation": "`querySelector` nimmt einen CSS-Selektor, `addEventListener` reagiert auf Ereignisse."
     },
     {

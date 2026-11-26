@@ -1,27 +1,27 @@
+import Link from "next/link";
+
 const MODES = [
-  { id: "lernen", label: "Lernen", available: true },
-  { id: "wiederholen", label: "Wiederholen", available: false },
-  { id: "pruefung", label: "Prüfungsvorbereitung", available: false },
+  { id: "lernen", label: "Lernen", path: "" },
+  { id: "wiederholen", label: "Wiederholen", path: "/wiederholen" },
+  { id: "pruefung", label: "Prüfungsvorbereitung", path: "/pruefung" },
 ] as const;
 
-type ModeId = (typeof MODES)[number]["id"];
+export type ModeId = (typeof MODES)[number]["id"];
 
-/** Learning modes. Only "Lernen" exists in the MVP; the others follow in milestone M2. */
-export function ModeTabs({ active }: { active: ModeId }) {
+/** The three learning modes of a course, as navigation tabs. */
+export function ModeTabs({ courseId, active }: { courseId: string; active: ModeId }) {
   return (
-    <div className="mode-tabs" role="tablist" aria-label="Lernmodus">
+    <nav className="mode-tabs" aria-label="Lernmodus">
       {MODES.map((m) => (
-        <span
+        <Link
           key={m.id}
-          role="tab"
-          aria-selected={m.id === active}
-          aria-disabled={!m.available}
-          className={`mode-tab ${m.id === active ? "is-active" : ""} ${m.available ? "" : "is-disabled"}`}
+          href={`/kurse/${courseId}${m.path}`}
+          aria-current={m.id === active ? "page" : undefined}
+          className={`mode-tab ${m.id === active ? "is-active" : ""}`}
         >
           {m.label}
-          {!m.available && <small> · bald</small>}
-        </span>
+        </Link>
       ))}
-    </div>
+    </nav>
   );
 }

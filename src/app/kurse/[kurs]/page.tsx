@@ -32,7 +32,7 @@ export default async function CoursePage({ params }: PageProps<"/kurse/[kurs]">)
         <p className="lead">{course.description}</p>
       </header>
 
-      <ModeTabs active="lernen" />
+      <ModeTabs courseId={course.id} active="lernen" />
 
       <div className="course-layout">
         <section aria-labelledby="chapters-title">

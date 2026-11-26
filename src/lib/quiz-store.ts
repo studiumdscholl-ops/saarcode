@@ -86,8 +86,8 @@ function course(state: QuizState, courseId: string): CourseQuizState {
 }
 
 /** Due if never seen or the due date has passed. */
-export function isDue(card: Card | undefined, now = new Date()) {
-  return !card || new Date(card.due) <= now;
+export function isDue(card: Card | undefined, now: number) {
+  return !card || new Date(card.due).getTime() <= now;
 }
 
 function addDays(date: Date, days: number) {
