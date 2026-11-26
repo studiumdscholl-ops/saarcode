@@ -1,0 +1,116 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "const-let",
+      "type": "single",
+      "question": "Wann verwendest du `let` statt `const`?",
+      "options": [
+        { "text": "Wenn sich der Wert der Variablen später ändern soll", "correct": true },
+        { "text": "Wenn die Variable eine Zahl enthält" },
+        { "text": "Wenn die Variable nur innerhalb einer Funktion gilt" },
+        { "text": "`let` und `const` sind immer austauschbar." }
+      ],
+      "explanation": "`const` bekommt einmal einen Wert, `let` darf neu zugewiesen werden."
+    },
+    {
+      "id": "ausgabe-if",
+      "type": "code",
+      "question": "Was gibt dieser Code in der Konsole aus?",
+      "code": "let punkte = 5;\npunkte = punkte + 10;\n\nif (punkte >= 10) {\n  console.log(\"Level 1\");\n} else {\n  console.log(\"Weiter so!\");\n}",
+      "language": "js",
+      "options": [
+        { "text": "Level 1", "correct": true },
+        { "text": "Weiter so!" },
+        { "text": "Beides" },
+        { "text": "Einen Fehler, weil `punkte` verändert wird" }
+      ],
+      "explanation": "`punkte` ist am Ende 15, also ist die Bedingung `punkte >= 10` erfüllt."
+    },
+    {
+      "id": "funktion-rueckgabe",
+      "type": "code",
+      "question": "Was liefert der Aufruf `begruessen(\"Alex\")`?",
+      "code": "function begruessen(person) {\n  return `Hallo ${person}!`;\n}",
+      "language": "js",
+      "options": [
+        { "text": "\"Hallo Alex!\"", "correct": true },
+        { "text": "\"Hallo ${person}!\"" },
+        { "text": "\"Hallo person!\"" },
+        { "text": "undefined" }
+      ],
+      "explanation": "In Backtick-Strings (Template Literals) wird `${…}` durch den Wert ersetzt."
+    },
+    {
+      "id": "const-fehler",
+      "type": "code",
+      "question": "Was passiert beim Ausführen?",
+      "code": "const name = \"Alex\";\nname = \"Sam\";",
+      "language": "js",
+      "options": [
+        { "text": "Es gibt einen Fehler, weil eine `const`-Variable nicht neu zugewiesen werden darf.", "correct": true },
+        { "text": "`name` ist danach \"Sam\"." },
+        { "text": "`name` ist danach \"Alex\", die zweite Zeile wird still ignoriert." },
+        { "text": "Es entsteht eine zweite Variable `name`." }
+      ],
+      "explanation": "JavaScript meldet einen TypeError („Assignment to constant variable“). Für veränderliche Werte nimm `let`."
+    },
+    {
+      "id": "dom",
+      "type": "single",
+      "question": "Was ist das DOM?",
+      "options": [
+        { "text": "Die Seite als Baum aus Objekten, den JavaScript lesen und verändern kann", "correct": true },
+        { "text": "Ein Speicher für Daten im Browser" },
+        { "text": "Die Domain einer Webseite" },
+        { "text": "Eine Bibliothek, die man extra installieren muss" }
+      ],
+      "explanation": "DOM = Document Object Model. Der Browser baut es aus dem HTML auf."
+    },
+    {
+      "id": "dom-methoden",
+      "type": "gap",
+      "question": "Ergänze die passenden Methoden.",
+      "text": "Ein Element suchst du mit `document.{{querySelector}}(\"#knopf\")`, auf einen Klick wartest du mit `knopf.{{addEventListener}}(\"click\", …)`.",
+      "explanation": "`querySelector` nimmt einen CSS-Selektor, `addEventListener` reagiert auf Ereignisse."
+    },
+    {
+      "id": "klick-ablauf",
+      "type": "code",
+      "question": "Was steht im Absatz, nachdem man zweimal auf den Button geklickt hat?",
+      "code": "const status = document.querySelector(\"#status\");\nconst knopf = document.querySelector(\"#knopf\");\nlet klicks = 0;\n\nknopf.addEventListener(\"click\", () => {\n  klicks = klicks + 1;\n  status.textContent = `Klicks: ${klicks}`;\n});",
+      "language": "js",
+      "options": [
+        { "text": "Klicks: 2", "correct": true },
+        { "text": "Klicks: 1" },
+        { "text": "Klicks: 0" },
+        { "text": "Klicks: ${klicks}" }
+      ],
+      "explanation": "Jeder Klick erhöht `klicks` um 1 und schreibt den neuen Wert in den Absatz."
+    },
+    {
+      "id": "localstorage",
+      "type": "multiple",
+      "question": "Was stimmt über `localStorage`? Wähle alle passenden aus.",
+      "options": [
+        { "text": "Werte bleiben nach dem Neuladen der Seite erhalten.", "correct": true },
+        { "text": "Gespeichert wird nur in diesem Browser auf diesem Gerät.", "correct": true },
+        { "text": "Werte werden als Text gespeichert.", "correct": true },
+        { "text": "Die Daten sind automatisch auf allen Geräten verfügbar." }
+      ],
+      "explanation": "`localStorage` speichert Strings lokal. Für geräteübergreifende Daten braucht es eine Datenbank."
+    },
+    {
+      "id": "script-defer",
+      "type": "single",
+      "question": "Warum bindet man ein Skript mit `defer` im `<head>` ein?",
+      "options": [
+        { "text": "Es wird erst ausgeführt, wenn das HTML fertig gelesen ist, damit die Elemente schon existieren.", "correct": true },
+        { "text": "Es wird gar nicht ausgeführt, bis man einen Button klickt." },
+        { "text": "Es wird schneller ausgeführt als ohne `defer`." },
+        { "text": "Es wird vor allen anderen Dateien geladen." }
+      ],
+      "explanation": "Ohne `defer` im `<head>` würde `querySelector` Elemente suchen, die noch gar nicht da sind."
+    }
+  ]
+}

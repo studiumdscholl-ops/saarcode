@@ -1,0 +1,107 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "regel-teile",
+      "type": "gap",
+      "question": "Benenne die Teile dieser CSS-Regel: `h1 { color: #333333; }`",
+      "text": "`h1` ist der {{Selektor}}, `color: #333333;` ist eine {{Deklaration}} aus Eigenschaft und Wert.",
+      "explanation": "Selektor = welche Elemente, Deklaration = was mit ihnen passiert."
+    },
+    {
+      "id": "klassen-selektor",
+      "type": "single",
+      "question": "Welcher Selektor trifft alle Elemente mit `class=\"hinweis\"`?",
+      "options": [
+        { "text": "`.hinweis`", "correct": true },
+        { "text": "`#hinweis`" },
+        { "text": "`hinweis`" },
+        { "text": "`*hinweis`" }
+      ],
+      "explanation": "Punkt = Klasse, Raute = ID, ohne Zeichen = Elementname."
+    },
+    {
+      "id": "nav-a",
+      "type": "code",
+      "question": "Welche Elemente trifft diese Regel?",
+      "code": "nav a {\n  text-decoration: none;\n}",
+      "language": "css",
+      "options": [
+        { "text": "Alle Links innerhalb von `nav`", "correct": true },
+        { "text": "Alle `nav`-Elemente und alle Links" },
+        { "text": "Nur das erste `a` auf der Seite" },
+        { "text": "Ein Element mit der Klasse `nav-a`" }
+      ],
+      "explanation": "Ein Leerzeichen zwischen Selektoren bedeutet „innerhalb von“ (Nachfahren-Selektor)."
+    },
+    {
+      "id": "box-modell",
+      "type": "single",
+      "question": "Welche Reihenfolge hat das Box-Modell von **innen nach außen**?",
+      "options": [
+        { "text": "Content → Padding → Border → Margin", "correct": true },
+        { "text": "Content → Margin → Border → Padding" },
+        { "text": "Padding → Content → Margin → Border" },
+        { "text": "Margin → Border → Padding → Content" }
+      ],
+      "explanation": "Innen der Inhalt, dann Innenabstand (Padding), Rahmen (Border) und außen der Außenabstand (Margin)."
+    },
+    {
+      "id": "padding-margin",
+      "type": "gap",
+      "question": "Ergänze die passenden Eigenschaften.",
+      "text": "Den Innenabstand zwischen Inhalt und Rahmen setzt du mit {{padding}}, den Außenabstand zu anderen Elementen mit {{margin}}.",
+      "explanation": "Padding liegt innerhalb des Rahmens, Margin außerhalb."
+    },
+    {
+      "id": "box-sizing",
+      "type": "single",
+      "question": "Was bewirkt `* { box-sizing: border-box; }`?",
+      "options": [
+        { "text": "Padding und Border werden in die angegebene Breite eingerechnet.", "correct": true },
+        { "text": "Alle Elemente bekommen einen Rahmen." },
+        { "text": "Elemente werden nebeneinander angeordnet." },
+        { "text": "Der Außenabstand aller Elemente wird entfernt." }
+      ],
+      "explanation": "Mit `border-box` ist ein Element mit `width: 200px` wirklich 200 px breit, inklusive Padding und Border."
+    },
+    {
+      "id": "flexbox",
+      "type": "code",
+      "question": "Was passiert mit den Karten in `.karten`, wenn der Bildschirm schmal wird?",
+      "code": ".karten {\n  display: flex;\n  gap: 1rem;\n  flex-wrap: wrap;\n}\n.karte {\n  flex: 1 1 250px;\n}",
+      "language": "css",
+      "options": [
+        { "text": "Sie brechen in die nächste Zeile um.", "correct": true },
+        { "text": "Sie werden ausgeblendet." },
+        { "text": "Sie werden immer schmaler, bis der Text nicht mehr passt." },
+        { "text": "Sie liegen übereinander auf derselben Position." }
+      ],
+      "explanation": "`flex-wrap: wrap` erlaubt den Umbruch, `flex: 1 1 250px` hält jede Karte bei etwa 250 px Mindestbreite."
+    },
+    {
+      "id": "variablen",
+      "type": "multiple",
+      "question": "Was stimmt über CSS-Variablen wie `--farbe-akzent`? Wähle alle passenden aus.",
+      "options": [
+        { "text": "Man definiert sie z. B. in `:root`.", "correct": true },
+        { "text": "Man verwendet sie mit `var(--farbe-akzent)`.", "correct": true },
+        { "text": "Eine Farbe lässt sich so an einer Stelle für die ganze Seite ändern.", "correct": true },
+        { "text": "Sie funktionieren nur mit JavaScript." }
+      ],
+      "explanation": "CSS-Variablen sind reines CSS. Auch diese App definiert alle Farben so an einer Stelle."
+    },
+    {
+      "id": "einbinden",
+      "type": "single",
+      "question": "Wie bindest du eine externe CSS-Datei in HTML ein?",
+      "options": [
+        { "text": "`<link rel=\"stylesheet\" href=\"style.css\">` im `<head>`", "correct": true },
+        { "text": "`<script src=\"style.css\"></script>` im `<body>`" },
+        { "text": "`<css>style.css</css>` im `<head>`" },
+        { "text": "`<a href=\"style.css\">` am Seitenende" }
+      ],
+      "explanation": "Stylesheets kommen per `<link rel=\"stylesheet\">` in den Kopf der Seite."
+    }
+  ]
+}
