@@ -307,7 +307,7 @@ function ExamResultView({ exam, courseId, onRestart }: { exam: Exam; courseId: s
 
       <h2 className="section-title">Nach Kapiteln</h2>
       <ul className="chapter-scores card">
-        {[...chapters.entries()].map(([id, c]) => {
+        {[...chapters.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, c]) => {
           const p = Math.round((c.right / c.total) * 100);
           return (
             <li key={id}>
