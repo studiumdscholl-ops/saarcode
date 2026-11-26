@@ -1,0 +1,80 @@
+# ROADMAP – WebWerkstatt
+
+Umfang: **10 ECTS ≈ 250–300 Stunden**. Die Wochenangaben sind relativ und werden
+an die Deadline angepasst, sobald der Präsentationstermin feststeht.
+
+Leitlinie: **Erst ein vorführbares MVP, dann Features in der Reihenfolge ihres
+Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten Version.
+
+| # | Meilenstein | Ergebnis | Aufwand (ca.) |
+|---|-------------|----------|---------------|
+| M0 | Setup | Repo, CLAUDE.md, Stack entschieden, Hosting läuft | 10 h |
+| M1 | **MVP** | 1 Kurs, 3–5 Kapitel, Modus „Lernen“, Fortschritt | 50 h |
+| M2 | Lernmodi & Inhalte | Wiederholen + Prüfung, Lernbuch wächst, Review-Prozess | 60 h |
+| M3 | KI-Tutor | Tutor zum aktuellen Kapitel, serverseitig angebunden | 35 h |
+| M4 | Konten & Level | Login, Fortschritt geräteübergreifend, Level/XP | 35 h |
+| M5 | Gruppen & Chat | Lerngruppen, Gruppen-Chat | 40 h |
+| M6 | Moodle & Präsentation | In Moodle verlinkt/eingebettet, Demo, Folien, Doku | 30 h |
+| | Puffer | Bugs, Feedback, Unvorhergesehenes | 20–40 h |
+
+---
+
+## M0 – Setup
+- [x] Git-Repo, `.gitignore`, `.env.example`
+- [x] `CLAUDE.md` mit Projektkontext
+- [x] `ROADMAP.md`
+- [ ] Stack entscheiden (`docs/STACK.md`)
+- [ ] GitHub-Repo unter `studiumdscholl-ops`
+- [ ] Projektgerüst + erstes Deployment („Hello WebWerkstatt“ online)
+- [ ] Design-Tokens mit htw-saar-Moodle-Farben
+
+## M1 – MVP (vorführbar)
+Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschritt.
+- [ ] Content-Format festlegen (Markdown + Frontmatter, `course.json`) und Loader bauen
+- [ ] Kurs **Web-App-Entwicklung**: 3–5 Grundlagenkapitel (z. B. Wie das Web funktioniert,
+      HTML, CSS, JavaScript-Basics, Erste Web-App mit KI-Tool)
+- [ ] Kursübersicht → Kapitelansicht (Markdown-Rendering, Code-Beispiele mit Highlighting)
+- [ ] Modus **Lernen**: Kapitel durcharbeiten, „Abgeschlossen“ markieren
+- [ ] **Fortschritt** pro Kurs (vorerst lokal im Browser gespeichert)
+- [ ] Responsives Layout im Moodle-Look
+
+## M2 – Lernmodi & Inhalte
+- [ ] Quizformat (`*.quiz.json`): Single/Multiple Choice, Lückentext, Code-Lesen
+- [ ] Modus **Wiederholen**: Fragen zu abgeschlossenen Kapiteln, falsche öfter (einfaches Spaced Repetition)
+- [ ] Modus **Prüfungsvorbereitung**: gemischter Test mit Zeitlimit und Auswertung
+- [ ] Lernbuch Web-App-Entwicklung ausbauen (Ziel: 10–15 Kapitel)
+- [ ] Kurs **Website-Entwicklung** (Ziel: 5–8 Kapitel)
+- [ ] Review-Workflow: Kapitelstatus `draft → review → approved`, Review per Pull Request
+      durch Kommilitonen, Übersicht über den Review-Stand
+
+## M3 – KI-Tutor
+- [ ] Serverseitiger Endpunkt, API-Key nur als Umgebungsvariable
+- [ ] Tutor kennt das aktuelle Kapitel (Kapiteltext als Kontext)
+- [ ] Didaktischer Systemprompt: erklärt und gibt Hinweise statt fertiger Lösungen
+- [ ] Rate-Limit / Kostenschutz
+- [ ] Hinweis zum Umgang mit KI-Antworten (können falsch sein)
+
+## M4 – Konten, Fortschritt & Level
+- [ ] Login (z. B. E-Mail-Magic-Link)
+- [ ] Fortschritt in der Datenbank statt nur im Browser
+- [ ] XP für abgeschlossene Kapitel und Quizze, Level-Stufen, Badges
+- [ ] Datenschutz: minimale Daten, kurze Datenschutzinfo
+
+## M5 – Gruppen & Chat
+- [ ] Gruppen anlegen / per Einladungslink beitreten
+- [ ] Gruppenfortschritt (wer ist wo)
+- [ ] Gruppen-Chat in Echtzeit
+- [ ] Moderation light (Nachricht löschen, Gruppe verlassen)
+
+## M6 – Moodle-Integration & Präsentation
+- [ ] Im Moodle-Kurs verlinken (Link-Aktivität) oder per iframe einbetten
+- [ ] Demo-Konto und Demo-Daten für die Vorführung
+- [ ] Präsentation: Problem → Lösung → Live-Demo → Wie mit KI gebaut wurde → Learnings
+- [ ] Projektdoku (Architektur, Content-Prozess, KI-Einsatz) für die Bewertung
+
+## Bewusst später (Vision „Hochschul-Lernplattform“)
+Weitere Module, kreativere Lernformate, Unabhängigkeit von Moodle, Lehrenden-Ansicht.
+Nicht Teil dieses Projekts – die Architektur hält es aber offen (Kurse sind Daten).
+
+## Gestrichen
+Recht, Mathe 2, Informatik 2 – nicht wieder aufnehmen.
