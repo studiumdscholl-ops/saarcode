@@ -23,21 +23,23 @@ Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten
 - [x] Git-Repo, `.gitignore`, `.env.example`
 - [x] `CLAUDE.md` mit Projektkontext
 - [x] `ROADMAP.md`
-- [ ] Stack entscheiden (`docs/STACK.md`)
+- [x] Stack entscheiden (`docs/STACK.md`)
 - [ ] GitHub-Repo unter `studiumdscholl-ops`
-- [ ] Projektgerüst + erstes Deployment („Hello WebWerkstatt“ online)
+- [x] Projektgerüst (Next.js)
+- [ ] Erstes Deployment („Hello WebWerkstatt“ online)
 - [ ] Design-Tokens mit htw-saar-Moodle-Farben
 - [ ] **Früh klären:** Darf WebWerkstatt als LTI-Tool im htw-saar-Moodle registriert werden? (Prof. Abawi / Moodle-Admin)
 
 ## M1 – MVP (vorführbar)
 Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschritt.
-- [ ] Content-Format festlegen (Markdown + Frontmatter, `course.json`) und Loader bauen
-- [ ] Kurs **Web-App-Entwicklung**: 3–5 Grundlagenkapitel (z. B. Wie das Web funktioniert,
-      HTML, CSS, JavaScript-Basics, Erste Web-App mit KI-Tool)
-- [ ] Kursübersicht → Kapitelansicht (Markdown-Rendering, Code-Beispiele mit Highlighting)
-- [ ] Modus **Lernen**: Kapitel durcharbeiten, „Abgeschlossen“ markieren
-- [ ] **Fortschritt** pro Kurs (vorerst lokal im Browser gespeichert)
-- [ ] Responsives Layout im Moodle-Look
+- [x] Content-Format festlegen (Markdown + Frontmatter, `course.json`) und Loader bauen
+- [x] Kurs **Web-App-Entwicklung**: 5 Grundlagenkapitel als Entwurf (Wie das Web funktioniert,
+      HTML, CSS, JavaScript, Erste Web-App mit KI)
+- [ ] Review der 5 Kapitel durch Dennis/Kommilitonen
+- [x] Kursübersicht → Kapitelansicht (Markdown-Rendering, Code-Beispiele mit Highlighting)
+- [x] Modus **Lernen**: Kapitel durcharbeiten, „Abgeschlossen“ markieren
+- [x] **Fortschritt** pro Kurs (vorerst lokal im Browser gespeichert)
+- [x] Responsives Layout im Moodle-Look
 
 ## M2 – Lernmodi & Inhalte
 - [ ] Quizformat (`*.quiz.json`): Single/Multiple Choice, Lückentext, Code-Lesen

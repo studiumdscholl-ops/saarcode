@@ -33,12 +33,38 @@ Genau **zwei Kurse**, dafür ausführlich:
 
 Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
 
+## Stack (bestätigt am 2026-11-26)
+- **Next.js 16** (App Router, TypeScript, `src/`), gehostet auf **Vercel** (geplant).
+- Diese Next.js-Version weicht von älterem Wissen ab: vor dem Schreiben von Next.js-Code
+  die passende Seite in `node_modules/next/dist/docs/` lesen (siehe `AGENTS.md`).
+- Inhalte: `content/` (Markdown + Frontmatter, `course.json`), geladen in `src/lib/content.ts`.
+- Fortschritt: bis M3 im Browser (`src/lib/progress-store.ts`, localStorage), ab M4 Supabase.
+- Details und Alternativen: [`docs/STACK.md`](docs/STACK.md).
+
+### Befehle
+```bash
+npm install      # Abhängigkeiten
+npm run dev      # Entwicklung auf http://localhost:3000
+npm run build    # Produktions-Build (prüft auch TypeScript)
+npm run lint     # ESLint
+```
+
+### Struktur
+```
+content/                 Lerninhalte (reviewbar, ohne Code)
+src/app/                 Seiten (Kursübersicht, /kurse/[kurs], /kurse/[kurs]/[kapitel])
+src/components/          UI-Bausteine (Fortschritt, Lernmodi, Markdown)
+src/lib/                 Content-Loader, Fortschrittsspeicher
+src/app/globals.css      Design-Tokens (alle Farben) und Styles
+```
+
 ## Design
 - Farben orientieren sich am **Moodle der htw saar**, damit die App optisch zum Kurs passt.
 - **Kein Blau-Lila-Look** (keine generischen Indigo/Violett-Verläufe).
 - Farben ausschließlich als Design-Tokens (CSS-Variablen) an einer Stelle definieren.
-- Die exakten Hex-Werte sind noch offen (siehe „Offene Punkte“) – nicht raten,
-  sondern bei Dennis nachfragen bzw. aus einem Screenshot des Moodle-Kurses übernehmen.
+- Aktuell **vorläufig**: Moodle-Orange `#f98012` als Akzent, weiße Navbar, hellgraue Seite.
+  Die exakten htw-saar-Werte sind noch offen – nicht raten, sondern aus einem Screenshot
+  des Moodle-Kurses übernehmen (nur `:root` in `src/app/globals.css` anpassen).
 
 ## Inhalte (Content)
 - Lerninhalte werden KI-unterstützt erstellt und von Dennis und Kommilitonen **reviewt**.
@@ -46,7 +72,7 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
   (Markdown für Text, JSON für Quizfragen/Metadaten), **eine Datei pro Kapitel**.
 - Inhalte nie in Komponenten hart codieren. Ein Review muss ohne Code-Kenntnis
   möglich sein (Diff einer Markdown-Datei reicht).
-- Geplante Struktur (vorläufig, wird mit dem Stack bestätigt):
+- Struktur (Details in `content/README.md`):
   ```
   content/
     courses/
@@ -54,7 +80,7 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
         course.json            # Titel, Beschreibung, Kapitelreihenfolge
         chapters/
           01-grundlagen.md     # Frontmatter: id, title, level, status (draft|review|approved)
-          01-grundlagen.quiz.json
+          01-grundlagen.quiz.json  # ab M2
       website-entwicklung/
         ...
   ```
@@ -78,7 +104,6 @@ Modulen und kreativeren Lernformaten. Konsequenzen für heute:
 - Der KI-Tutor ruft die LLM-API **nur serverseitig** auf – nie einen Key ins Frontend.
 
 ## Offene Punkte
-- [ ] Tech-Stack bestätigen (Vorschlag: [`docs/STACK.md`](docs/STACK.md))
 - [ ] Vorhandener Prototyp-Code aus dem Claude-Chat übernehmen? (Link/Upload ausstehend)
 - [ ] Deadline / Präsentationstermin
 - [ ] Gruppe: allein oder mit wem?

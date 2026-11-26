@@ -1,6 +1,6 @@
 # Stack-Vorschlag – WebWerkstatt
 
-**Status: Vorschlag, wartet auf Dennis' OK.** Bis dahin wird kein Code-Gerüst angelegt.
+**Status: Von Dennis freigegeben am 2026-11-26.**
 
 ## Kriterien
 1. Einfach (und kostenlos) zu hosten
