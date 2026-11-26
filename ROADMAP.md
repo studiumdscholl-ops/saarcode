@@ -42,9 +42,11 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [x] Responsives Layout im Moodle-Look
 
 ## M2 – Lernmodi & Inhalte
-- [ ] Quizformat (`*.quiz.json`): Single/Multiple Choice, Lückentext, Code-Lesen
-- [ ] Modus **Wiederholen**: Fragen zu abgeschlossenen Kapiteln, falsche öfter (einfaches Spaced Repetition)
-- [ ] Modus **Prüfungsvorbereitung**: gemischter Test mit Zeitlimit und Auswertung
+- [x] Quizformat (`*.quiz.json`): Single/Multiple Choice, Lückentext, Code-Lesen
+- [x] Quizfragen für die 5 Grundlagenkapitel (43 Fragen, Entwurf)
+- [ ] Review der Quizfragen durch Dennis/Kommilitonen
+- [x] Modus **Wiederholen**: Fragen zu abgeschlossenen Kapiteln, falsche öfter (Leitner-Boxen) + Kapitel-Quiz
+- [x] Modus **Prüfungsvorbereitung**: gemischter Test mit Zeitlimit und Auswertung
 - [ ] Lernbuch Web-App-Entwicklung ausbauen (Ziel: 10–15 Kapitel)
 - [ ] Kurs **Website-Entwicklung** (Ziel: 5–8 Kapitel)
 - [ ] Review-Workflow: Kapitelstatus `draft → review → approved`, Review per Pull Request

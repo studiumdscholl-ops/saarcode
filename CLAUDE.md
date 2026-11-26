@@ -38,7 +38,9 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
 - Diese Next.js-Version weicht von älterem Wissen ab: vor dem Schreiben von Next.js-Code
   die passende Seite in `node_modules/next/dist/docs/` lesen (siehe `AGENTS.md`).
 - Inhalte: `content/` (Markdown + Frontmatter, `course.json`), geladen in `src/lib/content.ts`.
-- Fortschritt: bis M3 im Browser (`src/lib/progress-store.ts`, localStorage), ab M4 Supabase.
+- Quizfragen: `*.quiz.json` neben jedem Kapitel, geladen und validiert in `src/lib/quiz.ts`.
+- Fortschritt: bis M3 im Browser (`src/lib/progress-store.ts` für Kapitel, `src/lib/quiz-store.ts`
+  für Quiz-Lernstand und Prüfungsergebnisse, beides localStorage), ab M4 Supabase.
 - Details und Alternativen: [`docs/STACK.md`](docs/STACK.md).
 
 ### Befehle
@@ -52,9 +54,10 @@ npm run lint     # ESLint
 ### Struktur
 ```
 content/                 Lerninhalte (reviewbar, ohne Code)
-src/app/                 Seiten (Kursübersicht, /kurse/[kurs], /kurse/[kurs]/[kapitel])
-src/components/          UI-Bausteine (Fortschritt, Lernmodi, Markdown)
-src/lib/                 Content-Loader, Fortschrittsspeicher
+src/app/                 Seiten (Kursübersicht, /kurse/[kurs], /kurse/[kurs]/[kapitel],
+                         /kurse/[kurs]/[kapitel]/quiz, /kurse/[kurs]/wiederholen, /kurse/[kurs]/pruefung)
+src/components/          UI-Bausteine (Fortschritt, Lernmodi, Markdown, quiz/)
+src/lib/                 Content- und Quiz-Loader, Fortschrittsspeicher
 src/app/globals.css      Design-Tokens (alle Farben) und Styles
 ```
 
@@ -80,7 +83,7 @@ src/app/globals.css      Design-Tokens (alle Farben) und Styles
         course.json            # Titel, Beschreibung, Kapitelreihenfolge
         chapters/
           01-grundlagen.md     # Frontmatter: id, title, level, status (draft|review|approved)
-          01-grundlagen.quiz.json  # ab M2
+          01-grundlagen.quiz.json  # Quizfragen (Format: content/README.md)
       website-entwicklung/
         ...
   ```
