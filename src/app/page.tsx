@@ -1,69 +1,49 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { getChapters, getCourses } from "@/lib/content";
+import { CourseProgress } from "@/components/progress";
 
 export default function Home() {
+  const courses = getCourses();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <section className="intro">
+        <h1>Willkommen in der WebWerkstatt</h1>
+        <p>
+          Lerne, wie Websites und Web-Apps entstehen: <strong>selbst programmiert</strong> und{" "}
+          <strong>mit KI-Tools gebaut</strong>. Jedes Kapitel verbindet beide Wege.
+        </p>
+      </section>
+
+      <h2 className="section-title">Meine Kurse</h2>
+      <div className="course-grid">
+        {courses.map((course) => {
+          const chapters = getChapters(course.id);
+          const available = chapters.length > 0;
+          return (
+            <article key={course.id} className="card course-card">
+              <div className="course-card-banner" aria-hidden="true">
+                <span>{course.order === 1 ? "{ }" : "</>"}</span>
+              </div>
+              <div className="card-body">
+                <h3>
+                  {available ? (
+                    <Link href={`/kurse/${course.id}`}>{course.title}</Link>
+                  ) : (
+                    course.title
+                  )}
+                </h3>
+                <p className="muted">{course.subtitle}</p>
+                {available ? (
+                  <CourseProgress courseId={course.id} chapterIds={chapters.map((c) => c.id)} />
+                ) : (
+                  <span className="badge">In Vorbereitung</span>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </>
   );
 }
