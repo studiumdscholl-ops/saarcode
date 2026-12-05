@@ -27,7 +27,7 @@ Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten
 - [ ] GitHub-Repo unter `studiumdscholl-ops`
 - [x] Projektgerüst (Next.js)
 - [ ] Erstes Deployment („Hello Saarcode“ online)
-- [ ] Design-Tokens mit htw-saar-Moodle-Farben
+- [x] Design-Tokens mit htw-saar-Moodle-Farben, Name Saarcode, Logo (2026-12-05)
 - [ ] **Früh klären:** Darf Saarcode als LTI-Tool im htw-saar-Moodle registriert werden? (Prof. Abawi / Moodle-Admin)
 
 ## M1 – MVP (vorführbar)

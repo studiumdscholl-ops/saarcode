@@ -1,21 +1,13 @@
-/** Saarcode logo mark: "sc" monogram in a seal (design I, chosen 2026-12-05). */
-export function LogoMark({ size = 42 }: { size?: number }) {
+/** Saarcode logo mark: "</>" on tomato red (design 4, chosen 2026-12-05; may change later). */
+export function LogoMark({ size = 38 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="brand-mark">
-      <circle cx="32" cy="32" r="30" fill="var(--color-logo-bg)" stroke="var(--color-logo)" strokeWidth="3" />
-      <circle cx="32" cy="32" r="24" fill="none" stroke="var(--color-logo)" strokeWidth="1" />
-      <text
-        x="32"
-        y="41"
-        textAnchor="middle"
-        fontFamily="Georgia, 'Times New Roman', serif"
-        fontStyle="italic"
-        fontWeight="700"
-        fontSize="26"
-        fill="var(--color-logo)"
-      >
-        sc
-      </text>
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="var(--color-logo)" />
+      <g fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 20 L10 32 L22 44" />
+        <path d="M42 20 L54 32 L42 44" />
+        <path d="M36 16 L28 48" />
+      </g>
     </svg>
   );
 }

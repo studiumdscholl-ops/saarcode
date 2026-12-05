@@ -6,9 +6,8 @@
    ========================================================================== */
 :root {
   /* Logo (own colours, independent of the Moodle palette) */
-  --color-logo: #6b7d2a;          /* olive */
-  --color-logo-text: #3f4a17;     /* dark olive for the wordmark */
-  --color-logo-bg: #f4f1e6;       /* cream */
+  --color-logo: #e63b2e;          /* tomato red */
+  --color-logo-text: #111111;
 
   /* Brand */
   --color-heading: #00434e;       /* petrol: page titles and headings */
@@ -169,11 +168,10 @@ h1 {
   flex: none;
 }
 .brand-name {
-  font-family: Georgia, "Times New Roman", serif;
   font-size: 1.625rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-logo-text);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .navbar-links {
