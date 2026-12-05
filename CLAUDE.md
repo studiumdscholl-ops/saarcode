@@ -1,9 +1,9 @@
-# CLAUDE.md – WebWerkstatt
+# CLAUDE.md – Saarcode
 
 Kontext für alle Claude-Sessions in diesem Repository. Bitte vor jeder Arbeit lesen.
 
 ## Projekt in einem Satz
-**WebWerkstatt** ist eine Lern-Web-App, die zeigt, wie man Websites und Web-Apps
+**Saarcode** (bis 2026-12-05 „WebWerkstatt“; die localStorage-Schlüssel heißen deshalb noch `webwerkstatt.*`) ist eine Lern-Web-App, die zeigt, wie man Websites und Web-Apps
 erstellt – sowohl durch **selbst programmieren** als auch durch **Bauen mit KI-Tools**.
 
 ## Rahmen
@@ -73,7 +73,7 @@ src/app/globals.css      Design-Tokens (alle Farben) und Styles
   Orange-Rot `#e95634` (Deko) bzw. `#d24324` (Buttons, kontraststark mit Weiß),
   Moodle-Blau `#0f6cbf` (Links, aktiver Tab, Fokus).
 - Bausteine: `.rainbow-title`, `.rainbow-box`, `.pill`, `.tile`, `.cta-tile`.
-- htw-saar-Logo nicht kopieren: eigener Schriftzug „WebWerkstatt“ mit `</>`-Marke.
+- htw-saar-Logo nicht kopieren: eigener Schriftzug „Saarcode“ mit `</>`-Marke.
 
 ## Inhalte (Content)
 - Lerninhalte werden KI-unterstützt erstellt und von Dennis und Kommilitonen **reviewt**.

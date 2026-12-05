@@ -1,4 +1,4 @@
-# Stack-Vorschlag – WebWerkstatt
+# Stack-Vorschlag – Saarcode
 
 **Status: Von Dennis freigegeben am 2026-11-26.**
 
@@ -45,7 +45,7 @@ oder eine schlanke eigene Umsetzung mit `jose` sind möglich (wird bei M6 entsch
 Plattform-Registrierungen (Moodle-Issuer, Client-ID, Keys) liegen in der Datenbank (Supabase).
 
 **Vision nicht verbauen:** LTI ist nur ein *Adapter*. Die App hat eigene Konten (Supabase Auth);
-ein LTI-Launch verknüpft einen Moodle-Nutzer mit einem WebWerkstatt-Konto. Ohne Moodle
+ein LTI-Launch verknüpft einen Moodle-Nutzer mit einem Saarcode-Konto. Ohne Moodle
 funktioniert alles weiter, und andere LMS (ILIAS, Canvas) könnten später über denselben
 LTI-Adapter angebunden werden.
 

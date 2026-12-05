@@ -1,4 +1,4 @@
-# ROADMAP – WebWerkstatt
+# ROADMAP – Saarcode
 
 Umfang: **10 ECTS ≈ 250–300 Stunden**. Die Wochenangaben sind relativ und werden
 an die Deadline angepasst, sobald der Präsentationstermin feststeht.
@@ -26,9 +26,9 @@ Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten
 - [x] Stack entscheiden (`docs/STACK.md`)
 - [ ] GitHub-Repo unter `studiumdscholl-ops`
 - [x] Projektgerüst (Next.js)
-- [ ] Erstes Deployment („Hello WebWerkstatt“ online)
+- [ ] Erstes Deployment („Hello Saarcode“ online)
 - [ ] Design-Tokens mit htw-saar-Moodle-Farben
-- [ ] **Früh klären:** Darf WebWerkstatt als LTI-Tool im htw-saar-Moodle registriert werden? (Prof. Abawi / Moodle-Admin)
+- [ ] **Früh klären:** Darf Saarcode als LTI-Tool im htw-saar-Moodle registriert werden? (Prof. Abawi / Moodle-Admin)
 
 ## M1 – MVP (vorführbar)
 Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschritt.
@@ -74,7 +74,7 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 ## M6 – Moodle-Integration & Präsentation
 - [ ] Stufe 1/2: im Moodle-Kurs verlinken bzw. per iframe einbetten (geht schon ab M1)
 - [ ] Stufe 3: **LTI 1.3** – Login-Initiierung, Launch, JWKS-Endpunkt
-- [ ] Moodle-Nutzer beim Launch mit WebWerkstatt-Konto verknüpfen (Rolle, Kurs)
+- [ ] Moodle-Nutzer beim Launch mit Saarcode-Konto verknüpfen (Rolle, Kurs)
 - [ ] Noten/Fortschritt an das Moodle-Bewertungsbuch zurückmelden (AGS)
 - [ ] Test gegen eigene Moodle-Instanz (Docker), dann Registrierung im htw-saar-Moodle
 - [ ] Demo-Konto und Demo-Daten für die Vorführung

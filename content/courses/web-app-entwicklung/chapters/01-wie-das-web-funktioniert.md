@@ -50,7 +50,7 @@ Alles, was du im Browser siehst, besteht aus diesen drei Bausteinen. Auch Seiten
 Die Grenze ist fließend, aber eine Faustregel hilft:
 
 - Eine **Website** zeigt vor allem Inhalte. Alle Besucher sehen ungefähr dasselbe. Beispiel: die Seite eines Restaurants.
-- Eine **Web-App** reagiert auf dich. Du meldest dich an, speicherst Daten, die App verändert sich durch deine Eingaben. Beispiele: Moodle, Online-Banking, diese WebWerkstatt.
+- Eine **Web-App** reagiert auf dich. Du meldest dich an, speicherst Daten, die App verändert sich durch deine Eingaben. Beispiele: Moodle, Online-Banking, diese App hier (Saarcode).
 
 Web-Apps brauchen deshalb oft zusätzlich ein **Backend**: einen Server mit eigener Logik und meist eine **Datenbank**.
 

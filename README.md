@@ -1,4 +1,4 @@
-# WebWerkstatt
+# Saarcode
 
 Lern-Web-App zur Website- und Web-App-Entwicklung – selbst programmieren und mit KI-Tools bauen.
 WINF-Projekt an der htw saar.

@@ -34,7 +34,7 @@ export default function Home() {
 
   return (
     <>
-      <h1 className="rainbow-title">Willkommen in der WebWerkstatt!</h1>
+      <h1 className="rainbow-title">Willkommen bei Saarcode!</h1>
 
       <div className="tile-grid">
         {courses.map((course) => {
@@ -67,7 +67,7 @@ export default function Home() {
 
       <section className="home-panel" aria-labelledby="intro-title">
         <div className="rainbow-box intro">
-          <h2 id="intro-title">So lernst du in der WebWerkstatt</h2>
+          <h2 id="intro-title">So lernst du bei Saarcode</h2>
           <p>
             Lerne, wie Websites und Web-Apps entstehen: <strong>selbst programmiert</strong> und{" "}
             <strong>mit KI-Tools gebaut</strong>. Jedes Kapitel verbindet beide Wege. Dein Fortschritt

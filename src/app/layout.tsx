@@ -5,7 +5,7 @@ import { getCourses } from "@/lib/content";
 import { NavLinks } from "@/components/nav-links";
 
 export const metadata: Metadata = {
-  title: { default: "WebWerkstatt", template: "%s · WebWerkstatt" },
+  title: { default: "Saarcode", template: "%s · Saarcode" },
   description:
     "Lern-Web-App: Websites und Web-Apps selbst programmieren und mit KI-Tools bauen. WINF-Projekt an der htw saar.",
 };
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 &lt;/&gt;
               </span>
               <span className="brand-name">
-                Web<span>Werkstatt</span>
+                Saar<span>code</span>
               </span>
             </Link>
             <NavLinks items={navItems} />
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="page">{children}</main>
         <footer className="footer">
           <div className="footer-inner">
-            WebWerkstatt · Wirtschaftsinformatik-Projekt an der htw saar · Inhalte im Review
+            Saarcode · Wirtschaftsinformatik-Projekt an der htw saar · Inhalte im Review
           </div>
         </footer>
       </body>
