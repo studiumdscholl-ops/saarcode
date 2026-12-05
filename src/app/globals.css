@@ -720,10 +720,13 @@ button:disabled {
   background: var(--color-success);
   border-color: var(--color-success);
 }
+.sidebar-card::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--gradient-rainbow);
+}
 .sidebar-card {
-  border-top: 4px solid transparent;
-  border-image: var(--gradient-rainbow) 1;
-  border-image-slice: 1 0 0 0;
   position: sticky;
   top: 5rem;
   margin-top: 3.25rem;

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { getCourses } from "@/lib/content";
+import { NavLinks } from "@/components/nav-links";
 
 export const metadata: Metadata = {
   title: { default: "WebWerkstatt", template: "%s · WebWerkstatt" },
@@ -9,6 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const navItems = [
+    { href: "/", label: "Startseite" },
+    ...getCourses().map((c) => ({ href: `/kurse/${c.id}`, label: c.title })),
+  ];
+
   return (
     <html lang="de">
       <body>
@@ -18,11 +25,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="brand-mark" aria-hidden="true">
                 &lt;/&gt;
               </span>
-              <span className="brand-name">WebWerkstatt</span>
+              <span className="brand-name">
+                Web<span>Werkstatt</span>
+              </span>
             </Link>
-            <nav className="navbar-links" aria-label="Hauptnavigation">
-              <Link href="/">Meine Kurse</Link>
-            </nav>
+            <NavLinks items={navItems} />
           </div>
         </header>
         <main className="page">{children}</main>
