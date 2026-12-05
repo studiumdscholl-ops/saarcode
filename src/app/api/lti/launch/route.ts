@@ -1,0 +1,109 @@
+import { cookies } from "next/headers";
+import { createRemoteJWKSet, jwtVerify, type JWTPayload } from "jose";
+import { appUrl, cookieSecurity, getPlatform } from "@/lib/lti/config";
+import { ltiError } from "@/lib/lti/errors";
+import { getCourses } from "@/lib/content";
+import { readState, signSession, SESSION_COOKIE, SESSION_MAX_AGE, type SaarcodeSession } from "@/lib/session";
+
+/**
+ * LTI 1.3, Schritt 2: Launch („Tool-URL“ / „Redirection URI“ in Moodle).
+ * Moodle schickt per Formular-POST ein signiertes id_token. Wir prüfen Signatur, Aussteller,
+ * Empfänger, nonce und state, legen die Saarcode-Session an und leiten in die App weiter.
+ */
+const C = "https://purl.imsglobal.org/spec/lti/claim/";
+const AGS = "https://purl.imsglobal.org/spec/lti-ags/claim/endpoint";
+
+const jwksCache = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
+function platformKeys(url: string) {
+  let set = jwksCache.get(url);
+  if (!set) {
+    set = createRemoteJWKSet(new URL(url));
+    jwksCache.set(url, set);
+  }
+  return set;
+}
+
+export async function POST(request: Request) {
+  const platform = getPlatform();
+  if (!platform) return ltiError("Saarcode ist noch nicht mit einem Moodle verbunden.", 500);
+
+  const form = await request.formData();
+  const idToken = form.get("id_token");
+  const state = form.get("state");
+  if (typeof idToken !== "string" || typeof state !== "string") {
+    return ltiError(form.get("error_description")?.toString() ?? "id_token oder state fehlt.");
+  }
+
+  const jar = await cookies();
+  const stateCookie = `saarcode_lti_${state}`;
+  const saved = await readState(jar.get(stateCookie)?.value);
+  if (!saved || saved.state !== state) {
+    return ltiError("Sitzung abgelaufen oder Cookies blockiert (state passt nicht). Tipp: In Moodle „In neuem Fenster öffnen“ wählen.");
+  }
+
+  let claims: JWTPayload & Record<string, unknown>;
+  try {
+    const { payload } = await jwtVerify(idToken, platformKeys(platform.jwksUrl), {
+      issuer: platform.issuer,
+      audience: platform.clientId,
+      algorithms: ["RS256", "RS384", "RS512", "ES256"],
+    });
+    claims = payload as typeof claims;
+  } catch (e) {
+    return ltiError(`Token aus Moodle ungültig: ${(e as Error).message}`);
+  }
+
+  if (claims.nonce !== saved.nonce) return ltiError("nonce passt nicht.");
+  if (Array.isArray(claims.aud) && claims.aud.length > 1 && claims.azp !== platform.clientId) {
+    return ltiError("azp passt nicht.");
+  }
+  if (claims[`${C}version`] !== "1.3.0") return ltiError("Nur LTI 1.3 wird unterstützt.");
+  if (claims[`${C}message_type`] !== "LtiResourceLinkRequest") {
+    return ltiError(`Nachrichtentyp ${String(claims[`${C}message_type`])} wird noch nicht unterstützt.`);
+  }
+  const deploymentId = claims[`${C}deployment_id`];
+  if (platform.deploymentId && deploymentId !== platform.deploymentId) return ltiError("Unbekannte Bereitstellung (deployment_id).");
+  if (typeof claims.sub !== "string" || !claims.sub) return ltiError("Anonyme Starts werden nicht unterstützt (sub fehlt).");
+
+  const roles = (claims[`${C}roles`] as string[] | undefined) ?? [];
+  const isTeacher = roles.some((r) => /membership#(Instructor|ContentDeveloper)|institution#Administrator|system#Administrator/.test(r));
+  const context = claims[`${C}context`] as { id?: string; title?: string } | undefined;
+  const ags = claims[AGS] as { lineitem?: string } | undefined;
+  const name =
+    (claims.name as string | undefined) ??
+    [claims.given_name, claims.family_name].filter(Boolean).join(" ") ??
+    "Moodle-Nutzer";
+
+  // Custom-Parameter der Moodle-Aktivität (siehe unten und docs/MOODLE.md)
+  const custom = claims[`${C}custom`] as Record<string, string> | undefined;
+  const kursId = getCourses().find((c) => c.id === custom?.kurs)?.id;
+  const session: SaarcodeSession = {
+    sub: claims.sub,
+    iss: platform.issuer,
+    name: name || "Moodle-Nutzer",
+    role: isTeacher ? "lehrende" : "studierende",
+    ...(context?.id ? { course: { id: context.id, title: context.title } } : {}),
+    ...(kursId ? { kurs: kursId } : {}),
+    ...(ags?.lineitem ? { lineitem: ags.lineitem } : {}),
+  };
+
+  jar.delete({ name: stateCookie, path: "/api/lti" });
+  jar.set(SESSION_COOKIE, await signSession(session), {
+    httpOnly: true,
+    path: "/",
+    maxAge: SESSION_MAX_AGE,
+    ...cookieSecurity(),
+  });
+
+  // Ziel bestimmen. Custom-Parameter in der Moodle-Aktivität:
+  //   kurs=web-app-entwicklung   → ordnet diesen Moodle-Kurs einem Saarcode-Kurs zu (mehrere Module möglich)
+  //   pfad=/kurse/web-app-entwicklung/02-html-grundlagen → springt direkt auf eine Seite
+  const path = custom?.pfad ?? custom?.path;
+  const target =
+    typeof path === "string" && path.startsWith("/") && !path.startsWith("//")
+      ? path
+      : kursId
+        ? `/kurse/${kursId}`
+        : "/";
+  return Response.redirect(new URL(target, appUrl()).toString(), 303);
+}

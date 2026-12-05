@@ -41,8 +41,13 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
   die passende Seite in `node_modules/next/dist/docs/` lesen (siehe `AGENTS.md`).
 - Inhalte: `content/` (Markdown + Frontmatter, `course.json`), geladen in `src/lib/content.ts`.
 - Quizfragen: `*.quiz.json` neben jedem Kapitel, geladen und validiert in `src/lib/quiz.ts`.
-- Fortschritt: bis M3 im Browser (`src/lib/progress-store.ts` für Kapitel, `src/lib/quiz-store.ts`
-  für Quiz-Lernstand und Prüfungsergebnisse, beides localStorage), ab M4 Supabase.
+- **Moodle-Anbindung (LTI 1.3, Pflicht seit 2026-12-05):** eigene Umsetzung mit `jose` in
+  `src/app/api/lti/{login,launch,jwks}` und `src/lib/lti/`; Session als signiertes Cookie
+  (`src/lib/session.ts`), Plattform-Registrierung in `.env`. Moodle-Kurs → Saarcode-Kurs über
+  Custom-Parameter `kurs`. Test-Moodle: `moodle-dev/`, Anleitung: [`docs/MOODLE.md`](docs/MOODLE.md).
+  Ohne Moodle bleibt ein Demo-Zugang. Test: `npm run lti:test`.
+- Fortschritt: vorerst im Browser (`src/lib/progress-store.ts` für Kapitel, `src/lib/quiz-store.ts`
+  für Quiz-Lernstand und Prüfungsergebnisse, beides localStorage), ab M5 Supabase.
 - Details und Alternativen: [`docs/STACK.md`](docs/STACK.md).
 
 ### Befehle
@@ -51,6 +56,8 @@ npm install      # Abhängigkeiten
 npm run dev      # Entwicklung auf http://localhost:3000
 npm run build    # Produktions-Build (prüft auch TypeScript)
 npm run lint     # ESLint
+npm run lti:keys # Schlüssel/Secret für LTI und Session erzeugen (→ .env)
+npm run lti:test # LTI-Launch gegen simulierte Plattform testen
 ```
 
 ### Struktur
@@ -116,4 +123,4 @@ Modulen und kreativeren Lernformaten. Konsequenzen für heute:
 - [ ] Gruppe: allein oder mit wem?
 - [x] Moodle-Farben der htw saar (aus Screenshot übernommen, 2026-12-05)
 - [ ] GitHub-Repository anlegen
-- [ ] LTI-1.3-Registrierung im htw-saar-Moodle möglich? (Prof. Abawi / Moodle-Admin fragen)
+- [ ] LTI-1.3-Registrierung im htw-saar-Moodle möglich? (Prof. Abawi / Moodle-Admin fragen) – bis dahin Test-Moodle (`moodle-dev/`)

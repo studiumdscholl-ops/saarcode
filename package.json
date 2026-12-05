@@ -6,10 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lti:keys": "node scripts/lti-keygen.mjs",
+    "lti:test": "node scripts/lti-mock-platform.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
+    "jose": "^6.2.19",
     "lowlight": "^3.3.0",
     "next": "16.4.6",
     "react": "19.3.0",

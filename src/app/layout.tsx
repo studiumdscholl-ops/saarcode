@@ -4,6 +4,7 @@ import "./globals.css";
 import { getCourses } from "@/lib/content";
 import { NavLinks } from "@/components/nav-links";
 import { LogoMark } from "@/components/logo";
+import { SessionBadge } from "@/components/session-badge";
 
 export const metadata: Metadata = {
   title: { default: "Saarcode", template: "%s · Saarcode" },
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="brand-name">Saarcode</span>
             </Link>
             <NavLinks items={navItems} />
+            <SessionBadge />
           </div>
         </header>
         <main className="page">{children}</main>
