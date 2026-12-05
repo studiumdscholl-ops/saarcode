@@ -62,12 +62,16 @@ src/app/globals.css      Design-Tokens (alle Farben) und Styles
 ```
 
 ## Design
-- Farben orientieren sich am **Moodle der htw saar**, damit die App optisch zum Kurs passt.
-- **Kein Blau-Lila-Look** (keine generischen Indigo/Violett-Verläufe).
-- Farben ausschließlich als Design-Tokens (CSS-Variablen) an einer Stelle definieren.
-- Aktuell **vorläufig**: Moodle-Orange `#f98012` als Akzent, weiße Navbar, hellgraue Seite.
-  Die exakten htw-saar-Werte sind noch offen – nicht raten, sondern aus einem Screenshot
-  des Moodle-Kurses übernehmen (nur `:root` in `src/app/globals.css` anpassen).
+- Look des **htw-saar-Moodle** (Vorlage: Screenshot der Moodle-Startseite, 2026-12-05).
+- **Kein Blau-Lila-Look** (keine generischen Indigo/Violett-Verläufe). Der Regenbogen-Verlauf
+  ist der htw-saar-Akzent und wird nur als Linie/Rahmen eingesetzt, nie als Flächenhintergrund.
+- Farben ausschließlich als Design-Tokens in `:root` von `src/app/globals.css`:
+  Petrol `#00434e` (Überschriften), Regenbogen `#f7a824 → #ed5d67 → #a455a6 → #109ee1 → #8ac358`
+  (Linie unter Titeln, Rahmen von Info-Boxen, Pill-Labels, Fortschrittsbalken),
+  Orange-Rot `#e95634` (Deko) bzw. `#d24324` (Buttons, kontraststark mit Weiß),
+  Moodle-Blau `#0f6cbf` (Links, aktiver Tab, Fokus).
+- Bausteine: `.rainbow-title`, `.rainbow-box`, `.pill`, `.tile`, `.cta-tile`.
+- htw-saar-Logo nicht kopieren: eigener Schriftzug „WebWerkstatt“ mit `</>`-Marke.
 
 ## Inhalte (Content)
 - Lerninhalte werden KI-unterstützt erstellt und von Dennis und Kommilitonen **reviewt**.
@@ -110,6 +114,6 @@ Modulen und kreativeren Lernformaten. Konsequenzen für heute:
 - [ ] Vorhandener Prototyp-Code aus dem Claude-Chat übernehmen? (Link/Upload ausstehend)
 - [ ] Deadline / Präsentationstermin
 - [ ] Gruppe: allein oder mit wem?
-- [ ] Exakte Moodle-Farben der htw saar (Hex-Werte oder Screenshot)
+- [x] Moodle-Farben der htw saar (aus Screenshot übernommen, 2026-12-05)
 - [ ] GitHub-Repository anlegen
 - [ ] LTI-1.3-Registrierung im htw-saar-Moodle möglich? (Prof. Abawi / Moodle-Admin fragen)

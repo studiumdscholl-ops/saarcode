@@ -28,7 +28,7 @@ export default async function ChapterQuizPage({ params }: PageProps<"/kurse/[kur
   return (
     <div className="chapter">
       <nav className="breadcrumb" aria-label="Brotkrumen">
-        <Link href="/">Meine Kurse</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link> /{" "}
+        <Link href="/">Startseite</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link> /{" "}
         <Link href={`/kurse/${course.id}/${chapter.id}`}>Kapitel {chapter.number}</Link> / <span>Quiz</span>
       </nav>
       <header className="chapter-header">

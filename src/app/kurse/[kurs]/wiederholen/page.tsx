@@ -24,7 +24,7 @@ export default async function ReviewPage({ params }: PageProps<"/kurse/[kurs]/wi
   return (
     <>
       <nav className="breadcrumb" aria-label="Brotkrumen">
-        <Link href="/">Meine Kurse</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link> /{" "}
+        <Link href="/">Startseite</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link> /{" "}
         <span>Wiederholen</span>
       </nav>
       <header className="course-header">

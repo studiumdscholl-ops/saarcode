@@ -24,7 +24,7 @@ export default async function ExamPage({ params }: PageProps<"/kurse/[kurs]/prue
   return (
     <>
       <nav className="breadcrumb" aria-label="Brotkrumen">
-        <Link href="/">Meine Kurse</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link> /{" "}
+        <Link href="/">Startseite</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link> /{" "}
         <span>Prüfungsvorbereitung</span>
       </nav>
       <header className="course-header">

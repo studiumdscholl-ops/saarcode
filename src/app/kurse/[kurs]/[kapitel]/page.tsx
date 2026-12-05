@@ -35,7 +35,7 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
   return (
     <article className="chapter">
       <nav className="breadcrumb" aria-label="Brotkrumen">
-        <Link href="/">Meine Kurse</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link>{" "}
+        <Link href="/">Startseite</Link> / <Link href={`/kurse/${course.id}`}>{course.title}</Link>{" "}
         / <span>Kapitel {chapter.number}</span>
       </nav>
 

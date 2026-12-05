@@ -356,6 +356,17 @@ h1 {
   gap: 2rem;
   align-items: center;
 }
+.course-row h3 {
+  font-size: 1.125rem;
+  margin: 0;
+}
+.course-row h3 a {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+.course-row h3 a:hover {
+  text-decoration: underline;
+}
 .course-row p {
   margin: 0.25rem 0 0.75rem;
 }
@@ -1306,6 +1317,28 @@ button:disabled {
   }
   .rainbow-box {
     padding: 1rem;
+  }
+  .home-panel {
+    padding: 0;
+    border: none;
+  }
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .tile .art {
+    height: 7rem;
+  }
+  .tile .pill {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    bottom: 0.5rem;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .art-big {
+    font-size: 2rem;
   }
   .course-layout {
     grid-template-columns: 1fr;
