@@ -16,10 +16,12 @@ erstellt – sowohl durch **selbst programmieren** als auch durch **Bauen mit KI
 - Verantwortlich: Dennis (Repo-Owner `studiumdscholl-ops`).
 
 ## Umfang (bewusst eng)
-Genau **zwei Kurse**, dafür ausführlich:
-1. **Website-Entwicklung**
-2. **Web-App-Entwicklung** – der Kern, aufgebaut als komplettes **Lernbuch**, das bei
-   den Grundlagen anfängt.
+Aktuell **ein Kurs**, dafür ausführlich:
+- **Web-App-Entwicklung** – der Kern, aufgebaut als komplettes **Lernbuch**, das bei
+  den Grundlagen anfängt.
+
+> ⏸ **Website-Entwicklung** ist seit 2026-12-05 vorerst aus der App entfernt (Wunsch von Dennis).
+> Die alte `course.json` liegt in der Git-Historie; zurückholen = Ordner wieder anlegen.
 
 > ⛔ **Gestrichen und nicht wieder einbauen:** Recht, Mathe 2, Informatik 2 –
 > auch nicht als Platzhalter, Beispieldaten oder Menüpunkte.
@@ -88,8 +90,6 @@ src/app/globals.css      Design-Tokens (alle Farben) und Styles
         chapters/
           01-grundlagen.md     # Frontmatter: id, title, level, status (draft|review|approved)
           01-grundlagen.quiz.json  # Quizfragen (Format: content/README.md)
-      website-entwicklung/
-        ...
   ```
 - Jede Kapiteldatei trägt einen `status` (`draft` → `review` → `approved`), damit
   der Review-Stand sichtbar ist.

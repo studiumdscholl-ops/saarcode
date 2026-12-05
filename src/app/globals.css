@@ -264,7 +264,7 @@ h1 {
 /* ---------- Start page ---------- */
 .tile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1.5rem;
 }
 .tile {
@@ -1328,6 +1328,9 @@ button:disabled {
   }
   .tile .art {
     height: 7rem;
+  }
+  .tile:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
   }
   .tile .pill {
     font-size: 0.75rem;

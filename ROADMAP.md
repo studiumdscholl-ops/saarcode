@@ -48,7 +48,7 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [x] Modus **Wiederholen**: Fragen zu abgeschlossenen Kapiteln, falsche öfter (Leitner-Boxen) + Kapitel-Quiz
 - [x] Modus **Prüfungsvorbereitung**: gemischter Test mit Zeitlimit und Auswertung
 - [ ] Lernbuch Web-App-Entwicklung ausbauen (Ziel: 10–15 Kapitel)
-- [ ] Kurs **Website-Entwicklung** (Ziel: 5–8 Kapitel)
+- [ ] ⏸ Kurs **Website-Entwicklung** (vorerst entfernt, 2026-12-05)
 - [ ] Review-Workflow: Kapitelstatus `draft → review → approved`, Review per Pull Request
       durch Kommilitonen, Übersicht über den Review-Stand
 
