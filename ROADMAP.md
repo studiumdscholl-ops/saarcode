@@ -11,6 +11,22 @@ Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten
 | M0 | Setup | Repo, CLAUDE.md, Stack entschieden, Hosting läuft | 10 h |
 | M1 | **MVP** | 1 Kurs, 3–5 Kapitel, Modus „Lernen“, Fortschritt | 50 h |
 | M2 | Lernmodi & Inhalte | Wiederholen + Prüfung, Lernbuch wächst, Review-Prozess | 60 h |
+| M3 | **Moodle (LTI 1.3)** | Start aus Moodle mit Single Sign-on, Test-Moodle per Docker, später Noten (AGS) | 40 h |
+| M4 | KI-Tutor | Tutor zum aktuellen Kapitel, serverseitig angebunden | 35 h |
+| M5 | Fortschritt & Level | Fortschritt in der Datenbank (Moodle-Nutzer), Level/XP | 25 h |
+| M6 | Gruppen & Chat | Lerngruppen, Gruppen-Chat | 40 h |
+| M7 | Präsentation | Registrierung im htw-saar-Moodle, Demo, Folien, Doku | 25 h |
+| | Puffer | Bugs, Feedback, Unvorhergesehenes | 20–40 h |
+
+**Umstellung 2026-12-05:** Die Moodle-Anbindung ist Pflicht (Entscheidung Dennis) und rückt
+deshalb vor KI-Tutor, Konten und Gruppen. Moodle *startet* die App per LTI 1.3 und liefert
+die Identität (Single Sign-on). Ein eigener Login (früher M4) entfällt vorerst. Saarcode
+bleibt eigenständig gehostet (Vercel); ein Demo-Zugang ohne Moodle bleibt für die Präsentation.
+
+---|-------------|----------|---------------|
+| M0 | Setup | Repo, CLAUDE.md, Stack entschieden, Hosting läuft | 10 h |
+| M1 | **MVP** | 1 Kurs, 3–5 Kapitel, Modus „Lernen“, Fortschritt | 50 h |
+| M2 | Lernmodi & Inhalte | Wiederholen + Prüfung, Lernbuch wächst, Review-Prozess | 60 h |
 | M3 | KI-Tutor | Tutor zum aktuellen Kapitel, serverseitig angebunden | 35 h |
 | M4 | Konten & Level | Login, Fortschritt geräteübergreifend, Level/XP | 35 h |
 | M5 | Gruppen & Chat | Lerngruppen, Gruppen-Chat | 40 h |
@@ -28,7 +44,7 @@ Präsentationswerts.** Jeder Meilenstein endet mit einer lauffähigen, deployten
 - [x] Projektgerüst (Next.js)
 - [ ] Erstes Deployment („Hello Saarcode“ online)
 - [x] Design-Tokens mit htw-saar-Moodle-Farben, Name Saarcode, Logo (2026-12-05)
-- [ ] **Früh klären:** Darf Saarcode als LTI-Tool im htw-saar-Moodle registriert werden? (Prof. Abawi / Moodle-Admin)
+- [ ] **Früh klären:** Darf Saarcode als LTI-Tool im htw-saar-Moodle registriert werden? (Prof. Abawi / Moodle-Admin) → siehe M3
 
 ## M1 – MVP (vorführbar)
 Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschritt.
@@ -52,31 +68,37 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [ ] Review-Workflow: Kapitelstatus `draft → review → approved`, Review per Pull Request
       durch Kommilitonen, Übersicht über den Review-Stand
 
-## M3 – KI-Tutor
+## M3 – Moodle-Anbindung (LTI 1.3)
+- [ ] Test-Moodle lokal per Docker Compose (`moodle-dev/`), Anleitung in `docs/MOODLE.md`
+- [ ] LTI-Endpunkte: Login-Initiierung (OIDC), Launch (`id_token` prüfen), JWKS
+- [ ] Session nach dem Launch (signiertes Cookie): Name, Rolle, Moodle-Kurs
+- [ ] Anzeige „angemeldet über Moodle“, Demo-Zugang ohne Moodle bleibt
+- [ ] Einbettung in Moodle (neues Fenster; iframe nur mit `SameSite=None`-Cookies über HTTPS)
+- [ ] Noten an das Moodle-Bewertungsbuch zurückmelden (AGS), z. B. Ergebnis der Prüfungsvorbereitung
+- [ ] Optional: Deep Linking (Lehrende wählen ein Kapitel als Aktivität)
+- [ ] **Früh klären:** Registrierung als externes Tool im htw-saar-Moodle (Prof. Abawi / Moodle-Admin)
+
+## M4 – KI-Tutor
 - [ ] Serverseitiger Endpunkt, API-Key nur als Umgebungsvariable
 - [ ] Tutor kennt das aktuelle Kapitel (Kapiteltext als Kontext)
 - [ ] Didaktischer Systemprompt: erklärt und gibt Hinweise statt fertiger Lösungen
-- [ ] Rate-Limit / Kostenschutz
+- [ ] Rate-Limit / Kostenschutz (pro Moodle-Nutzer)
 - [ ] Hinweis zum Umgang mit KI-Antworten (können falsch sein)
 
-## M4 – Konten, Fortschritt & Level
-- [ ] Login (z. B. E-Mail-Magic-Link)
+## M5 – Fortschritt & Level
+- [ ] Datenbank (Supabase) für Nutzer aus Moodle-Launches und Plattform-Registrierungen
 - [ ] Fortschritt in der Datenbank statt nur im Browser
 - [ ] XP für abgeschlossene Kapitel und Quizze, Level-Stufen, Badges
 - [ ] Datenschutz: minimale Daten, kurze Datenschutzinfo
 
-## M5 – Gruppen & Chat
-- [ ] Gruppen anlegen / per Einladungslink beitreten
+## M6 – Gruppen & Chat
+- [ ] Gruppen anlegen / per Einladungslink beitreten (ggf. Moodle-Kurs als Gruppe nutzen)
 - [ ] Gruppenfortschritt (wer ist wo)
 - [ ] Gruppen-Chat in Echtzeit
 - [ ] Moderation light (Nachricht löschen, Gruppe verlassen)
 
-## M6 – Moodle-Integration & Präsentation
-- [ ] Stufe 1/2: im Moodle-Kurs verlinken bzw. per iframe einbetten (geht schon ab M1)
-- [ ] Stufe 3: **LTI 1.3** – Login-Initiierung, Launch, JWKS-Endpunkt
-- [ ] Moodle-Nutzer beim Launch mit Saarcode-Konto verknüpfen (Rolle, Kurs)
-- [ ] Noten/Fortschritt an das Moodle-Bewertungsbuch zurückmelden (AGS)
-- [ ] Test gegen eigene Moodle-Instanz (Docker), dann Registrierung im htw-saar-Moodle
+## M7 – Präsentation
+- [ ] Saarcode im htw-saar-Moodle-Kurs registrieren (oder Test-Moodle für die Demo)
 - [ ] Demo-Konto und Demo-Daten für die Vorführung
 - [ ] Präsentation: Problem → Lösung → Live-Demo → Wie mit KI gebaut wurde → Learnings
 - [ ] Projektdoku (Architektur, Content-Prozess, KI-Einsatz) für die Bewertung
