@@ -5,6 +5,11 @@
    Moodle blue for links and active states.
    ========================================================================== */
 :root {
+  /* Logo (own colours, independent of the Moodle palette) */
+  --color-logo: #6b7d2a;          /* olive */
+  --color-logo-text: #3f4a17;     /* dark olive for the wordmark */
+  --color-logo-bg: #f4f1e6;       /* cream */
+
   /* Brand */
   --color-heading: #00434e;       /* petrol: page titles and headings */
   --gradient-rainbow: linear-gradient(90deg, #f7a824 0%, #ed5d67 28%, #a455a6 50%, #109ee1 72%, #8ac358 100%);
@@ -161,29 +166,15 @@ h1 {
   color: var(--color-text);
 }
 .brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 2.125rem;
-  height: 2.125rem;
-  border-radius: 0.625rem;
-  border: 3px solid transparent;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    var(--gradient-rainbow) border-box;
-  color: var(--color-heading);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  flex: none;
 }
 .brand-name {
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 1.625rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--color-logo-text);
+  letter-spacing: -0.01em;
   line-height: 1;
-}
-.brand-name span {
-  font-weight: 400;
 }
 .navbar-links {
   display: flex;

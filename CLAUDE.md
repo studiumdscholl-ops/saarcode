@@ -73,7 +73,7 @@ src/app/globals.css      Design-Tokens (alle Farben) und Styles
   Orange-Rot `#e95634` (Deko) bzw. `#d24324` (Buttons, kontraststark mit Weiß),
   Moodle-Blau `#0f6cbf` (Links, aktiver Tab, Fokus).
 - Bausteine: `.rainbow-title`, `.rainbow-box`, `.pill`, `.tile`, `.cta-tile`.
-- htw-saar-Logo nicht kopieren: eigener Schriftzug „Saarcode“ mit `</>`-Marke.
+- Logo: „sc“-Monogramm als Siegel (Entwurf I, gewählt 2026-12-05) in eigenen Farben Oliv `#6b7d2a` auf Creme `#f4f1e6`, Schriftzug in Georgia. Komponente `src/components/logo.tsx`, Favicon `src/app/icon.svg`. Kein htw-Logo-Nachbau.
 
 ## Inhalte (Content)
 - Lerninhalte werden KI-unterstützt erstellt und von Dennis und Kommilitonen **reviewt**.

@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import { getCourses } from "@/lib/content";
 import { NavLinks } from "@/components/nav-links";
+import { LogoMark } from "@/components/logo";
 
 export const metadata: Metadata = {
   title: { default: "Saarcode", template: "%s · Saarcode" },
@@ -22,12 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="navbar">
           <div className="navbar-inner">
             <Link href="/" className="brand">
-              <span className="brand-mark" aria-hidden="true">
-                &lt;/&gt;
-              </span>
-              <span className="brand-name">
-                Saar<span>code</span>
-              </span>
+              <LogoMark />
+              <span className="brand-name">Saarcode</span>
             </Link>
             <NavLinks items={navItems} />
           </div>
