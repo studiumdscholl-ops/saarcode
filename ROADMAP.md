@@ -69,11 +69,12 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
       durch Kommilitonen, Übersicht über den Review-Stand
 
 ## M3 – Moodle-Anbindung (LTI 1.3)
-- [ ] Test-Moodle lokal per Docker Compose (`moodle-dev/`), Anleitung in `docs/MOODLE.md`
-- [ ] LTI-Endpunkte: Login-Initiierung (OIDC), Launch (`id_token` prüfen), JWKS
-- [ ] Session nach dem Launch (signiertes Cookie): Name, Rolle, Moodle-Kurs
-- [ ] Anzeige „angemeldet über Moodle“, Demo-Zugang ohne Moodle bleibt
+- [x] Test-Moodle lokal per Docker Compose (`moodle-dev/`), Anleitung in `docs/MOODLE.md` (Probelauf durch Dennis offen)
+- [x] LTI-Endpunkte: Login-Initiierung (OIDC), Launch (`id_token` prüfen), JWKS
+- [x] Session nach dem Launch (signiertes Cookie): Name, Rolle, Moodle-Kurs
+- [x] Anzeige „angemeldet über Moodle“, Demo-Zugang ohne Moodle bleibt
 - [ ] Einbettung in Moodle (neues Fenster; iframe nur mit `SameSite=None`-Cookies über HTTPS)
+- [x] Mehrere Kurse/Module: Moodle-Kurs → Saarcode-Kurs per Custom-Parameter `kurs`
 - [ ] Noten an das Moodle-Bewertungsbuch zurückmelden (AGS), z. B. Ergebnis der Prüfungsvorbereitung
 - [ ] Optional: Deep Linking (Lehrende wählen ein Kapitel als Aktivität)
 - [ ] **Früh klären:** Registrierung als externes Tool im htw-saar-Moodle (Prof. Abawi / Moodle-Admin)
