@@ -1,0 +1,202 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "commit",
+      "type": "single",
+      "question": "Was ist ein Commit?",
+      "options": [
+        {
+          "text": "Ein gespeicherter Stand des Projekts mit Beschreibung",
+          "correct": true
+        },
+        {
+          "text": "Das Hochladen auf GitHub"
+        },
+        {
+          "text": "Ein neuer Zweig"
+        },
+        {
+          "text": "Das Zusammenführen zweier Zweige"
+        }
+      ],
+      "explanation": "Commits sind wie Speicherpunkte: Man kann jederzeit dorthin zurück."
+    },
+    {
+      "id": "git-befehle",
+      "type": "gap",
+      "question": "Ergänze die Befehle für den Alltag mit Git.",
+      "text": "git {{add}} app.js, dann git {{commit}} -m \"Nachricht\", dann git {{push}}.",
+      "explanation": "Vormerken, speichern, hochladen."
+    },
+    {
+      "id": "gute-commit-nachricht",
+      "type": "single",
+      "question": "Welche Commit-Nachricht ist am besten?",
+      "options": [
+        {
+          "text": "„Karten lassen sich nach Kategorie filtern“",
+          "correct": true
+        },
+        {
+          "text": "„Änderungen“"
+        },
+        {
+          "text": "„fix“"
+        },
+        {
+          "text": "„Freitag 17 Uhr“"
+        }
+      ],
+      "explanation": "Eine gute Nachricht sagt, was sich ändert, auch in drei Monaten noch verständlich."
+    },
+    {
+      "id": "gitignore",
+      "type": "multiple",
+      "question": "Was gehört typischerweise in die `.gitignore`? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "`node_modules/`",
+          "correct": true
+        },
+        {
+          "text": "`.env`",
+          "correct": true
+        },
+        {
+          "text": "`index.html`"
+        },
+        {
+          "text": "`README.md`"
+        }
+      ],
+      "explanation": "Installierte Pakete kann jeder neu holen, Geheimnisse dürfen nie ins Repository."
+    },
+    {
+      "id": "branch",
+      "type": "single",
+      "question": "Wozu dient ein Branch?",
+      "options": [
+        {
+          "text": "Um an einer Funktion zu arbeiten, ohne den funktionierenden Hauptzweig zu stören",
+          "correct": true
+        },
+        {
+          "text": "Um das Repository zu löschen"
+        },
+        {
+          "text": "Um Dateien zu komprimieren"
+        },
+        {
+          "text": "Um die App zu veröffentlichen"
+        }
+      ],
+      "explanation": "Fertige Branches werden per Merge oder Pull Request zurückgeführt."
+    },
+    {
+      "id": "pull-request",
+      "type": "single",
+      "question": "Was passiert in einem Pull Request?",
+      "options": [
+        {
+          "text": "Andere sehen die Änderungen, kommentieren sie und geben sie frei, bevor sie in `main` kommen.",
+          "correct": true
+        },
+        {
+          "text": "Git lädt fremde Änderungen herunter."
+        },
+        {
+          "text": "Das Repository wird kopiert."
+        },
+        {
+          "text": "Die App wird gelöscht."
+        }
+      ],
+      "explanation": "Code Review findet Fehler und verbreitet Wissen im Team."
+    },
+    {
+      "id": "merge-konflikt",
+      "type": "single",
+      "question": "Wann entsteht ein Merge-Konflikt?",
+      "options": [
+        {
+          "text": "Wenn zwei Branches dieselbe Stelle unterschiedlich geändert haben",
+          "correct": true
+        },
+        {
+          "text": "Wenn zwei Personen gleichzeitig pushen wollen"
+        },
+        {
+          "text": "Wenn ein Commit keine Nachricht hat"
+        },
+        {
+          "text": "Wenn die `.gitignore` fehlt"
+        }
+      ],
+      "explanation": "Dann entscheidest du, welche Version richtig ist. Das ist normal."
+    },
+    {
+      "id": "statisches-hosting",
+      "type": "single",
+      "question": "Welche Art Hosting reicht für eine App aus reinem HTML, CSS und JavaScript mit `localStorage`?",
+      "options": [
+        {
+          "text": "Statisches Hosting, z. B. GitHub Pages",
+          "correct": true
+        },
+        {
+          "text": "Ein eigener Server mit Datenbank"
+        },
+        {
+          "text": "Ein Mailserver"
+        },
+        {
+          "text": "Gar keins, man schickt die Dateien per Mail"
+        }
+      ],
+      "explanation": "Statische Dateien kann jeder einfache Hosting-Dienst ausliefern."
+    },
+    {
+      "id": "continuous-deployment",
+      "type": "single",
+      "question": "Was bedeutet Continuous Deployment?",
+      "options": [
+        {
+          "text": "Jeder Push auf den Hauptzweig wird automatisch gebaut und veröffentlicht.",
+          "correct": true
+        },
+        {
+          "text": "Die App läuft ohne Unterbrechung."
+        },
+        {
+          "text": "Man lädt die Dateien regelmäßig per FTP hoch."
+        },
+        {
+          "text": "Es gibt nur eine Version der App."
+        }
+      ],
+      "explanation": "Das Hosting ist mit dem Repository verbunden, Vorschau-URLs für Pull Requests inklusive."
+    },
+    {
+      "id": "env-example",
+      "type": "single",
+      "question": "Was steht in einer `.env.example`?",
+      "options": [
+        {
+          "text": "Die Namen der benötigten Umgebungsvariablen, ohne echte Werte",
+          "correct": true
+        },
+        {
+          "text": "Alle Passwörter als Sicherung"
+        },
+        {
+          "text": "Die kompilierte App"
+        },
+        {
+          "text": "Die Git-Geschichte"
+        }
+      ],
+      "explanation": "So wissen andere, welche Variablen sie brauchen, ohne Geheimnisse zu sehen."
+    }
+  ]
+}

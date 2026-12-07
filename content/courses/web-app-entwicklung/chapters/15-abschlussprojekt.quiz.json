@@ -1,0 +1,177 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "user-story",
+      "type": "single",
+      "question": "Welche Formulierung ist eine User Story?",
+      "options": [
+        {
+          "text": "„Als Lernende*r möchte ich nur fällige Karten sehen, damit ich nicht unnötig wiederhole.“",
+          "correct": true
+        },
+        {
+          "text": "„Die App nutzt localStorage.“"
+        },
+        {
+          "text": "„Der Button ist rot.“"
+        },
+        {
+          "text": "„Wir verwenden React.“"
+        }
+      ],
+      "explanation": "User Stories beschreiben Ziele aus Sicht der Nutzer, mit Nutzen und Akzeptanzkriterium."
+    },
+    {
+      "id": "leitner-prinzip",
+      "type": "single",
+      "question": "Was passiert im Leitner-System mit einer Karte, die man nicht wusste?",
+      "options": [
+        {
+          "text": "Sie fällt zurück in Box 1 und kommt bald wieder.",
+          "correct": true
+        },
+        {
+          "text": "Sie wird gelöscht."
+        },
+        {
+          "text": "Sie rückt eine Box weiter."
+        },
+        {
+          "text": "Sie bleibt in ihrer Box."
+        }
+      ],
+      "explanation": "Gewusste Karten wandern nach oben und werden seltener wiederholt, nicht gewusste starten neu."
+    },
+    {
+      "id": "spacing",
+      "type": "single",
+      "question": "Auf welchem Effekt beruht das Leitner-System?",
+      "options": [
+        {
+          "text": "Wiederholen in wachsenden Abständen hilft beim Behalten (Spacing-Effekt).",
+          "correct": true
+        },
+        {
+          "text": "Alles auf einmal lernen ist am effektivsten."
+        },
+        {
+          "text": "Bunte Karten merkt man sich besser."
+        },
+        {
+          "text": "Man vergisst nichts, was man einmal gewusst hat."
+        }
+      ],
+      "explanation": "Darum werden Karten in höheren Boxen seltener abgefragt."
+    },
+    {
+      "id": "reine-funktion",
+      "type": "single",
+      "question": "Was ist eine reine Funktion?",
+      "options": [
+        {
+          "text": "Sie liefert für dieselben Eingaben dasselbe Ergebnis und verändert nichts außerhalb.",
+          "correct": true
+        },
+        {
+          "text": "Eine Funktion ohne Parameter"
+        },
+        {
+          "text": "Eine Funktion, die nur `console.log` nutzt"
+        },
+        {
+          "text": "Eine Funktion, die das DOM verändert"
+        }
+      ],
+      "explanation": "Reine Funktionen sind leicht zu verstehen und automatisch zu testen."
+    },
+    {
+      "id": "leitner-code",
+      "type": "code",
+      "question": "Welche Box hat die Karte danach?",
+      "code": "const box = gewusst ? Math.min(karte.box + 1, 5) : 1;\n// karte.box ist 5, gewusst ist true",
+      "language": "js",
+      "options": [
+        {
+          "text": "`5`",
+          "correct": true
+        },
+        {
+          "text": "`6`"
+        },
+        {
+          "text": "`1`"
+        },
+        {
+          "text": "`4`"
+        }
+      ],
+      "explanation": "`Math.min` begrenzt auf höchstens Box 5."
+    },
+    {
+      "id": "testen",
+      "type": "multiple",
+      "question": "Was gehört zum systematischen Testen einer App? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Randfälle wie leere Listen und sehr lange Texte",
+          "correct": true
+        },
+        {
+          "text": "Bedienung nur mit der Tastatur",
+          "correct": true
+        },
+        {
+          "text": "Test auf dem Handy",
+          "correct": true
+        },
+        {
+          "text": "Nur prüfen, ob es auf dem eigenen Laptop läuft"
+        }
+      ],
+      "explanation": "Lass außerdem andere Menschen die App ohne Erklärung ausprobieren."
+    },
+    {
+      "id": "ki-projekt",
+      "type": "single",
+      "question": "Wie setzt du KI im Abschlussprojekt am besten ein?",
+      "options": [
+        {
+          "text": "Für kleine, klar umrissene Aufgaben, deren Ergebnis du prüfst und dokumentierst",
+          "correct": true
+        },
+        {
+          "text": "„Bau mir die ganze App“ und das Ergebnis abgeben"
+        },
+        {
+          "text": "Gar nicht, KI ist verboten"
+        },
+        {
+          "text": "Nur für die Präsentation"
+        }
+      ],
+      "explanation": "Du entscheidest, die KI liefert Vorschläge, du prüfst und dokumentierst."
+    },
+    {
+      "id": "praesentation",
+      "type": "single",
+      "question": "Was gehört an den Anfang einer guten Projektpräsentation?",
+      "options": [
+        {
+          "text": "Das Problem: Wer hat welches Problem?",
+          "correct": true
+        },
+        {
+          "text": "Der komplette Quellcode"
+        },
+        {
+          "text": "Eine Liste aller Commits"
+        },
+        {
+          "text": "Die Installationsanleitung"
+        }
+      ],
+      "explanation": "Problem → Lösung (Live-Demo) → Technik → KI-Einsatz → Learnings."
+    }
+  ]
+}

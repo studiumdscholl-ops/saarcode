@@ -1,0 +1,177 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "object-object",
+      "type": "single",
+      "question": "Was steht im Speicher nach `localStorage.setItem(\"k\", [{ a: 1 }])`?",
+      "options": [
+        {
+          "text": "`\"[object Object]\"`",
+          "correct": true
+        },
+        {
+          "text": "`[{ \"a\": 1 }]`"
+        },
+        {
+          "text": "nichts"
+        },
+        {
+          "text": "einen Fehler"
+        }
+      ],
+      "explanation": "`localStorage` speichert nur Strings. Ohne `JSON.stringify` geht die Struktur verloren."
+    },
+    {
+      "id": "getitem-null",
+      "type": "single",
+      "question": "Was liefert `localStorage.getItem(\"gibtsnicht\")`?",
+      "options": [
+        {
+          "text": "`null`",
+          "correct": true
+        },
+        {
+          "text": "`undefined`"
+        },
+        {
+          "text": "`\"\"`"
+        },
+        {
+          "text": "einen Fehler"
+        }
+      ],
+      "explanation": "Darum lädt man mit Standardwert: `text ? JSON.parse(text) : []`."
+    },
+    {
+      "id": "try-catch",
+      "type": "single",
+      "question": "Warum steht `JSON.parse` beim Laden in einem `try`/`catch`?",
+      "options": [
+        {
+          "text": "Weil kaputte Daten einen Fehler werfen würden und die App sonst abstürzt.",
+          "correct": true
+        },
+        {
+          "text": "Weil `JSON.parse` sonst nichts zurückgibt."
+        },
+        {
+          "text": "Weil `localStorage` nur in `try` funktioniert."
+        },
+        {
+          "text": "Das ist nicht nötig."
+        }
+      ],
+      "explanation": "Mit `catch` startet die App bei unlesbaren Daten einfach mit einem Standardwert."
+    },
+    {
+      "id": "schluessel-version",
+      "type": "single",
+      "question": "Warum enthält ein Speicher-Schlüssel wie `lernkarten.v1` eine Version?",
+      "options": [
+        {
+          "text": "Bei einem neuen Datenformat kann man alte Daten erkennen und umwandeln (Migration).",
+          "correct": true
+        },
+        {
+          "text": "Der Browser verlangt eine Versionsnummer."
+        },
+        {
+          "text": "Damit die Daten schneller geladen werden."
+        },
+        {
+          "text": "Damit andere Websites sie lesen können."
+        }
+      ],
+      "explanation": "Mit `v2` kann die App alte `v1`-Daten gezielt übernehmen."
+    },
+    {
+      "id": "grenzen-localstorage",
+      "type": "multiple",
+      "question": "Welche Aussagen über `localStorage` stimmen? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Die Daten gibt es nur auf diesem Gerät in diesem Browser.",
+          "correct": true
+        },
+        {
+          "text": "Er fasst nur einige Megabyte.",
+          "correct": true
+        },
+        {
+          "text": "Jeder JavaScript-Code auf der Seite kann ihn lesen.",
+          "correct": true
+        },
+        {
+          "text": "Er ist ein sicherer Ort für Passwörter."
+        }
+      ],
+      "explanation": "Für geräteübergreifende oder geheime Daten braucht es einen Server."
+    },
+    {
+      "id": "sessionstorage",
+      "type": "single",
+      "question": "Was unterscheidet `sessionStorage` von `localStorage`?",
+      "options": [
+        {
+          "text": "Die Daten verschwinden, wenn der Tab geschlossen wird.",
+          "correct": true
+        },
+        {
+          "text": "`sessionStorage` wird an den Server geschickt."
+        },
+        {
+          "text": "`sessionStorage` kann Objekte direkt speichern."
+        },
+        {
+          "text": "Es gibt keinen Unterschied."
+        }
+      ],
+      "explanation": "Gut für Zwischenstände während einer Sitzung."
+    },
+    {
+      "id": "cookies",
+      "type": "single",
+      "question": "Was ist das Besondere an Cookies im Vergleich zu `localStorage`?",
+      "options": [
+        {
+          "text": "Sie werden bei jeder Anfrage automatisch an den Server mitgeschickt.",
+          "correct": true
+        },
+        {
+          "text": "Sie können beliebig groß sein."
+        },
+        {
+          "text": "Sie sind nur offline verfügbar."
+        },
+        {
+          "text": "Sie können nur Zahlen speichern."
+        }
+      ],
+      "explanation": "Darum dienen Cookies vor allem für Anmeldungen und Sitzungen."
+    },
+    {
+      "id": "aendern-funktion",
+      "type": "code",
+      "question": "Warum ist diese Funktion praktisch?",
+      "code": "function aendern(neueKarten) {\n  karten = neueKarten;\n  speichern(karten);\n  render();\n}",
+      "language": "js",
+      "options": [
+        {
+          "text": "Jede Änderung wird garantiert gespeichert und angezeigt.",
+          "correct": true
+        },
+        {
+          "text": "Sie macht `render()` überflüssig."
+        },
+        {
+          "text": "Sie verhindert, dass Karten gelöscht werden."
+        },
+        {
+          "text": "Sie lädt die Daten vom Server."
+        }
+      ],
+      "explanation": "Speichern an **einer** Stelle verhindert, dass eine Änderung vergessen wird."
+    }
+  ]
+}

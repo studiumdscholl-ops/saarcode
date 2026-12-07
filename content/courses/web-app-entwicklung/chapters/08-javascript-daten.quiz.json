@@ -1,0 +1,210 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "index-null",
+      "type": "single",
+      "question": "`const sprachen = [\"HTML\", \"CSS\", \"JS\"];` Was ist `sprachen[1]`?",
+      "options": [
+        {
+          "text": "`\"CSS\"`",
+          "correct": true
+        },
+        {
+          "text": "`\"HTML\"`"
+        },
+        {
+          "text": "`\"JS\"`"
+        },
+        {
+          "text": "`undefined`"
+        }
+      ],
+      "explanation": "Die Zählung beginnt bei 0."
+    },
+    {
+      "id": "const-array",
+      "type": "single",
+      "question": "Kann man in ein mit `const` angelegtes Array ein Element einfügen (`push`)?",
+      "options": [
+        {
+          "text": "Ja, `const` verhindert nur eine neue Zuweisung der Variablen.",
+          "correct": true
+        },
+        {
+          "text": "Nein, `const` macht das Array unveränderlich."
+        },
+        {
+          "text": "Nur, wenn das Array leer ist."
+        },
+        {
+          "text": "Nur mit `let` davor."
+        }
+      ],
+      "explanation": "Der Inhalt darf sich ändern, die Variable zeigt aber immer auf dasselbe Array."
+    },
+    {
+      "id": "find",
+      "type": "code",
+      "question": "Was liefert dieser Ausdruck?",
+      "code": "const karten = [\n  { id: 1, frage: \"A\" },\n  { id: 2, frage: \"B\" },\n];\nkarten.find((k) => k.id === 3);",
+      "language": "js",
+      "options": [
+        {
+          "text": "`undefined`",
+          "correct": true
+        },
+        {
+          "text": "`null`"
+        },
+        {
+          "text": "`[]`"
+        },
+        {
+          "text": "einen Fehler"
+        }
+      ],
+      "explanation": "`find` liefert das erste passende Element oder `undefined`, wenn keins passt."
+    },
+    {
+      "id": "map",
+      "type": "code",
+      "question": "Was steht in `ergebnis`?",
+      "code": "const karten = [{ frage: \"A\" }, { frage: \"B\" }];\nconst ergebnis = karten.map((k) => k.frage);",
+      "language": "js",
+      "options": [
+        {
+          "text": "`[\"A\", \"B\"]`",
+          "correct": true
+        },
+        {
+          "text": "`[{ frage: \"A\" }, { frage: \"B\" }]`"
+        },
+        {
+          "text": "`\"AB\"`"
+        },
+        {
+          "text": "`2`"
+        }
+      ],
+      "explanation": "`map` formt jedes Element um und liefert ein neues Array gleicher Länge."
+    },
+    {
+      "id": "reduce",
+      "type": "code",
+      "question": "Was liefert `reduce` hier?",
+      "code": "const punkte = [3, 5, 2];\nconst summe = punkte.reduce((s, p) => s + p, 0);",
+      "language": "js",
+      "options": [
+        {
+          "text": "`10`",
+          "correct": true
+        },
+        {
+          "text": "`[3, 5, 2]`"
+        },
+        {
+          "text": "`352`"
+        },
+        {
+          "text": "`0`"
+        }
+      ],
+      "explanation": "Der Akkumulator startet bei 0 und addiert nacheinander 3, 5 und 2."
+    },
+    {
+      "id": "nicht-veraendern",
+      "type": "multiple",
+      "question": "Welche Methoden verändern das ursprüngliche Array **nicht**? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "`map`",
+          "correct": true
+        },
+        {
+          "text": "`filter`",
+          "correct": true
+        },
+        {
+          "text": "`push`"
+        },
+        {
+          "text": "`sort`"
+        }
+      ],
+      "explanation": "`map` und `filter` liefern ein neues Array. `push` und `sort` verändern das Original."
+    },
+    {
+      "id": "spread",
+      "type": "single",
+      "question": "Was ist `{ ...karte, gelernt: true }`?",
+      "options": [
+        {
+          "text": "Eine Kopie von `karte`, in der `gelernt` auf `true` gesetzt ist",
+          "correct": true
+        },
+        {
+          "text": "`karte` selbst, mit geändertem Wert"
+        },
+        {
+          "text": "Ein Array mit zwei Elementen"
+        },
+        {
+          "text": "Ein Syntaxfehler"
+        }
+      ],
+      "explanation": "Der Spread-Operator kopiert alle Eigenschaften, danach überschreibt `gelernt` den kopierten Wert."
+    },
+    {
+      "id": "json-regeln",
+      "type": "single",
+      "question": "Welcher Text ist gültiges JSON?",
+      "options": [
+        {
+          "text": "`{ \"name\": \"Alex\", \"semester\": 3 }`",
+          "correct": true
+        },
+        {
+          "text": "`{ name: \"Alex\" }`"
+        },
+        {
+          "text": "`{ 'name': 'Alex' }`"
+        },
+        {
+          "text": "`{ \"name\": \"Alex\", }`"
+        }
+      ],
+      "explanation": "In JSON stehen Schlüssel und Strings in doppelten Anführungszeichen, ohne Komma am Ende."
+    },
+    {
+      "id": "json-methoden",
+      "type": "gap",
+      "question": "Ergänze die JSON-Methoden.",
+      "text": "Objekt → Text: JSON.{{stringify}}(daten). Text → Objekt: JSON.{{parse}}(text).",
+      "explanation": "Diese beiden brauchst du für `localStorage` und für Daten vom Server."
+    },
+    {
+      "id": "optional-chaining",
+      "type": "code",
+      "question": "Was gibt der Code aus?",
+      "code": "const karte = { frage: \"A\" };\nconsole.log(karte.kategorie?.name ?? \"ohne\");",
+      "language": "js",
+      "options": [
+        {
+          "text": "`ohne`",
+          "correct": true
+        },
+        {
+          "text": "`undefined`"
+        },
+        {
+          "text": "einen TypeError"
+        },
+        {
+          "text": "`null`"
+        }
+      ],
+      "explanation": "`?.` liefert `undefined` statt eines Fehlers, `??` ersetzt `undefined` durch den Standardwert."
+    }
+  ]
+}

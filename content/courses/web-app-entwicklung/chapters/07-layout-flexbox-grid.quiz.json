@@ -1,0 +1,207 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "flex-achsen",
+      "type": "single",
+      "question": "Ein Container hat `display: flex` und `flex-direction: row`. Worauf wirkt `justify-content`?",
+      "options": [
+        {
+          "text": "auf die waagerechte Hauptachse",
+          "correct": true
+        },
+        {
+          "text": "auf die senkrechte Querachse"
+        },
+        {
+          "text": "auf den Text in den Elementen"
+        },
+        {
+          "text": "nur auf das erste Element"
+        }
+      ],
+      "explanation": "`justify-content` wirkt auf der Hauptachse (bei `row` waagerecht), `align-items` auf der Querachse."
+    },
+    {
+      "id": "space-between",
+      "type": "single",
+      "question": "Was bewirkt `justify-content: space-between`?",
+      "options": [
+        {
+          "text": "Erstes und letztes Element stehen am Rand, der Rest wird gleichmäßig verteilt.",
+          "correct": true
+        },
+        {
+          "text": "Alle Elemente stehen in der Mitte."
+        },
+        {
+          "text": "Zwischen den Elementen ist kein Abstand."
+        },
+        {
+          "text": "Die Elemente werden untereinander angeordnet."
+        }
+      ],
+      "explanation": "Typisch für Kopfzeilen: Logo links, Menü rechts."
+    },
+    {
+      "id": "gap",
+      "type": "single",
+      "question": "Welche Eigenschaft setzt den Abstand zwischen Flex- oder Grid-Elementen?",
+      "options": [
+        {
+          "text": "`gap`",
+          "correct": true
+        },
+        {
+          "text": "`padding`"
+        },
+        {
+          "text": "`spacing`"
+        },
+        {
+          "text": "`border`"
+        }
+      ],
+      "explanation": "`gap` gilt nur zwischen den Elementen, nicht am Rand."
+    },
+    {
+      "id": "fr-einheit",
+      "type": "code",
+      "question": "Wie breit sind die Spalten bei 900px Containerbreite (ohne gap)?",
+      "code": ".raster {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n}",
+      "language": "css",
+      "options": [
+        {
+          "text": "600px und 300px",
+          "correct": true
+        },
+        {
+          "text": "450px und 450px"
+        },
+        {
+          "text": "200px und 100px"
+        },
+        {
+          "text": "2px und 1px"
+        }
+      ],
+      "explanation": "`fr` teilt den freien Platz: 2 Teile und 1 Teil von 900px."
+    },
+    {
+      "id": "auto-fill",
+      "type": "single",
+      "question": "Was bewirkt `grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`?",
+      "options": [
+        {
+          "text": "So viele Spalten, wie mit mindestens 200px passen, die den Platz gleichmäßig teilen.",
+          "correct": true
+        },
+        {
+          "text": "Genau 200 Spalten."
+        },
+        {
+          "text": "Eine Spalte mit 200px."
+        },
+        {
+          "text": "Die Spalten werden automatisch mit Inhalt gefüllt."
+        }
+      ],
+      "explanation": "Damit passt sich die Spaltenzahl ohne Media Query an die Breite an."
+    },
+    {
+      "id": "flex-oder-grid-menue",
+      "type": "single",
+      "question": "Du baust eine Navigationsleiste mit fünf Links nebeneinander. Was passt am besten?",
+      "options": [
+        {
+          "text": "Flexbox",
+          "correct": true
+        },
+        {
+          "text": "Grid mit `grid-template-areas`"
+        },
+        {
+          "text": "eine Tabelle"
+        },
+        {
+          "text": "`position: absolute`"
+        }
+      ],
+      "explanation": "Elemente in einer Reihe sind der Paradefall für Flexbox."
+    },
+    {
+      "id": "media-query",
+      "type": "gap",
+      "question": "Ergänze die Media Query, die ab 600px Breite gilt.",
+      "text": "@media ({{min-width}}: 600px) { … }",
+      "explanation": "Mobile first: Mit `min-width` ergänzt du Regeln für größere Bildschirme."
+    },
+    {
+      "id": "mobile-first",
+      "type": "multiple",
+      "question": "Was spricht für Mobile first? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Viele Menschen nutzen das Web vor allem mobil.",
+          "correct": true
+        },
+        {
+          "text": "Ein einspaltiges Layout ist einfacher, Spalten hinzuzufügen leichter.",
+          "correct": true
+        },
+        {
+          "text": "Man konzentriert sich zuerst auf das Wichtigste.",
+          "correct": true
+        },
+        {
+          "text": "Desktop-Browser verstehen keine Media Queries."
+        }
+      ],
+      "explanation": "Erst das Handy-Layout, dann mit `min-width` erweitern."
+    },
+    {
+      "id": "viewport",
+      "type": "single",
+      "question": "Was passiert auf dem Handy, wenn das Viewport-Meta-Tag fehlt?",
+      "options": [
+        {
+          "text": "Die Seite wird wie auf einem breiten Bildschirm gerendert und winzig verkleinert.",
+          "correct": true
+        },
+        {
+          "text": "Die Seite lädt nicht."
+        },
+        {
+          "text": "Media Queries funktionieren dann besser."
+        },
+        {
+          "text": "Nichts, das Tag ist nur für Suchmaschinen."
+        }
+      ],
+      "explanation": "Ohne `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` zoomt das Handy heraus."
+    },
+    {
+      "id": "flex-1",
+      "type": "code",
+      "question": "Was bewirkt `flex: 1` am Eingabefeld?",
+      "code": "<div style=\"display: flex\">\n  <input style=\"flex: 1\">\n  <button>Suchen</button>\n</div>",
+      "language": "html",
+      "options": [
+        {
+          "text": "Das Feld nimmt den restlichen Platz neben dem Button ein.",
+          "correct": true
+        },
+        {
+          "text": "Das Feld wird genau 1px breit."
+        },
+        {
+          "text": "Der Button verschwindet."
+        },
+        {
+          "text": "Feld und Button stehen untereinander."
+        }
+      ],
+      "explanation": "`flex: 1` lässt ein Element den freien Platz übernehmen."
+    }
+  ]
+}

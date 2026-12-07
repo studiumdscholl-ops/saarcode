@@ -1,0 +1,228 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "backend-aufgaben",
+      "type": "multiple",
+      "question": "Welche Aufgaben hat ein Backend? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Daten dauerhaft speichern",
+          "correct": true
+        },
+        {
+          "text": "Nutzer erkennen und Rechte prüfen",
+          "correct": true
+        },
+        {
+          "text": "Geheimnisse wie API-Schlüssel verwahren",
+          "correct": true
+        },
+        {
+          "text": "CSS-Animationen abspielen"
+        }
+      ],
+      "explanation": "Das Backend läuft auf einem Server, den du kontrollierst."
+    },
+    {
+      "id": "rest-201",
+      "type": "single",
+      "question": "Welcher Statuscode passt zur Antwort auf ein erfolgreiches `POST /api/karten`?",
+      "options": [
+        {
+          "text": "`201 Created`",
+          "correct": true
+        },
+        {
+          "text": "`204 No Content`"
+        },
+        {
+          "text": "`404 Not Found`"
+        },
+        {
+          "text": "`301 Moved Permanently`"
+        }
+      ],
+      "explanation": "`201` bedeutet: Es wurde etwas Neues angelegt."
+    },
+    {
+      "id": "401-403",
+      "type": "single",
+      "question": "Was ist der Unterschied zwischen `401` und `403`?",
+      "options": [
+        {
+          "text": "`401`: nicht angemeldet. `403`: angemeldet, aber keine Berechtigung.",
+          "correct": true
+        },
+        {
+          "text": "`401`: Serverfehler. `403`: Seite nicht gefunden."
+        },
+        {
+          "text": "Es gibt keinen Unterschied."
+        },
+        {
+          "text": "`401`: Erfolg. `403`: Umleitung."
+        }
+      ],
+      "explanation": "Erst Authentifizierung (wer?), dann Autorisierung (darf er?)."
+    },
+    {
+      "id": "rest-url",
+      "type": "single",
+      "question": "Welche URL entspricht dem REST-Stil für „alle Karten abrufen“?",
+      "options": [
+        {
+          "text": "`GET /api/karten`",
+          "correct": true
+        },
+        {
+          "text": "`GET /api/holeAlleKarten`"
+        },
+        {
+          "text": "`POST /api/karten/lesen`"
+        },
+        {
+          "text": "`GET /api/karte?alle=ja&methode=get`"
+        }
+      ],
+      "explanation": "URLs nennen Ressourcen (Substantive im Plural), die Methode sagt, was passiert."
+    },
+    {
+      "id": "fremdschluessel",
+      "type": "single",
+      "question": "Was ist ein Fremdschlüssel?",
+      "options": [
+        {
+          "text": "Eine Spalte, die auf den Primärschlüssel einer anderen Tabelle verweist",
+          "correct": true
+        },
+        {
+          "text": "Ein Passwort für die Datenbank"
+        },
+        {
+          "text": "Eine Spalte, die in jeder Zeile gleich ist"
+        },
+        {
+          "text": "Ein Schlüssel aus einer fremden Datenbank"
+        }
+      ],
+      "explanation": "`karten.nutzer_id` verweist auf `nutzer.id`, so entsteht eine Beziehung."
+    },
+    {
+      "id": "sql-select",
+      "type": "code",
+      "question": "Welche Karten liefert die Abfrage?",
+      "code": "SELECT frage FROM karten\nWHERE nutzer_id = 1 AND gelernt = false;",
+      "language": "sql",
+      "options": [
+        {
+          "text": "Die Fragen aller nicht gelernten Karten von Nutzer 1",
+          "correct": true
+        },
+        {
+          "text": "Alle Karten aller Nutzer"
+        },
+        {
+          "text": "Nur die gelernten Karten von Nutzer 1"
+        },
+        {
+          "text": "Die erste Karte von Nutzer 1"
+        }
+      ],
+      "explanation": "`WHERE` filtert die Zeilen, `AND` verknüpft beide Bedingungen."
+    },
+    {
+      "id": "sql-befehle",
+      "type": "gap",
+      "question": "Ordne die SQL-Befehle den REST-Methoden zu.",
+      "text": "GET → {{SELECT}}, POST → {{INSERT}}, PATCH → {{UPDATE}}, DELETE → {{DELETE}}",
+      "explanation": "Die vier Grundoperationen heißen auch CRUD: Create, Read, Update, Delete."
+    },
+    {
+      "id": "sql-injection",
+      "type": "code",
+      "question": "Warum ist dieser Code gefährlich?",
+      "code": "db.query(`SELECT * FROM karten WHERE frage = '${eingabe}'`);",
+      "language": "js",
+      "options": [
+        {
+          "text": "Die Eingabe wird Teil des SQL-Befehls, Angreifer können eigenes SQL einschleusen (SQL-Injection).",
+          "correct": true
+        },
+        {
+          "text": "Template-Strings sind in SQL verboten."
+        },
+        {
+          "text": "Die Abfrage ist zu langsam."
+        },
+        {
+          "text": "`SELECT *` liefert zu viele Spalten, das ist das einzige Problem."
+        }
+      ],
+      "explanation": "Richtig sind Platzhalter: `db.query(\"… WHERE frage = $1\", [eingabe])`."
+    },
+    {
+      "id": "passwort-speichern",
+      "type": "single",
+      "question": "Wie speichert man Passwörter richtig?",
+      "options": [
+        {
+          "text": "Mit einem speziellen, langsamen Hash-Verfahren wie bcrypt oder Argon2",
+          "correct": true
+        },
+        {
+          "text": "Im Klartext, aber in einer geheimen Tabelle"
+        },
+        {
+          "text": "Verschlüsselt im `localStorage`"
+        },
+        {
+          "text": "Base64-kodiert"
+        }
+      ],
+      "explanation": "Noch besser ist es, die Anmeldung einem erprobten Dienst oder der Hochschule (Moodle) zu überlassen."
+    },
+    {
+      "id": "berechtigung-pruefen",
+      "type": "single",
+      "question": "Ein Nutzer ändert in der URL `/api/karten/5` die Zahl auf `6` und sieht eine fremde Karte. Was fehlt im Backend?",
+      "options": [
+        {
+          "text": "Die Prüfung, ob die Karte dem angemeldeten Nutzer gehört (Autorisierung)",
+          "correct": true
+        },
+        {
+          "text": "Eine schnellere Datenbank"
+        },
+        {
+          "text": "HTTPS"
+        },
+        {
+          "text": "Ein Fremdschlüssel"
+        }
+      ],
+      "explanation": "Berechtigungen müssen bei jeder Anfrage auf dem Server geprüft werden."
+    },
+    {
+      "id": "baas",
+      "type": "single",
+      "question": "Was bietet ein Backend-as-a-Service wie Supabase?",
+      "options": [
+        {
+          "text": "Fertige Datenbank, Anmeldung und Speicher, angesprochen über eine Bibliothek",
+          "correct": true
+        },
+        {
+          "text": "Nur Hosting für HTML-Dateien"
+        },
+        {
+          "text": "Einen Code-Editor im Browser"
+        },
+        {
+          "text": "Eine KI, die das Backend schreibt"
+        }
+      ],
+      "explanation": "Regeln wie Row Level Security musst du trotzdem selbst sauber festlegen."
+    }
+  ]
+}

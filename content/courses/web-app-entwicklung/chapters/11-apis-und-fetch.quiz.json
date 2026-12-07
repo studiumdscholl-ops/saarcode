@@ -1,0 +1,209 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "async-reihenfolge",
+      "type": "code",
+      "question": "In welcher Reihenfolge erscheinen die Ausgaben?",
+      "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+      "language": "js",
+      "options": [
+        {
+          "text": "A, C, B",
+          "correct": true
+        },
+        {
+          "text": "A, B, C"
+        },
+        {
+          "text": "B, A, C"
+        },
+        {
+          "text": "C, A, B"
+        }
+      ],
+      "explanation": "Auch mit 0 Millisekunden läuft der Timer-Callback erst, wenn der aktuelle Code fertig ist."
+    },
+    {
+      "id": "promise-zustaende",
+      "type": "multiple",
+      "question": "Welche Zustände kann ein Promise haben? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "pending (wartet)",
+          "correct": true
+        },
+        {
+          "text": "fulfilled (erfüllt)",
+          "correct": true
+        },
+        {
+          "text": "rejected (abgelehnt)",
+          "correct": true
+        },
+        {
+          "text": "paused (pausiert)"
+        }
+      ],
+      "explanation": "Ein Promise wartet, wird erfüllt oder abgelehnt."
+    },
+    {
+      "id": "await-async",
+      "type": "single",
+      "question": "Wo darf `await` stehen?",
+      "options": [
+        {
+          "text": "in Funktionen, die mit `async` markiert sind (oder ganz oben in Modulen)",
+          "correct": true
+        },
+        {
+          "text": "überall im Code"
+        },
+        {
+          "text": "nur in Event-Listenern"
+        },
+        {
+          "text": "nur innerhalb von `if`"
+        }
+      ],
+      "explanation": "`await` pausiert nur die umgebende `async`-Funktion, nicht die ganze Seite."
+    },
+    {
+      "id": "api-begriff",
+      "type": "single",
+      "question": "Was ist eine Web-API?",
+      "options": [
+        {
+          "text": "Eine Schnittstelle, über die ein Server unter bestimmten URLs Daten bereitstellt, meist als JSON",
+          "correct": true
+        },
+        {
+          "text": "Eine Programmiersprache für Server"
+        },
+        {
+          "text": "Ein Browser-Plugin"
+        },
+        {
+          "text": "Eine Datenbank im Browser"
+        }
+      ],
+      "explanation": "Die Doku der API beschreibt URLs, Parameter und das Antwortformat."
+    },
+    {
+      "id": "fetch-ablauf",
+      "type": "gap",
+      "question": "Ergänze den typischen fetch-Ablauf.",
+      "text": "const antwort = {{await}} fetch(url); if (!antwort.{{ok}}) throw new Error(\"Fehler\"); const daten = await antwort.{{json}}();",
+      "explanation": "Erst auf die Antwort warten, dann `ok` prüfen, dann den JSON-Inhalt lesen."
+    },
+    {
+      "id": "antwort-json",
+      "type": "single",
+      "question": "Was macht `await antwort.json()`?",
+      "options": [
+        {
+          "text": "Es liest den Inhalt der Antwort und wandelt JSON in JavaScript-Daten um.",
+          "correct": true
+        },
+        {
+          "text": "Es schickt JSON an den Server."
+        },
+        {
+          "text": "Es prüft, ob die Antwort ok ist."
+        },
+        {
+          "text": "Es speichert die Antwort in `localStorage`."
+        }
+      ],
+      "explanation": "`json()` liefert selbst ein Promise, darum das `await`."
+    },
+    {
+      "id": "drei-zustaende",
+      "type": "multiple",
+      "question": "Welche Zustände sollte eine App beim Laden von Daten zeigen? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Laden",
+          "correct": true
+        },
+        {
+          "text": "Erfolg (die Daten)",
+          "correct": true
+        },
+        {
+          "text": "Fehler mit verständlicher Meldung",
+          "correct": true
+        },
+        {
+          "text": "nichts, bis die Daten da sind"
+        }
+      ],
+      "explanation": "Ein leerer Bildschirm ohne Erklärung ist die schlechteste Antwort."
+    },
+    {
+      "id": "post-body",
+      "type": "code",
+      "question": "Was fehlt, damit der Server die Daten als JSON versteht?",
+      "code": "fetch(\"/api/karten\", {\n  method: \"POST\",\n  body: { frage: \"Was ist fetch?\" },\n});",
+      "language": "js",
+      "options": [
+        {
+          "text": "`body` muss mit `JSON.stringify(…)` zu Text werden, dazu der Header `Content-Type: application/json`.",
+          "correct": true
+        },
+        {
+          "text": "`method` muss `GET` heißen."
+        },
+        {
+          "text": "Die URL muss mit `.json` enden."
+        },
+        {
+          "text": "Es fehlt nichts."
+        }
+      ],
+      "explanation": "Im Body stehen Texte. Ein Objekt muss vorher in JSON umgewandelt werden."
+    },
+    {
+      "id": "cors",
+      "type": "single",
+      "question": "In der Konsole steht ein CORS-Fehler. Was bedeutet das?",
+      "options": [
+        {
+          "text": "Der fremde Server erlaubt deiner Seite nicht, ihn aus dem Browser abzufragen.",
+          "correct": true
+        },
+        {
+          "text": "Dein JavaScript hat einen Syntaxfehler."
+        },
+        {
+          "text": "Das Internet ist nicht erreichbar."
+        },
+        {
+          "text": "Die Antwort war kein JSON."
+        }
+      ],
+      "explanation": "CORS ist eine Entscheidung des Servers. Abhilfe: andere API oder Anfrage über das eigene Backend."
+    },
+    {
+      "id": "api-schluessel-frontend",
+      "type": "single",
+      "question": "Eine API braucht einen geheimen Schlüssel. Wie bindest du sie richtig ein?",
+      "options": [
+        {
+          "text": "Das eigene Backend ruft die API mit dem Schlüssel auf, der Browser fragt nur dein Backend.",
+          "correct": true
+        },
+        {
+          "text": "Schlüssel ins JavaScript schreiben und die Datei minifizieren."
+        },
+        {
+          "text": "Schlüssel im `localStorage` speichern."
+        },
+        {
+          "text": "Schlüssel als URL-Parameter mitschicken."
+        }
+      ],
+      "explanation": "Alles im Browser ist für Nutzer sichtbar. So arbeitet auch der KI-Tutor von Saarcode."
+    }
+  ]
+}

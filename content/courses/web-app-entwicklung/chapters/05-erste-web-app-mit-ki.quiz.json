@@ -6,10 +6,19 @@
       "type": "single",
       "question": "Womit beginnst du, wenn du eine Web-App mit KI bauen willst?",
       "options": [
-        { "text": "Mit dem Aufschreiben der Anforderungen", "correct": true },
-        { "text": "Mit dem Kopieren von Beispielcode aus dem Internet" },
-        { "text": "Mit einem möglichst kurzen Prompt" },
-        { "text": "Mit dem Design der Farben" }
+        {
+          "text": "Mit dem Aufschreiben der Anforderungen",
+          "correct": true
+        },
+        {
+          "text": "Mit dem Kopieren von Beispielcode aus dem Internet"
+        },
+        {
+          "text": "Mit einem möglichst kurzen Prompt"
+        },
+        {
+          "text": "Mit dem Design der Farben"
+        }
       ],
       "explanation": "Erst Anforderungen, dann Prompt, dann Code. Je klarer die Anforderungen, desto besser das Ergebnis."
     },
@@ -27,10 +36,19 @@
       "code": "Du bist ein erfahrener Webentwickler und erklärst Anfängern.\nBaue eine Lernkarten-App mit reinem HTML, CSS und JavaScript (ohne Frameworks).\nKommentiere den Code auf Deutsch.",
       "language": "text",
       "options": [
-        { "text": "„mit reinem HTML, CSS und JavaScript (ohne Frameworks)“", "correct": true },
-        { "text": "„Du bist ein erfahrener Webentwickler“" },
-        { "text": "„Baue eine Lernkarten-App“" },
-        { "text": "„Kommentiere den Code auf Deutsch“" }
+        {
+          "text": "„mit reinem HTML, CSS und JavaScript (ohne Frameworks)“",
+          "correct": true
+        },
+        {
+          "text": "„Du bist ein erfahrener Webentwickler“"
+        },
+        {
+          "text": "„Baue eine Lernkarten-App“"
+        },
+        {
+          "text": "„Kommentiere den Code auf Deutsch“"
+        }
       ],
       "explanation": "Die Rolle ist der Webentwickler, das Ziel die Lernkarten-App, der Rahmen die erlaubte Technik und das Format die Kommentierung."
     },
@@ -39,11 +57,25 @@
       "type": "multiple",
       "question": "Welche Bausteine einer Web-App stecken schon in der Lernkarten-App? Wähle alle passenden aus.",
       "options": [
-        { "text": "Daten (die Karten)", "correct": true },
-        { "text": "Darstellung", "correct": true },
-        { "text": "Interaktion (Karte umdrehen)", "correct": true },
-        { "text": "Speichern (Fortschritt)", "correct": true },
-        { "text": "Eine Datenbank auf einem Server" }
+        {
+          "text": "Daten (die Karten)",
+          "correct": true
+        },
+        {
+          "text": "Darstellung",
+          "correct": true
+        },
+        {
+          "text": "Interaktion (Karte umdrehen)",
+          "correct": true
+        },
+        {
+          "text": "Speichern (Fortschritt)",
+          "correct": true
+        },
+        {
+          "text": "Eine Datenbank auf einem Server"
+        }
       ],
       "explanation": "Die Lernkarten-App speichert im Browser (`localStorage`), eine Server-Datenbank braucht sie nicht."
     },
@@ -52,10 +84,21 @@
       "type": "multiple",
       "question": "Welche typischen Fallen gibt es bei KI-generiertem Code? Wähle alle passenden aus.",
       "options": [
-        { "text": "Zu große Antworten, die schwer zu prüfen sind", "correct": true },
-        { "text": "Veraltete Muster", "correct": true },
-        { "text": "Code läuft, ist aber trotzdem falsch.", "correct": true },
-        { "text": "KI-Code läuft grundsätzlich nicht im Browser." }
+        {
+          "text": "Zu große Antworten, die schwer zu prüfen sind",
+          "correct": true
+        },
+        {
+          "text": "Veraltete Muster",
+          "correct": true
+        },
+        {
+          "text": "Code läuft, ist aber trotzdem falsch.",
+          "correct": true
+        },
+        {
+          "text": "KI-Code läuft grundsätzlich nicht im Browser."
+        }
       ],
       "explanation": "KI-Code kann gut funktionieren. Er muss aber gelesen, getestet und verstanden werden."
     },
@@ -64,10 +107,19 @@
       "type": "single",
       "question": "Wo gehört ein API-Schlüssel hin?",
       "options": [
-        { "text": "Auf den Server bzw. in Umgebungsvariablen, nie in Frontend-Code", "correct": true },
-        { "text": "In die `app.js`, damit die App ihn direkt nutzen kann" },
-        { "text": "In einen HTML-Kommentar, den Nutzer nicht sehen" },
-        { "text": "In `localStorage`, dort ist er sicher" }
+        {
+          "text": "Auf den Server bzw. in Umgebungsvariablen, nie in Frontend-Code",
+          "correct": true
+        },
+        {
+          "text": "In die `app.js`, damit die App ihn direkt nutzen kann"
+        },
+        {
+          "text": "In einen HTML-Kommentar, den Nutzer nicht sehen"
+        },
+        {
+          "text": "In `localStorage`, dort ist er sicher"
+        }
       ],
       "explanation": "Alles, was im Browser ankommt, kann jeder lesen, auch Kommentare und `localStorage`."
     },
@@ -76,10 +128,19 @@
       "type": "single",
       "question": "Deine App funktioniert nicht und du weißt nicht, warum. Was ist der beste erste Schritt?",
       "options": [
-        { "text": "Die Konsole in den Entwicklertools (`F12`) öffnen und die Fehlermeldung lesen", "correct": true },
-        { "text": "Den gesamten Code löschen und neu generieren lassen" },
-        { "text": "Einen anderen Browser installieren" },
-        { "text": "Die Datei umbenennen" }
+        {
+          "text": "Die Konsole in den Entwicklertools (`F12`) öffnen und die Fehlermeldung lesen",
+          "correct": true
+        },
+        {
+          "text": "Den gesamten Code löschen und neu generieren lassen"
+        },
+        {
+          "text": "Einen anderen Browser installieren"
+        },
+        {
+          "text": "Die Datei umbenennen"
+        }
       ],
       "explanation": "Fehlermeldungen in der Konsole sind der beste Hinweis. Die kannst du auch der KI zeigen."
     },
@@ -88,12 +149,109 @@
       "type": "single",
       "question": "Selbst programmieren oder KI nutzen?",
       "options": [
-        { "text": "Beides: Die KI beschleunigt, aber nur wer den Code versteht, kann ihn prüfen und erweitern.", "correct": true },
-        { "text": "Nur KI, selbst programmieren ist überholt." },
-        { "text": "Nur selbst programmieren, KI-Code ist immer fehlerhaft." },
-        { "text": "KI nur für Design, Code immer selbst schreiben." }
+        {
+          "text": "Beides: Die KI beschleunigt, aber nur wer den Code versteht, kann ihn prüfen und erweitern.",
+          "correct": true
+        },
+        {
+          "text": "Nur KI, selbst programmieren ist überholt."
+        },
+        {
+          "text": "Nur selbst programmieren, KI-Code ist immer fehlerhaft."
+        },
+        {
+          "text": "KI nur für Design, Code immer selbst schreiben."
+        }
       ],
       "explanation": "Darum lernst du in diesem Buch immer beide Wege."
+    },
+    {
+      "id": "iterativ",
+      "type": "single",
+      "question": "Warum ist es besser, eine App mit KI in kleinen Schritten zu bauen?",
+      "options": [
+        {
+          "text": "Kleine Antworten lassen sich prüfen und Fehler einem Schritt zuordnen.",
+          "correct": true
+        },
+        {
+          "text": "Die KI kann keine langen Antworten schreiben."
+        },
+        {
+          "text": "Kleine Schritte kosten keine Rechenzeit."
+        },
+        {
+          "text": "Weil große Prompts verboten sind."
+        }
+      ],
+      "explanation": "Iteratives Arbeiten heißt: ein Schritt, ausprobieren, verstehen, dann der nächste."
+    },
+    {
+      "id": "pruefbar",
+      "type": "single",
+      "question": "Welche Anforderung ist am besten prüfbar?",
+      "options": [
+        {
+          "text": "Der Fortschritt bleibt nach dem Neuladen erhalten.",
+          "correct": true
+        },
+        {
+          "text": "Die App soll schön aussehen."
+        },
+        {
+          "text": "Die App soll benutzerfreundlich sein."
+        },
+        {
+          "text": "Die App soll modern sein."
+        }
+      ],
+      "explanation": "Eine gute Anforderung lässt sich eindeutig mit Ja oder Nein überprüfen."
+    },
+    {
+      "id": "ki-grenzen",
+      "type": "multiple",
+      "question": "Was gilt für KI-Assistenten beim Programmieren? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Sie können Funktionen erfinden, die es nicht gibt.",
+          "correct": true
+        },
+        {
+          "text": "Ihr Wissen hat einen Stichtag.",
+          "correct": true
+        },
+        {
+          "text": "Sie kennen deinen Kontext nur, wenn du ihn mitgibst.",
+          "correct": true
+        },
+        {
+          "text": "Ihr Code ist immer fehlerfrei, wenn er läuft."
+        }
+      ],
+      "explanation": "KI ist schnell und hilfreich, aber die Verantwortung für den Code bleibt bei dir."
+    },
+    {
+      "id": "modulo-ki",
+      "type": "code",
+      "question": "Es gibt 4 Karten, `index` ist `3`. Welchen Wert hat `index` danach?",
+      "code": "index = (index + 1) % karten.length;",
+      "language": "js",
+      "options": [
+        {
+          "text": "`0`",
+          "correct": true
+        },
+        {
+          "text": "`4`"
+        },
+        {
+          "text": "`1`"
+        },
+        {
+          "text": "`3`"
+        }
+      ],
+      "explanation": "4 % 4 ergibt Rest 0. So beginnt die Kartenrunde wieder von vorn."
     }
   ]
 }

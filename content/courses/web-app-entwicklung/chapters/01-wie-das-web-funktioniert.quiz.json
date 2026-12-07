@@ -6,10 +6,19 @@
       "type": "single",
       "question": "Wer stellt beim Aufruf einer Webseite die Anfrage?",
       "options": [
-        { "text": "Der Browser als Client", "correct": true },
-        { "text": "Der Server" },
-        { "text": "Das DNS" },
-        { "text": "Die Datenbank" }
+        {
+          "text": "Der Browser als Client",
+          "correct": true
+        },
+        {
+          "text": "Der Server"
+        },
+        {
+          "text": "Das DNS"
+        },
+        {
+          "text": "Die Datenbank"
+        }
       ],
       "explanation": "Der Client (dein Browser) fragt, der Server antwortet."
     },
@@ -18,10 +27,19 @@
       "type": "single",
       "question": "Welche Aufgabe hat das DNS?",
       "options": [
-        { "text": "Es übersetzt eine Domain wie `www.htwsaar.de` in eine IP-Adresse.", "correct": true },
-        { "text": "Es verschlüsselt die Verbindung zwischen Browser und Server." },
-        { "text": "Es zeichnet die Webseite im Browser." },
-        { "text": "Es speichert die Daten einer Web-App." }
+        {
+          "text": "Es übersetzt eine Domain wie `www.htwsaar.de` in eine IP-Adresse.",
+          "correct": true
+        },
+        {
+          "text": "Es verschlüsselt die Verbindung zwischen Browser und Server."
+        },
+        {
+          "text": "Es zeichnet die Webseite im Browser."
+        },
+        {
+          "text": "Es speichert die Daten einer Web-App."
+        }
       ],
       "explanation": "DNS ist das Telefonbuch des Internets: Name rein, IP-Adresse raus. Für die Verschlüsselung sorgt HTTPS."
     },
@@ -30,10 +48,19 @@
       "type": "single",
       "question": "In welcher Reihenfolge laufen die Schritte beim Aufruf einer Webseite ab?",
       "options": [
-        { "text": "DNS-Abfrage → HTTP-Anfrage → Antwort des Servers → Browser zeichnet die Seite", "correct": true },
-        { "text": "HTTP-Anfrage → DNS-Abfrage → Browser zeichnet die Seite → Antwort des Servers" },
-        { "text": "Browser zeichnet die Seite → DNS-Abfrage → HTTP-Anfrage → Antwort des Servers" },
-        { "text": "Antwort des Servers → HTTP-Anfrage → DNS-Abfrage → Browser zeichnet die Seite" }
+        {
+          "text": "DNS-Abfrage → HTTP-Anfrage → Antwort des Servers → Browser zeichnet die Seite",
+          "correct": true
+        },
+        {
+          "text": "HTTP-Anfrage → DNS-Abfrage → Browser zeichnet die Seite → Antwort des Servers"
+        },
+        {
+          "text": "Browser zeichnet die Seite → DNS-Abfrage → HTTP-Anfrage → Antwort des Servers"
+        },
+        {
+          "text": "Antwort des Servers → HTTP-Anfrage → DNS-Abfrage → Browser zeichnet die Seite"
+        }
       ],
       "explanation": "Erst muss der Browser wissen, wohin er fragen soll (DNS), dann fragt er (Request), der Server antwortet (Response) und der Browser stellt das Ergebnis dar."
     },
@@ -49,10 +76,19 @@
       "type": "single",
       "question": "Was unterscheidet HTTPS von HTTP?",
       "options": [
-        { "text": "Die Verbindung ist verschlüsselt.", "correct": true },
-        { "text": "Die Seite lädt immer schneller." },
-        { "text": "HTTPS funktioniert ohne DNS." },
-        { "text": "Mit HTTPS kann man nur Bilder übertragen." }
+        {
+          "text": "Die Verbindung ist verschlüsselt.",
+          "correct": true
+        },
+        {
+          "text": "Die Seite lädt immer schneller."
+        },
+        {
+          "text": "HTTPS funktioniert ohne DNS."
+        },
+        {
+          "text": "Mit HTTPS kann man nur Bilder übertragen."
+        }
       ],
       "explanation": "HTTPS ist HTTP mit Verschlüsselung und heute Standard."
     },
@@ -61,11 +97,24 @@
       "type": "multiple",
       "question": "Welche Sprachen versteht der Browser direkt? Wähle alle passenden aus.",
       "options": [
-        { "text": "HTML", "correct": true },
-        { "text": "CSS", "correct": true },
-        { "text": "JavaScript", "correct": true },
-        { "text": "SQL" },
-        { "text": "Java" }
+        {
+          "text": "HTML",
+          "correct": true
+        },
+        {
+          "text": "CSS",
+          "correct": true
+        },
+        {
+          "text": "JavaScript",
+          "correct": true
+        },
+        {
+          "text": "SQL"
+        },
+        {
+          "text": "Java"
+        }
       ],
       "explanation": "Im Browser landet am Ende immer HTML, CSS und JavaScript, auch bei Seiten aus Frameworks oder KI-Tools. SQL läuft in der Datenbank, Java ist eine andere Sprache als JavaScript."
     },
@@ -74,10 +123,19 @@
       "type": "single",
       "question": "Welche Zuordnung stimmt?",
       "options": [
-        { "text": "HTML = Struktur, CSS = Aussehen, JavaScript = Verhalten", "correct": true },
-        { "text": "HTML = Aussehen, CSS = Verhalten, JavaScript = Struktur" },
-        { "text": "HTML = Verhalten, CSS = Struktur, JavaScript = Aussehen" },
-        { "text": "HTML = Struktur, CSS = Verhalten, JavaScript = Aussehen" }
+        {
+          "text": "HTML = Struktur, CSS = Aussehen, JavaScript = Verhalten",
+          "correct": true
+        },
+        {
+          "text": "HTML = Aussehen, CSS = Verhalten, JavaScript = Struktur"
+        },
+        {
+          "text": "HTML = Verhalten, CSS = Struktur, JavaScript = Aussehen"
+        },
+        {
+          "text": "HTML = Struktur, CSS = Verhalten, JavaScript = Aussehen"
+        }
       ],
       "explanation": "Skelett (HTML), Kleidung (CSS), Muskeln (JavaScript)."
     },
@@ -86,12 +144,130 @@
       "type": "multiple",
       "question": "Was spricht eher für eine **Web-App** als für eine reine Website? Wähle alle passenden aus.",
       "options": [
-        { "text": "Man meldet sich an und sieht eigene Daten.", "correct": true },
-        { "text": "Eingaben verändern, was die Anwendung anzeigt.", "correct": true },
-        { "text": "Sie braucht ein Backend mit Datenbank.", "correct": true },
-        { "text": "Alle Besucher sehen dieselben Inhalte." }
+        {
+          "text": "Man meldet sich an und sieht eigene Daten.",
+          "correct": true
+        },
+        {
+          "text": "Eingaben verändern, was die Anwendung anzeigt.",
+          "correct": true
+        },
+        {
+          "text": "Sie braucht ein Backend mit Datenbank.",
+          "correct": true
+        },
+        {
+          "text": "Alle Besucher sehen dieselben Inhalte."
+        }
       ],
       "explanation": "Web-Apps reagieren auf dich und speichern Daten, dafür brauchen sie meist ein Backend. Gleicher Inhalt für alle ist typisch für eine Website."
+    },
+    {
+      "id": "internet-web",
+      "type": "single",
+      "question": "Was ist der Unterschied zwischen Internet und Web?",
+      "options": [
+        {
+          "text": "Das Internet ist das Netz aus verbundenen Rechnern, das Web ist ein Dienst darauf (Seiten, Links, HTTP).",
+          "correct": true
+        },
+        {
+          "text": "Es gibt keinen, beide Begriffe meinen dasselbe."
+        },
+        {
+          "text": "Das Web ist die Hardware, das Internet die Software."
+        },
+        {
+          "text": "Das Internet ist nur für E-Mails, das Web für alles andere."
+        }
+      ],
+      "explanation": "Über das Internet laufen viele Dienste, z. B. E-Mail und Videotelefonie. Das **Web** ist einer davon."
+    },
+    {
+      "id": "http-methode-post",
+      "type": "single",
+      "question": "Mit welcher HTTP-Methode schickt man typischerweise ein Formular ab, das etwas Neues anlegt?",
+      "options": [
+        {
+          "text": "`POST`",
+          "correct": true
+        },
+        {
+          "text": "`GET`"
+        },
+        {
+          "text": "`DELETE`"
+        },
+        {
+          "text": "`HEAD`"
+        }
+      ],
+      "explanation": "`GET` holt Daten, `POST` sendet Daten und legt meist etwas Neues an."
+    },
+    {
+      "id": "statuscodes",
+      "type": "multiple",
+      "question": "Welche Aussagen über Statuscodes stimmen? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "`200` bedeutet Erfolg.",
+          "correct": true
+        },
+        {
+          "text": "`404` bedeutet, dass die Ressource nicht gefunden wurde.",
+          "correct": true
+        },
+        {
+          "text": "`500` deutet auf einen Fehler im Server hin.",
+          "correct": true
+        },
+        {
+          "text": "`301` bedeutet, dass der Nutzer nicht angemeldet ist."
+        }
+      ],
+      "explanation": "`2xx` Erfolg, `3xx` Umleitung, `4xx` Fehler des Clients, `5xx` Fehler des Servers. `301` ist eine dauerhafte Umleitung."
+    },
+    {
+      "id": "zustandslos",
+      "type": "single",
+      "question": "HTTP ist zustandslos. Wie erkennt eine Web-App trotzdem, dass du angemeldet bist?",
+      "options": [
+        {
+          "text": "Der Browser schickt bei jeder Anfrage ein Cookie mit einer Sitzungskennung mit.",
+          "correct": true
+        },
+        {
+          "text": "Der Server merkt sich die IP-Adresse für immer."
+        },
+        {
+          "text": "Das DNS speichert die Anmeldung."
+        },
+        {
+          "text": "Gar nicht, man muss sich bei jeder Seite neu anmelden."
+        }
+      ],
+      "explanation": "Das Cookie wird automatisch bei jeder Anfrage mitgeschickt, so erkennt der Server die Sitzung wieder."
+    },
+    {
+      "id": "frontend-backend",
+      "type": "single",
+      "question": "Wo darf ein geheimer API-Schlüssel stehen?",
+      "options": [
+        {
+          "text": "Nur im Backend, also auf dem Server.",
+          "correct": true
+        },
+        {
+          "text": "Im JavaScript des Frontends, wenn die Datei gut versteckt ist."
+        },
+        {
+          "text": "In einem HTML-Kommentar."
+        },
+        {
+          "text": "Im `localStorage` des Browsers."
+        }
+      ],
+      "explanation": "Alles im Frontend kann jeder über die Entwicklertools lesen. Geheimnisse gehören ins Backend."
     }
   ]
 }

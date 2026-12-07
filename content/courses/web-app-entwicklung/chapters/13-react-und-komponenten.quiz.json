@@ -1,0 +1,219 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "komponente",
+      "type": "single",
+      "question": "Was ist eine Komponente in React?",
+      "options": [
+        {
+          "text": "Eine Funktion, die einen Teil der Oberfläche beschreibt und wiederverwendet werden kann",
+          "correct": true
+        },
+        {
+          "text": "Eine CSS-Datei"
+        },
+        {
+          "text": "Ein Server"
+        },
+        {
+          "text": "Eine Datenbanktabelle"
+        }
+      ],
+      "explanation": "Komponenten setzen sich zu größeren Komponenten und ganzen Seiten zusammen."
+    },
+    {
+      "id": "classname",
+      "type": "single",
+      "question": "Wie heißt das HTML-Attribut `class` in JSX?",
+      "options": [
+        {
+          "text": "`className`",
+          "correct": true
+        },
+        {
+          "text": "`cssClass`"
+        },
+        {
+          "text": "`class`"
+        },
+        {
+          "text": "`styleClass`"
+        }
+      ],
+      "explanation": "`class` ist in JavaScript ein reserviertes Wort."
+    },
+    {
+      "id": "grossbuchstabe",
+      "type": "single",
+      "question": "Warum beginnen Komponenten-Namen mit einem Großbuchstaben (`Karte`)?",
+      "options": [
+        {
+          "text": "Damit React sie von normalen HTML-Elementen unterscheiden kann",
+          "correct": true
+        },
+        {
+          "text": "Weil JavaScript es verlangt"
+        },
+        {
+          "text": "Damit sie schneller laden"
+        },
+        {
+          "text": "Das ist nur eine Stilfrage"
+        }
+      ],
+      "explanation": "`<karte>` wäre für React ein HTML-Element, `<Karte>` eine Komponente."
+    },
+    {
+      "id": "props",
+      "type": "single",
+      "question": "Was sind Props?",
+      "options": [
+        {
+          "text": "Eingaben, die eine Komponente von ihrer Elternkomponente bekommt",
+          "correct": true
+        },
+        {
+          "text": "Der eigene, veränderliche Zustand einer Komponente"
+        },
+        {
+          "text": "CSS-Eigenschaften"
+        },
+        {
+          "text": "Datenbankfelder"
+        }
+      ],
+      "explanation": "Props fließen von oben nach unten und werden in der Komponente nicht verändert."
+    },
+    {
+      "id": "key",
+      "type": "single",
+      "question": "Warum braucht jedes Element einer Liste in React einen `key`?",
+      "options": [
+        {
+          "text": "Damit React Elemente beim Aktualisieren eindeutig wiedererkennt",
+          "correct": true
+        },
+        {
+          "text": "Damit die Liste sortiert wird"
+        },
+        {
+          "text": "Für die Barrierefreiheit"
+        },
+        {
+          "text": "Damit man sie anklicken kann"
+        }
+      ],
+      "explanation": "Ein guter `key` ist eine stabile ID, z. B. `karte.id`."
+    },
+    {
+      "id": "jsx-bedingung",
+      "type": "code",
+      "question": "Was wird angezeigt, wenn `gelernt` den Wert `false` hat?",
+      "code": "<p>{gelernt && \"✓ \"}{frage}</p>",
+      "language": "jsx",
+      "options": [
+        {
+          "text": "nur die Frage",
+          "correct": true
+        },
+        {
+          "text": "„✓ “ und die Frage"
+        },
+        {
+          "text": "„false“ und die Frage"
+        },
+        {
+          "text": "nichts"
+        }
+      ],
+      "explanation": "Mit `&&` wird der rechte Teil nur angezeigt, wenn der linke wahr ist."
+    },
+    {
+      "id": "usestate-klick",
+      "type": "code",
+      "question": "Was zeigt der Button nach zwei Klicks?",
+      "code": "function Zaehler() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{n}</button>;\n}",
+      "language": "jsx",
+      "options": [
+        {
+          "text": "`2`",
+          "correct": true
+        },
+        {
+          "text": "`0`"
+        },
+        {
+          "text": "`1`"
+        },
+        {
+          "text": "`n`"
+        }
+      ],
+      "explanation": "Jeder Aufruf von `setN` ändert den Zustand, React rendert die Komponente neu."
+    },
+    {
+      "id": "render-automatisch",
+      "type": "single",
+      "question": "Was übernimmt React im Vergleich zu deinem `render()` aus Kapitel 9?",
+      "options": [
+        {
+          "text": "Es rendert nach jeder State-Änderung automatisch neu und ändert im DOM nur, was nötig ist.",
+          "correct": true
+        },
+        {
+          "text": "Es speichert die Daten in einer Datenbank."
+        },
+        {
+          "text": "Es ersetzt HTML und CSS komplett."
+        },
+        {
+          "text": "Es macht Event-Listener überflüssig, weil es keine Klicks gibt."
+        }
+      ],
+      "explanation": "Das Muster „Zustand → Darstellung“ ist in React eingebaut."
+    },
+    {
+      "id": "nextjs",
+      "type": "single",
+      "question": "Was ist Next.js?",
+      "options": [
+        {
+          "text": "Ein Framework auf Basis von React mit Routing, Server-Code und Optimierungen",
+          "correct": true
+        },
+        {
+          "text": "Eine neue Version von JavaScript"
+        },
+        {
+          "text": "Ein Browser"
+        },
+        {
+          "text": "Eine Datenbank"
+        }
+      ],
+      "explanation": "Auch Saarcode ist mit Next.js gebaut."
+    },
+    {
+      "id": "framework-noetig",
+      "type": "single",
+      "question": "Wann lohnt sich ein Framework wie React eher nicht?",
+      "options": [
+        {
+          "text": "Für eine kleine Seite oder ein kleines Tool mit wenig Zustand",
+          "correct": true
+        },
+        {
+          "text": "Für eine App mit vielen Ansichten und mehreren Entwicklern"
+        },
+        {
+          "text": "Für eine App mit viel Zustand"
+        },
+        {
+          "text": "Für eine Lernplattform wie Moodle"
+        }
+      ],
+      "explanation": "Kleine Projekte sind mit reinem HTML, CSS und JavaScript schneller und einfacher."
+    }
+  ]
+}

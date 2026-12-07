@@ -22,10 +22,19 @@
       "code": "<a href=\"https://www.htwsaar.de\">Zur htw saar</a>",
       "language": "html",
       "options": [
-        { "text": "Ein Attribut, das das Linkziel angibt", "correct": true },
-        { "text": "Ein eigenes Element" },
-        { "text": "Der sichtbare Text des Links" },
-        { "text": "Ein CSS-Selektor" }
+        {
+          "text": "Ein Attribut, das das Linkziel angibt",
+          "correct": true
+        },
+        {
+          "text": "Ein eigenes Element"
+        },
+        {
+          "text": "Der sichtbare Text des Links"
+        },
+        {
+          "text": "Ein CSS-Selektor"
+        }
       ],
       "explanation": "Attribute stehen im öffnenden Tag und liefern Zusatzinformationen. Der sichtbare Text ist „Zur htw saar“."
     },
@@ -34,10 +43,19 @@
       "type": "single",
       "question": "Wozu dient das Attribut `alt` bei `<img>`?",
       "options": [
-        { "text": "Es beschreibt das Bild, z. B. für Screenreader.", "correct": true },
-        { "text": "Es legt die Bildgröße fest." },
-        { "text": "Es gibt den Speicherort des Bildes an." },
-        { "text": "Es zeigt ein alternatives Bild beim Überfahren mit der Maus." }
+        {
+          "text": "Es beschreibt das Bild, z. B. für Screenreader.",
+          "correct": true
+        },
+        {
+          "text": "Es legt die Bildgröße fest."
+        },
+        {
+          "text": "Es gibt den Speicherort des Bildes an."
+        },
+        {
+          "text": "Es zeigt ein alternatives Bild beim Überfahren mit der Maus."
+        }
       ],
       "explanation": "`alt` ist der Alternativtext. Den Speicherort gibt `src` an."
     },
@@ -46,10 +64,19 @@
       "type": "single",
       "question": "Mit welchen Elementen baust du eine **nummerierte** Liste?",
       "options": [
-        { "text": "`<ol>` mit `<li>`", "correct": true },
-        { "text": "`<ul>` mit `<li>`" },
-        { "text": "`<list>` mit `<item>`" },
-        { "text": "`<ol>` mit `<p>`" }
+        {
+          "text": "`<ol>` mit `<li>`",
+          "correct": true
+        },
+        {
+          "text": "`<ul>` mit `<li>`"
+        },
+        {
+          "text": "`<list>` mit `<item>`"
+        },
+        {
+          "text": "`<ol>` mit `<p>`"
+        }
       ],
       "explanation": "`ol` = ordered list (nummeriert), `ul` = unordered list (Aufzählung). Die Einträge sind immer `<li>`."
     },
@@ -58,10 +85,19 @@
       "type": "single",
       "question": "Welche Überschrift ist die wichtigste?",
       "options": [
-        { "text": "`<h1>`", "correct": true },
-        { "text": "`<h6>`" },
-        { "text": "`<header>`" },
-        { "text": "`<title>`" }
+        {
+          "text": "`<h1>`",
+          "correct": true
+        },
+        {
+          "text": "`<h6>`"
+        },
+        {
+          "text": "`<header>`"
+        },
+        {
+          "text": "`<title>`"
+        }
       ],
       "explanation": "Es gibt `<h1>` bis `<h6>`, `<h1>` ist die wichtigste. `<title>` steht im Kopf und erscheint im Browser-Tab."
     },
@@ -70,11 +106,24 @@
       "type": "multiple",
       "question": "Welche Elemente sind **semantische** Elemente, die ihre Bedeutung ausdrücken? Wähle alle passenden aus.",
       "options": [
-        { "text": "`<header>`", "correct": true },
-        { "text": "`<main>`", "correct": true },
-        { "text": "`<footer>`", "correct": true },
-        { "text": "`<div>`" },
-        { "text": "`<span>`" }
+        {
+          "text": "`<header>`",
+          "correct": true
+        },
+        {
+          "text": "`<main>`",
+          "correct": true
+        },
+        {
+          "text": "`<footer>`",
+          "correct": true
+        },
+        {
+          "text": "`<div>`"
+        },
+        {
+          "text": "`<span>`"
+        }
       ],
       "explanation": "`<div>` und `<span>` sind neutrale Kästen ohne Bedeutung. `<header>`, `<main>` und `<footer>` sagen, welche Rolle der Inhalt hat."
     },
@@ -83,10 +132,21 @@
       "type": "multiple",
       "question": "Wem hilft semantisches HTML? Wähle alle passenden aus.",
       "options": [
-        { "text": "Screenreadern (Barrierefreiheit)", "correct": true },
-        { "text": "Suchmaschinen", "correct": true },
-        { "text": "Dir selbst beim Lesen des Codes", "correct": true },
-        { "text": "Es macht die Seite automatisch farbig." }
+        {
+          "text": "Screenreadern (Barrierefreiheit)",
+          "correct": true
+        },
+        {
+          "text": "Suchmaschinen",
+          "correct": true
+        },
+        {
+          "text": "Dir selbst beim Lesen des Codes",
+          "correct": true
+        },
+        {
+          "text": "Es macht die Seite automatisch farbig."
+        }
       ],
       "explanation": "Semantik betrifft Bedeutung, nicht Aussehen. Für Farben ist CSS zuständig."
     },
@@ -97,12 +157,135 @@
       "code": "<ul>\n  <li>HTML</li>\n  <li>CSS\n  <li>JavaScript</li>\n</ul>",
       "language": "html",
       "options": [
-        { "text": "Das zweite `<li>` wird nicht geschlossen.", "correct": true },
-        { "text": "`<ul>` darf keine `<li>` enthalten." },
-        { "text": "Listen brauchen ein `href`-Attribut." },
-        { "text": "Es ist kein Fehler enthalten." }
+        {
+          "text": "Das zweite `<li>` wird nicht geschlossen.",
+          "correct": true
+        },
+        {
+          "text": "`<ul>` darf keine `<li>` enthalten."
+        },
+        {
+          "text": "Listen brauchen ein `href`-Attribut."
+        },
+        {
+          "text": "Es ist kein Fehler enthalten."
+        }
       ],
       "explanation": "Nach „CSS“ fehlt `</li>`. Browser verzeihen das oft, sauber ist es trotzdem nicht."
+    },
+    {
+      "id": "leeres-element",
+      "type": "single",
+      "question": "Welches Element ist ein leeres Element ohne schließendes Tag?",
+      "options": [
+        {
+          "text": "`<img>`",
+          "correct": true
+        },
+        {
+          "text": "`<p>`"
+        },
+        {
+          "text": "`<ul>`"
+        },
+        {
+          "text": "`<a>`"
+        }
+      ],
+      "explanation": "`<img>`, `<br>`, `<input>` und `<meta>` haben keinen Inhalt und darum kein schließendes Tag."
+    },
+    {
+      "id": "verschachtelung",
+      "type": "code",
+      "question": "Was ist an diesem HTML falsch?",
+      "code": "<p>Das ist <strong>sehr</p> wichtig.</strong>",
+      "language": "html",
+      "options": [
+        {
+          "text": "Die Elemente werden in der falschen Reihenfolge geschlossen.",
+          "correct": true
+        },
+        {
+          "text": "`<strong>` darf nicht in `<p>` stehen."
+        },
+        {
+          "text": "Es fehlt ein `alt`-Attribut."
+        },
+        {
+          "text": "Nichts, das ist korrekt."
+        }
+      ],
+      "explanation": "Was zuletzt geöffnet wurde, muss zuerst geschlossen werden: erst `</strong>`, dann `</p>`."
+    },
+    {
+      "id": "ol-ul",
+      "type": "single",
+      "question": "Du schreibst eine Schritt-für-Schritt-Anleitung. Welche Liste passt?",
+      "options": [
+        {
+          "text": "`<ol>`, weil die Reihenfolge wichtig ist",
+          "correct": true
+        },
+        {
+          "text": "`<ul>`, weil sie kürzer ist"
+        },
+        {
+          "text": "`<dl>`, weil es Schritte sind"
+        },
+        {
+          "text": "eine Tabelle"
+        }
+      ],
+      "explanation": "Bei einer festen Reihenfolge nimmst du die nummerierte Liste `<ol>`."
+    },
+    {
+      "id": "tabelle-layout",
+      "type": "single",
+      "question": "Wofür sind HTML-Tabellen gedacht?",
+      "options": [
+        {
+          "text": "Für tabellarische Daten wie einen Stundenplan",
+          "correct": true
+        },
+        {
+          "text": "Für das Layout der ganzen Seite"
+        },
+        {
+          "text": "Für Navigationsmenüs"
+        },
+        {
+          "text": "Für Formulare"
+        }
+      ],
+      "explanation": "Layouts baut man mit CSS (Flexbox, Grid). Tabellen sind für Daten."
+    },
+    {
+      "id": "anker-link",
+      "type": "gap",
+      "question": "Ergänze den Link, der zu dem Element mit `id=\"kontakt\"` auf derselben Seite springt.",
+      "text": "<a href=\"{{#kontakt}}\">Zum Kontakt</a>",
+      "explanation": "Ein Anker-Link beginnt mit `#` und nennt die `id` des Ziels."
+    },
+    {
+      "id": "div-button",
+      "type": "single",
+      "question": "Warum sollte man für eine klickbare Aktion `<button>` statt `<div>` verwenden?",
+      "options": [
+        {
+          "text": "Ein Button ist automatisch per Tastatur bedienbar und wird von Screenreadern als Button erkannt.",
+          "correct": true
+        },
+        {
+          "text": "`<div>` kann man nicht anklicken."
+        },
+        {
+          "text": "`<button>` ist schneller zu laden."
+        },
+        {
+          "text": "Es gibt keinen Unterschied."
+        }
+      ],
+      "explanation": "Echte Bedienelemente bringen Tastaturbedienung und Bedeutung für Hilfstechnologien gratis mit."
     }
   ]
 }

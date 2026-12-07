@@ -13,10 +13,19 @@
       "type": "single",
       "question": "Welcher Selektor trifft alle Elemente mit `class=\"hinweis\"`?",
       "options": [
-        { "text": "`.hinweis`", "correct": true },
-        { "text": "`#hinweis`" },
-        { "text": "`hinweis`" },
-        { "text": "`*hinweis`" }
+        {
+          "text": "`.hinweis`",
+          "correct": true
+        },
+        {
+          "text": "`#hinweis`"
+        },
+        {
+          "text": "`hinweis`"
+        },
+        {
+          "text": "`*hinweis`"
+        }
       ],
       "explanation": "Punkt = Klasse, Raute = ID, ohne Zeichen = Elementname."
     },
@@ -27,10 +36,19 @@
       "code": "nav a {\n  text-decoration: none;\n}",
       "language": "css",
       "options": [
-        { "text": "Alle Links innerhalb von `nav`", "correct": true },
-        { "text": "Alle `nav`-Elemente und alle Links" },
-        { "text": "Nur das erste `a` auf der Seite" },
-        { "text": "Ein Element mit der Klasse `nav-a`" }
+        {
+          "text": "Alle Links innerhalb von `nav`",
+          "correct": true
+        },
+        {
+          "text": "Alle `nav`-Elemente und alle Links"
+        },
+        {
+          "text": "Nur das erste `a` auf der Seite"
+        },
+        {
+          "text": "Ein Element mit der Klasse `nav-a`"
+        }
       ],
       "explanation": "Ein Leerzeichen zwischen Selektoren bedeutet „innerhalb von“ (Nachfahren-Selektor)."
     },
@@ -39,10 +57,19 @@
       "type": "single",
       "question": "Welche Reihenfolge hat das Box-Modell von **innen nach außen**?",
       "options": [
-        { "text": "Content → Padding → Border → Margin", "correct": true },
-        { "text": "Content → Margin → Border → Padding" },
-        { "text": "Padding → Content → Margin → Border" },
-        { "text": "Margin → Border → Padding → Content" }
+        {
+          "text": "Content → Padding → Border → Margin",
+          "correct": true
+        },
+        {
+          "text": "Content → Margin → Border → Padding"
+        },
+        {
+          "text": "Padding → Content → Margin → Border"
+        },
+        {
+          "text": "Margin → Border → Padding → Content"
+        }
       ],
       "explanation": "Innen der Inhalt, dann Innenabstand (Padding), Rahmen (Border) und außen der Außenabstand (Margin)."
     },
@@ -58,10 +85,19 @@
       "type": "single",
       "question": "Was bewirkt `* { box-sizing: border-box; }`?",
       "options": [
-        { "text": "Padding und Border werden in die angegebene Breite eingerechnet.", "correct": true },
-        { "text": "Alle Elemente bekommen einen Rahmen." },
-        { "text": "Elemente werden nebeneinander angeordnet." },
-        { "text": "Der Außenabstand aller Elemente wird entfernt." }
+        {
+          "text": "Padding und Border werden in die angegebene Breite eingerechnet.",
+          "correct": true
+        },
+        {
+          "text": "Alle Elemente bekommen einen Rahmen."
+        },
+        {
+          "text": "Elemente werden nebeneinander angeordnet."
+        },
+        {
+          "text": "Der Außenabstand aller Elemente wird entfernt."
+        }
       ],
       "explanation": "Mit `border-box` ist ein Element mit `width: 200px` wirklich 200 px breit, inklusive Padding und Border."
     },
@@ -72,10 +108,19 @@
       "code": ".karten {\n  display: flex;\n  gap: 1rem;\n  flex-wrap: wrap;\n}\n.karte {\n  flex: 1 1 250px;\n}",
       "language": "css",
       "options": [
-        { "text": "Sie brechen in die nächste Zeile um.", "correct": true },
-        { "text": "Sie werden ausgeblendet." },
-        { "text": "Sie werden immer schmaler, bis der Text nicht mehr passt." },
-        { "text": "Sie liegen übereinander auf derselben Position." }
+        {
+          "text": "Sie brechen in die nächste Zeile um.",
+          "correct": true
+        },
+        {
+          "text": "Sie werden ausgeblendet."
+        },
+        {
+          "text": "Sie werden immer schmaler, bis der Text nicht mehr passt."
+        },
+        {
+          "text": "Sie liegen übereinander auf derselben Position."
+        }
       ],
       "explanation": "`flex-wrap: wrap` erlaubt den Umbruch, `flex: 1 1 250px` hält jede Karte bei etwa 250 px Mindestbreite."
     },
@@ -84,10 +129,21 @@
       "type": "multiple",
       "question": "Was stimmt über CSS-Variablen wie `--farbe-akzent`? Wähle alle passenden aus.",
       "options": [
-        { "text": "Man definiert sie z. B. in `:root`.", "correct": true },
-        { "text": "Man verwendet sie mit `var(--farbe-akzent)`.", "correct": true },
-        { "text": "Eine Farbe lässt sich so an einer Stelle für die ganze Seite ändern.", "correct": true },
-        { "text": "Sie funktionieren nur mit JavaScript." }
+        {
+          "text": "Man definiert sie z. B. in `:root`.",
+          "correct": true
+        },
+        {
+          "text": "Man verwendet sie mit `var(--farbe-akzent)`.",
+          "correct": true
+        },
+        {
+          "text": "Eine Farbe lässt sich so an einer Stelle für die ganze Seite ändern.",
+          "correct": true
+        },
+        {
+          "text": "Sie funktionieren nur mit JavaScript."
+        }
       ],
       "explanation": "CSS-Variablen sind reines CSS. Auch diese App definiert alle Farben so an einer Stelle."
     },
@@ -96,12 +152,112 @@
       "type": "single",
       "question": "Wie bindest du eine externe CSS-Datei in HTML ein?",
       "options": [
-        { "text": "`<link rel=\"stylesheet\" href=\"style.css\">` im `<head>`", "correct": true },
-        { "text": "`<script src=\"style.css\"></script>` im `<body>`" },
-        { "text": "`<css>style.css</css>` im `<head>`" },
-        { "text": "`<a href=\"style.css\">` am Seitenende" }
+        {
+          "text": "`<link rel=\"stylesheet\" href=\"style.css\">` im `<head>`",
+          "correct": true
+        },
+        {
+          "text": "`<script src=\"style.css\"></script>` im `<body>`"
+        },
+        {
+          "text": "`<css>style.css</css>` im `<head>`"
+        },
+        {
+          "text": "`<a href=\"style.css\">` am Seitenende"
+        }
       ],
       "explanation": "Stylesheets kommen per `<link rel=\"stylesheet\">` in den Kopf der Seite."
+    },
+    {
+      "id": "spezifitaet-id",
+      "type": "single",
+      "question": "Ein Element hat `id=\"intro\"` und `class=\"hinweis\"`. `#intro { color: green }` und `.hinweis { color: orange }` stehen im CSS. Welche Farbe gewinnt?",
+      "options": [
+        {
+          "text": "grün",
+          "correct": true
+        },
+        {
+          "text": "orange"
+        },
+        {
+          "text": "die Regel, die weiter unten steht"
+        },
+        {
+          "text": "schwarz"
+        }
+      ],
+      "explanation": "Ein ID-Selektor ist spezifischer als ein Klassenselektor. Die Reihenfolge zählt nur bei gleicher Spezifität."
+    },
+    {
+      "id": "rem",
+      "type": "single",
+      "question": "Warum ist `rem` eine gute Einheit für Schriftgrößen?",
+      "options": [
+        {
+          "text": "Sie richtet sich nach der Grundschrift, die Nutzer im Browser vergrößern können.",
+          "correct": true
+        },
+        {
+          "text": "Sie ist immer genau 16 Pixel."
+        },
+        {
+          "text": "Sie hängt von der Fensterbreite ab."
+        },
+        {
+          "text": "Sie funktioniert nur auf dem Handy."
+        }
+      ],
+      "explanation": "`rem` ist ein Vielfaches der Grundschriftgröße. Wer sie größer einstellt, bekommt automatisch größere Schrift."
+    },
+    {
+      "id": "hover",
+      "type": "single",
+      "question": "Welcher Selektor trifft einen Link, über dem gerade die Maus ist?",
+      "options": [
+        {
+          "text": "`a:hover`",
+          "correct": true
+        },
+        {
+          "text": "`a.hover`"
+        },
+        {
+          "text": "`a#hover`"
+        },
+        {
+          "text": "`a::hover`"
+        }
+      ],
+      "explanation": "`:hover` ist eine Pseudoklasse für den Zustand „Maus darüber“."
+    },
+    {
+      "id": "inline-block",
+      "type": "single",
+      "question": "Was gilt für Inline-Elemente wie `<span>` oder `<a>`?",
+      "options": [
+        {
+          "text": "Sie fließen im Text mit, `width` wirkt bei ihnen nicht.",
+          "correct": true
+        },
+        {
+          "text": "Sie beginnen immer in einer neuen Zeile."
+        },
+        {
+          "text": "Sie nehmen immer die volle Breite ein."
+        },
+        {
+          "text": "Sie können keinen Text enthalten."
+        }
+      ],
+      "explanation": "Block-Elemente beginnen in einer neuen Zeile, Inline-Elemente fließen mit. Mit `display` lässt sich das ändern."
+    },
+    {
+      "id": "vererbung",
+      "type": "gap",
+      "question": "Ergänze den Satz zur Vererbung in CSS.",
+      "text": "Eigenschaften wie `color` werden an Kinder {{vererbt|weitergegeben}}, `padding` dagegen nicht.",
+      "explanation": "Text-Eigenschaften wie `color` und `font-family` erben Kinder vom Elternelement, Box-Eigenschaften nicht."
     }
   ]
 }

@@ -11,7 +11,7 @@ import { useCourseQuizState } from "./use-quiz-state";
 const SECONDS_PER_QUESTION = 60;
 /** Share of correct answers needed to pass, as in most htw saar exams. */
 const PASS_RATIO = 0.5;
-const SIZES = [10, 20] as const;
+const SIZES = [10, 20, 40] as const;
 
 interface Exam {
   questions: Question[];

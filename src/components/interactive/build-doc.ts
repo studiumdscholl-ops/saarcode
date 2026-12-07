@@ -39,7 +39,7 @@ function runtime(token: string, storage: Record<string, string>, quiet: boolean)
     };
   });
   window.addEventListener("error", function (e) {
-    ${quiet ? "" : "send({ type: 'console', level: 'error', text: (e.error && e.error.name ? e.error.name + ': ' : '') + e.message + (e.lineno ? ' (Zeile ' + e.lineno + ')' : '') });"}
+    ${quiet ? "" : "var line = window.__jsStart && e.lineno >= window.__jsStart ? ' (JavaScript, Zeile ' + (e.lineno - window.__jsStart + 1) + ')' : ''; send({ type: 'console', level: 'error', text: String(e.message).replace(/^Uncaught /, '') + line });"}
   });
   window.addEventListener("unhandledrejection", function (e) {
     ${quiet ? "" : "send({ type: 'console', level: 'error', text: 'Unbehandelter Fehler: ' + show(e.reason) });"}
@@ -89,14 +89,24 @@ export function buildDocument(
 <style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:12px;line-height:1.5}</style>
 <script>${runtime(opts.token, opts.storage, quiet)}</script>
 ${files.css.trim() ? `<style>${files.css.replace(/<\/style/gi, "<\\/style")}</style>` : ""}`;
-  const tail = `${files.js.trim() ? `<script>${safe(files.js)}\n</script>` : ""}
+  // __JS_START__ is replaced below by the line where the learner's JavaScript begins,
+  // so error messages can name the line as the learner sees it in the editor.
+  const tail = `${files.js.trim() ? `<script>__JS_START__</script><script>\n${safe(files.js)}\n</script>` : ""}
 ${opts.checks ? `<script>${checksScript(opts.token, opts.checks.map(safe))}</script>` : ""}`;
 
   if (isFullDoc) {
     // Learner wrote a complete page: put our head first, our scripts at the end.
     let doc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => `${m}${head}`) : `${head}${html}`;
     doc = /<\/body>/i.test(doc) ? doc.replace(/<\/body>/i, () => `${tail}</body>`) : `${doc}${tail}`;
-    return doc;
+    return withLineInfo(doc);
   }
-  return `<!doctype html><html lang="de"><head>${head}</head><body>${html}\n${tail}</body></html>`;
+  return withLineInfo(`<!doctype html><html lang="de"><head>${head}</head><body>${html}\n${tail}</body></html>`);
+}
+
+function withLineInfo(doc: string) {
+  const at = doc.indexOf("__JS_START__");
+  if (at === -1) return doc;
+  // The learner's code starts one line below the marker (after "<script>\n").
+  const line = doc.slice(0, at).split("\n").length + 1;
+  return doc.replace("__JS_START__", () => `window.__jsStart=${line}`);
 }

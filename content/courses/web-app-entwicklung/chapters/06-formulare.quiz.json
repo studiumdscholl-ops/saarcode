@@ -1,0 +1,206 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "label-zweck",
+      "type": "single",
+      "question": "Warum braucht jedes Eingabefeld ein `<label>`?",
+      "options": [
+        {
+          "text": "Screenreader lesen die Beschriftung vor, und ein Klick auf das Label setzt den Cursor ins Feld.",
+          "correct": true
+        },
+        {
+          "text": "Ohne Label wird das Feld nicht angezeigt."
+        },
+        {
+          "text": "Das Label prüft die Eingabe."
+        },
+        {
+          "text": "Labels sind nur für die Optik."
+        }
+      ],
+      "explanation": "Labels machen Felder für alle verständlich und vergrößern die Klickfläche."
+    },
+    {
+      "id": "label-for",
+      "type": "gap",
+      "question": "Ergänze, damit Label und Feld verbunden sind.",
+      "text": "<label {{for}}=\"email\">E-Mail</label> <input {{id}}=\"email\" type=\"email\">",
+      "explanation": "Das Attribut `for` des Labels nennt die `id` des Feldes."
+    },
+    {
+      "id": "placeholder",
+      "type": "single",
+      "question": "Ist ein `placeholder` ein Ersatz für ein Label?",
+      "options": [
+        {
+          "text": "Nein, er verschwindet beim Tippen und hat oft zu wenig Kontrast.",
+          "correct": true
+        },
+        {
+          "text": "Ja, er ist moderner."
+        },
+        {
+          "text": "Ja, wenn er kurz ist."
+        },
+        {
+          "text": "Nur bei Pflichtfeldern."
+        }
+      ],
+      "explanation": "Ein Platzhalter kann ein Beispiel zeigen, die Beschriftung ersetzt er nicht."
+    },
+    {
+      "id": "name-attribut",
+      "type": "single",
+      "question": "Wozu dient das Attribut `name` an einem Formularfeld?",
+      "options": [
+        {
+          "text": "Unter diesem Schlüssel wird der Wert übermittelt, z. B. mit `FormData`.",
+          "correct": true
+        },
+        {
+          "text": "Es ist die sichtbare Beschriftung."
+        },
+        {
+          "text": "Es verbindet das Feld mit dem Label."
+        },
+        {
+          "text": "Es macht das Feld zum Pflichtfeld."
+        }
+      ],
+      "explanation": "Ohne `name` wird ein Feld beim Abschicken nicht mitgeschickt."
+    },
+    {
+      "id": "eingabetypen",
+      "type": "multiple",
+      "question": "Was bewirkt `type=\"email\"`? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Der Browser prüft beim Abschicken, ob es eine E-Mail-Adresse sein kann.",
+          "correct": true
+        },
+        {
+          "text": "Auf dem Handy erscheint eine Tastatur mit `@`.",
+          "correct": true
+        },
+        {
+          "text": "Der Server muss die Adresse nicht mehr prüfen."
+        },
+        {
+          "text": "Eine Bestätigungsmail wird verschickt."
+        }
+      ],
+      "explanation": "Der Typ verbessert Bedienung und Prüfung im Browser. Der Server prüft trotzdem selbst."
+    },
+    {
+      "id": "prevent-default",
+      "type": "code",
+      "question": "Was passiert beim Abschicken dieses Formulars?",
+      "code": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  console.log(new FormData(form).get(\"frage\"));\n});",
+      "language": "js",
+      "options": [
+        {
+          "text": "Die Seite lädt nicht neu, der Wert des Feldes `frage` erscheint in der Konsole.",
+          "correct": true
+        },
+        {
+          "text": "Die Seite lädt neu und zeigt den Wert an."
+        },
+        {
+          "text": "Nichts, `submit` gibt es nur bei Buttons."
+        },
+        {
+          "text": "Ein Fehler, weil `FormData` nur auf dem Server existiert."
+        }
+      ],
+      "explanation": "`preventDefault()` verhindert das Neuladen, `FormData` liest alle Felder mit `name`."
+    },
+    {
+      "id": "submit-statt-click",
+      "type": "single",
+      "question": "Warum reagiert man besser auf `submit` am Formular als auf `click` am Button?",
+      "options": [
+        {
+          "text": "`submit` kommt auch bei Enter im Feld und erst nach der eingebauten Prüfung.",
+          "correct": true
+        },
+        {
+          "text": "`click` funktioniert nicht bei Buttons."
+        },
+        {
+          "text": "`submit` ist schneller."
+        },
+        {
+          "text": "Es gibt keinen Unterschied."
+        }
+      ],
+      "explanation": "So funktionieren Tastaturbedienung und Validierung automatisch."
+    },
+    {
+      "id": "radio-gruppe",
+      "type": "single",
+      "question": "Wie bilden mehrere Radio-Buttons eine Gruppe, aus der nur einer gewählt werden kann?",
+      "options": [
+        {
+          "text": "Sie haben denselben `name`.",
+          "correct": true
+        },
+        {
+          "text": "Sie haben dieselbe `id`."
+        },
+        {
+          "text": "Sie stehen im selben `<p>`."
+        },
+        {
+          "text": "Sie haben `required`."
+        }
+      ],
+      "explanation": "Gleicher `name` = eine Gruppe. IDs müssen dagegen eindeutig sein."
+    },
+    {
+      "id": "barrierefrei",
+      "type": "multiple",
+      "question": "Was gehört zu einem barrierefreien Formular? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Jedes Feld hat ein sichtbares Label.",
+          "correct": true
+        },
+        {
+          "text": "Fehler werden in Worten erklärt, nicht nur rot markiert.",
+          "correct": true
+        },
+        {
+          "text": "Alles ist mit der Tastatur bedienbar.",
+          "correct": true
+        },
+        {
+          "text": "Der Fokusrahmen wird mit `outline: none` entfernt, weil er stört."
+        }
+      ],
+      "explanation": "Ein sichtbarer Fokus ist für Tastaturnutzer unverzichtbar."
+    },
+    {
+      "id": "aria-live",
+      "type": "single",
+      "question": "Wofür ist `aria-live=\"polite\"` an einem Element gut?",
+      "options": [
+        {
+          "text": "Screenreader lesen Änderungen in diesem Bereich automatisch vor.",
+          "correct": true
+        },
+        {
+          "text": "Das Element wird animiert."
+        },
+        {
+          "text": "Das Element wird nur auf dem Handy angezeigt."
+        },
+        {
+          "text": "Es macht das Element zum Pflichtfeld."
+        }
+      ],
+      "explanation": "Ideal für Meldungen, die per JavaScript erscheinen, z. B. Fehler oder „Gespeichert“."
+    }
+  ]
+}

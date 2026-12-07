@@ -41,6 +41,21 @@ Formuliere Anforderungen aus Sicht der Nutzer, jeweils mit einem prüfbaren **Ak
 
 Sortiere die Stories nach **Muss**, **Soll** und **Kann**. Baue zuerst ein **MVP** (*Minimum Viable Product*): die kleinste Version, die das Problem schon löst. Alles Weitere kommt danach.
 
+```frage
+{
+  "id": "mvp",
+  "type": "single",
+  "question": "Was ist ein MVP (Minimum Viable Product)?",
+  "options": [
+    { "text": "Die kleinste Version der App, die das Kernproblem schon löst", "correct": true },
+    { "text": "Die Version mit den meisten Funktionen" },
+    { "text": "Ein Prototyp, der nur aus Bildern besteht" },
+    { "text": "Die Version, die nach dem Test veröffentlicht wird" }
+  ],
+  "explanation": "Mit einem MVP bekommst du früh Rückmeldung, ob die Idee funktioniert. Weitere Funktionen kommen danach in kleinen Schritten."
+}
+```
+
 ### Architektur und Daten
 
 Entscheide, bevor du Code schreibst:

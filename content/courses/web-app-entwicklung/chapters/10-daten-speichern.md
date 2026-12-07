@@ -47,7 +47,7 @@ const gespeichert = JSON.parse(localStorage.getItem("karten"));
   "id": "json-speichern",
   "type": "gap",
   "question": "Ergänze den Code zum Speichern und Laden eines Arrays.",
-  "text": "Speichern: `localStorage.setItem(\"karten\", JSON.{{stringify}}(karten))`. Laden: `const karten = JSON.{{parse}}(localStorage.getItem(\"karten\"))`.",
+  "text": "Speichern: localStorage.setItem(\"karten\", JSON.{{stringify}}(karten)). Laden: const karten = JSON.{{parse}}(localStorage.getItem(\"karten\")).",
   "explanation": "`JSON.stringify` macht aus Daten Text, `JSON.parse` macht aus Text wieder Daten."
 }
 ```

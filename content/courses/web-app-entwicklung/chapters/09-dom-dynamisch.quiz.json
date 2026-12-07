@@ -1,0 +1,163 @@
+{
+  "status": "draft",
+  "questions": [
+    {
+      "id": "createelement",
+      "type": "single",
+      "question": "Wann erscheint ein mit `document.createElement(\"li\")` erzeugtes Element auf der Seite?",
+      "options": [
+        {
+          "text": "Erst, wenn es mit `append` (o. Ä.) in ein Element der Seite eingefügt wird",
+          "correct": true
+        },
+        {
+          "text": "Sofort beim Erzeugen"
+        },
+        {
+          "text": "Nach dem Neuladen"
+        },
+        {
+          "text": "Nie, dafür braucht man `innerHTML`"
+        }
+      ],
+      "explanation": "Erzeugte Elemente existieren erst nur im Speicher."
+    },
+    {
+      "id": "xss",
+      "type": "single",
+      "question": "Warum ist `element.innerHTML = eingabe` mit Nutzereingaben gefährlich?",
+      "options": [
+        {
+          "text": "Eingeschleuster HTML- oder Skriptcode wird ausgeführt (XSS).",
+          "correct": true
+        },
+        {
+          "text": "Es ist langsamer als `textContent`."
+        },
+        {
+          "text": "Umlaute werden falsch angezeigt."
+        },
+        {
+          "text": "Es funktioniert nur in alten Browsern."
+        }
+      ],
+      "explanation": "Mit `textContent` wird jede Eingabe als reiner Text angezeigt."
+    },
+    {
+      "id": "render-muster",
+      "type": "multiple",
+      "question": "Was gehört zum Muster „Zustand → render()“? Wähle alle passenden aus.",
+      "options": [
+        {
+          "text": "Die Daten (Zustand) liegen an einer Stelle, z. B. in einem Array.",
+          "correct": true
+        },
+        {
+          "text": "`render()` baut die Oberfläche aus dem Zustand.",
+          "correct": true
+        },
+        {
+          "text": "Ereignisse ändern den Zustand und rufen dann `render()` auf.",
+          "correct": true
+        },
+        {
+          "text": "Jeder Klick-Handler ändert direkt verschiedene Stellen im DOM."
+        }
+      ],
+      "explanation": "So ist die Oberfläche immer ein Abbild der Daten."
+    },
+    {
+      "id": "bubbling",
+      "type": "single",
+      "question": "Was bedeutet „Event-Bubbling“?",
+      "options": [
+        {
+          "text": "Ein Ereignis steigt vom angeklickten Element durch alle Elternelemente auf.",
+          "correct": true
+        },
+        {
+          "text": "Ereignisse werden zufällig ausgelöst."
+        },
+        {
+          "text": "Ein Ereignis wird nur am `document` ausgelöst."
+        },
+        {
+          "text": "Events werden in einer Warteschlange gesammelt."
+        }
+      ],
+      "explanation": "Darauf beruht Event-Delegation: ein Listener am Elternelement."
+    },
+    {
+      "id": "closest",
+      "type": "code",
+      "question": "Ein Nutzer klickt auf das `<span>` im Button. Was ist `el`?",
+      "code": "liste.addEventListener(\"click\", (event) => {\n  const el = event.target.closest(\"button\");\n});\n// HTML: <li><button><span>×</span></button></li>",
+      "language": "js",
+      "options": [
+        {
+          "text": "der `<button>`, in dem das `<span>` steckt",
+          "correct": true
+        },
+        {
+          "text": "das `<span>`"
+        },
+        {
+          "text": "das `<li>`"
+        },
+        {
+          "text": "`null`"
+        }
+      ],
+      "explanation": "`closest` sucht vom geklickten Element aufwärts das nächste passende Element."
+    },
+    {
+      "id": "dataset",
+      "type": "gap",
+      "question": "Ergänze, wie du das Attribut `data-id=\"7\"` in JavaScript liest.",
+      "text": "element.{{dataset}}.id",
+      "explanation": "data-Attribute erscheinen in `element.dataset`, immer als String."
+    },
+    {
+      "id": "replacechildren",
+      "type": "single",
+      "question": "Was macht `liste.replaceChildren()` ohne Argumente?",
+      "options": [
+        {
+          "text": "Es entfernt alle Kinder der Liste.",
+          "correct": true
+        },
+        {
+          "text": "Es löscht die Liste selbst."
+        },
+        {
+          "text": "Es dreht die Reihenfolge um."
+        },
+        {
+          "text": "Es kopiert die Liste."
+        }
+      ],
+      "explanation": "Praktisch am Anfang von `render()`, bevor die Einträge neu erzeugt werden."
+    },
+    {
+      "id": "dataset-typ",
+      "type": "single",
+      "question": "Welchen Typ hat `li.dataset.id`, wenn im HTML `data-id=\"7\"` steht?",
+      "options": [
+        {
+          "text": "String (`\"7\"`)",
+          "correct": true
+        },
+        {
+          "text": "Number (`7`)"
+        },
+        {
+          "text": "Boolean"
+        },
+        {
+          "text": "Object"
+        }
+      ],
+      "explanation": "Attribute sind immer Text. Zum Vergleichen mit Zahlen-IDs: `Number(li.dataset.id)`."
+    }
+  ]
+}

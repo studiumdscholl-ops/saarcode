@@ -136,10 +136,12 @@ pruefungen:
       const a = api("POST", "/karten", { frage: "  a " });
       const b = api("POST", "/karten", {});
       return a.status === 400 && b.status === 400 && karten.length === vorher;
-  - text: "`DELETE /karten/1` liefert 204 und löscht die Karte."
+  - text: "`DELETE /karten/<id>` liefert 204 und löscht genau diese Karte."
     test: |
-      const r = api("DELETE", "/karten/1");
-      return r.status === 204 && !karten.some(k => k.id === 1);
+      const neu = api("POST", "/karten", { frage: "Bitte löschen" }).daten;
+      const anzahl = karten.length;
+      const r = api("DELETE", "/karten/" + neu.id);
+      return r.status === 204 && !karten.some(k => k.id === neu.id) && karten.length === anzahl - 1;
   - text: "`DELETE` einer unbekannten ID und unbekannte Pfade liefern 404."
     test: |
       return api("DELETE", "/karten/999").status === 404 && api("GET", "/gibtsnicht").status === 404;
