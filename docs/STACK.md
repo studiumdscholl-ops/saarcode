@@ -69,4 +69,4 @@ LTI-Referenzumgebung, falls die Freigabe an der Hochschule dauert.
 - [ ] Hosting: Vercel (empfohlen)
 - [ ] Backend ab M4: Supabase (empfohlen)
 - [ ] Moodle-Anbindung über LTI 1.3 anstreben (empfohlen; Freigabe an der htw saar klären)
-- [ ] LLM-Anbieter für den Tutor (Kosten: für ein Semester mit kleinem Kurs voraussichtlich wenige Euro)
+- [x] LLM-Anbieter für den Tutor: Claude (Anthropic-SDK, direkt), Modell per `TUTOR_MODEL` (2026-12-07, siehe `docs/TUTOR.md`)

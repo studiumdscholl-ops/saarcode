@@ -80,11 +80,14 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [ ] **Früh klären:** Registrierung als externes Tool im htw-saar-Moodle (Prof. Abawi / Moodle-Admin)
 
 ## M4 – KI-Tutor
-- [ ] Serverseitiger Endpunkt, API-Key nur als Umgebungsvariable
-- [ ] Tutor kennt das aktuelle Kapitel (Kapiteltext als Kontext)
-- [ ] Didaktischer Systemprompt: erklärt und gibt Hinweise statt fertiger Lösungen
-- [ ] Rate-Limit / Kostenschutz (pro Moodle-Nutzer)
-- [ ] Hinweis zum Umgang mit KI-Antworten (können falsch sein)
+- [x] Serverseitiger Endpunkt `/api/tutor`, API-Key nur als Umgebungsvariable (Claude, offizielles Anthropic-SDK)
+- [x] Tutor kennt das aktuelle Kapitel (Kapiteltext als Kontext, vom Server geladen)
+- [x] Didaktischer Systemprompt: erklärt und gibt Hinweise statt fertiger Lösungen (`content/tutor/systemprompt.md`, reviewbar)
+- [x] Rate-Limit / Kostenschutz: pro Moodle-Nutzer bzw. Demo-ID, pro IP, Tageslimit (vorerst im Serverspeicher)
+- [x] Hinweis zum Umgang mit KI-Antworten (können falsch sein)
+- [ ] Echter API-Key in `.env` / Vercel eintragen und mit echten Fragen ausprobieren (Dennis)
+- [ ] Review des Systemprompts durch Dennis/Kommilitonen
+- [ ] Ab M5: Limits in der Datenbank statt im Serverspeicher
 
 ## M5 – Fortschritt & Level
 - [ ] Datenbank (Supabase) für Nutzer aus Moodle-Launches und Plattform-Registrierungen

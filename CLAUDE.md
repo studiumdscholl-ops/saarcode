@@ -46,6 +46,11 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
   (`src/lib/session.ts`), Plattform-Registrierung in `.env`. Moodle-Kurs → Saarcode-Kurs über
   Custom-Parameter `kurs`. Test-Moodle: `moodle-dev/`, Anleitung: [`docs/MOODLE.md`](docs/MOODLE.md).
   Ohne Moodle bleibt ein Demo-Zugang. Test: `npm run lti:test`.
+- **KI-Tutor (M4, 2026-12-07):** `src/app/api/tutor/route.ts` ruft Claude über `@anthropic-ai/sdk` auf
+  (Modell per `TUTOR_MODEL`, Standard `claude-opus-5-5`, Effort `low`, gestreamte Antwort). Kapiteltext lädt der
+  Server selbst; Regeln/Didaktik stehen in `content/tutor/systemprompt.md` (reviewbar). Kostenschutz in
+  `src/lib/tutor/rate-limit.ts` (im Speicher, ab M5 Datenbank). Oberfläche: `src/components/tutor.tsx`
+  (Knopf unten rechts im Kapitel). Test ohne Kosten: `npm run tutor:test`. Details: [`docs/TUTOR.md`](docs/TUTOR.md).
 - Fortschritt: vorerst im Browser (`src/lib/progress-store.ts` für Kapitel, `src/lib/quiz-store.ts`
   für Quiz-Lernstand und Prüfungsergebnisse, beides localStorage), ab M5 Supabase.
 - Details und Alternativen: [`docs/STACK.md`](docs/STACK.md).
@@ -58,11 +63,12 @@ npm run build    # Produktions-Build (prüft auch TypeScript)
 npm run lint     # ESLint
 npm run lti:keys # Schlüssel/Secret für LTI und Session erzeugen (→ .env)
 npm run lti:test # LTI-Launch gegen simulierte Plattform testen
+npm run tutor:test # KI-Tutor gegen simulierte Claude-API testen (keine Kosten)
 ```
 
 ### Struktur
 ```
-content/                 Lerninhalte (reviewbar, ohne Code)
+content/                 Lerninhalte (reviewbar, ohne Code), content/tutor/ = Systemprompt des KI-Tutors
 src/app/                 Seiten (Kursübersicht, /kurse/[kurs], /kurse/[kurs]/[kapitel],
                          /kurse/[kurs]/[kapitel]/quiz, /kurse/[kurs]/wiederholen, /kurse/[kurs]/pruefung)
 src/components/          UI-Bausteine (Fortschritt, Lernmodi, Markdown, quiz/)
