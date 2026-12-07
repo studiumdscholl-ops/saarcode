@@ -55,7 +55,7 @@ export function runChecks(files: CodeFiles, tests: string[], timeoutMs = 4000) {
   return new Promise<{ ok: boolean; error?: string }[]>((resolve) => {
     const token = newToken();
     const frame = document.createElement("iframe");
-    frame.setAttribute("sandbox", "allow-scripts");
+    frame.setAttribute("sandbox", "allow-scripts allow-forms");
     frame.setAttribute("aria-hidden", "true");
     frame.tabIndex = -1;
     frame.style.cssText = "position:absolute;width:800px;height:600px;left:-10000px;top:0;border:0;";

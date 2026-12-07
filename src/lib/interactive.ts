@@ -87,7 +87,8 @@ function files(sections: Record<string, string>, prefix = ""): CodeFiles {
 
 function frontmatter(where: string, raw: string) {
   try {
-    return matter(raw.startsWith("---") ? raw : `---\n---\n${raw}`);
+    // Options object disables gray-matter's cache, which would hide parse errors on a second call.
+    return matter(raw.startsWith("---") ? raw : `---\n---\n${raw}`, {});
   } catch (e) {
     throw new BlockError(`${where}: Kopfbereich (YAML) fehlerhaft: ${(e as Error).message}`);
   }
