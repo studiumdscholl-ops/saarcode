@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getChapter, getCourse, getCourses } from "@/lib/content";
-import { Markdown } from "@/components/markdown";
+import { ChapterBody } from "@/components/chapter-body";
+import { parseChapterBody } from "@/lib/interactive";
 import { CompleteButton } from "@/components/progress";
 import { getChapterQuiz } from "@/lib/quiz";
 import { Tutor } from "@/components/tutor";
@@ -60,7 +61,10 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
         </section>
       )}
 
-      <Markdown>{chapter.body}</Markdown>
+      <ChapterBody
+        segments={parseChapterBody(`${kurs}/${kapitel}.md`, chapter.id, chapter.title, chapter.body)}
+        storePrefix={`${kurs}/${kapitel}`}
+      />
 
       <footer className="chapter-footer">
         {quiz && (

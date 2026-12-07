@@ -14,7 +14,7 @@ import type { GapPart, Question, QuizOption } from "@/lib/quiz-types";
 const COURSES_DIR = path.join(process.cwd(), "content", "courses");
 const lowlight = createLowlight(common);
 
-interface RawQuestion {
+export interface RawQuestion {
   id?: unknown;
   type?: unknown;
   question?: unknown;
@@ -90,7 +90,7 @@ function highlight(code: string, language: string) {
   return hastToHtml(lowlight.highlight(lang, code) as HastNode);
 }
 
-function parseQuestion(file: string, chapterId: string, chapterTitle: string, q: RawQuestion): Question {
+export function parseQuestion(file: string, chapterId: string, chapterTitle: string, q: RawQuestion): Question {
   if (typeof q.id !== "string" || !q.id.trim()) fail(file, undefined, 'eine Frage hat keine "id".');
   if (typeof q.question !== "string" || !q.question.trim()) fail(file, q.id, 'Feld "question" fehlt.');
   const base = {
