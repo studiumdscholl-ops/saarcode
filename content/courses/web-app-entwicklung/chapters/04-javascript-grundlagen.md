@@ -291,7 +291,8 @@ hinweise:
   - "Danach die Anzeige aktualisieren: `zahl.textContent = zaehler;`"
 pruefungen:
   - text: Am Anfang steht `0` in `#zahl`.
-    test: return document.querySelector("#zahl").textContent.trim() === "0";
+    test: |
+      return document.querySelector("#zahl").textContent.trim() === "0";
   - text: Ein Klick auf `#plus` zeigt `1`.
     test: |
       document.querySelector("#plus").click();

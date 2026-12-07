@@ -263,11 +263,14 @@ hinweise:
   - "Padding mit zwei Werten: `padding: 10px 20px;` (oben/unten, links/rechts)."
 pruefungen:
   - text: Die Variable `--akzent` ist `#d24324`.
-    test: return getComputedStyle(document.documentElement).getPropertyValue("--akzent").trim().toLowerCase() === "#d24324";
+    test: |
+      return getComputedStyle(document.documentElement).getPropertyValue("--akzent").trim().toLowerCase() === "#d24324";
   - text: Der Button hat die Akzentfarbe als Hintergrund.
-    test: return getComputedStyle(document.querySelector(".cta")).backgroundColor === "rgb(210, 67, 36)";
+    test: |
+      return getComputedStyle(document.querySelector(".cta")).backgroundColor === "rgb(210, 67, 36)";
   - text: Die Schrift ist weiß.
-    test: return getComputedStyle(document.querySelector(".cta")).color === "rgb(255, 255, 255)";
+    test: |
+      return getComputedStyle(document.querySelector(".cta")).color === "rgb(255, 255, 255)";
   - text: Kein Rahmen und abgerundete Ecken.
     test: |
       const s = getComputedStyle(document.querySelector(".cta"));

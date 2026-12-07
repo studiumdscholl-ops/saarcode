@@ -196,7 +196,8 @@ hinweise:
   - "Für die Obergrenze: `if (gelernt < karten.length) { gelernt++; }`"
 pruefungen:
   - text: Am Anfang steht `0 von 3 Karten gelernt`.
-    test: return document.querySelector("#stand").textContent.trim() === "0 von 3 Karten gelernt";
+    test: |
+      return document.querySelector("#stand").textContent.trim() === "0 von 3 Karten gelernt";
   - text: Nach einem Klick steht `1 von 3 Karten gelernt`.
     test: |
       document.querySelector("#kann").click();

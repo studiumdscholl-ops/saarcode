@@ -2,13 +2,23 @@
   "id": "web-app-entwicklung",
   "title": "Web-App-Entwicklung",
   "subtitle": "Das Lernbuch: von den Grundlagen bis zur eigenen Web-App",
-  "description": "Du lernst Schritt für Schritt, wie Web-Apps funktionieren und wie du sie baust: selbst programmiert und mit KI-Tools. Jedes Kapitel verbindet beides.",
+  "description": "Du lernst Schritt für Schritt, wie Web-Apps funktionieren und wie du sie baust: selbst programmiert und mit KI-Tools. 15 Kapitel mit Live-Code, Übungen und Quizzen führen dich von HTML bis zur eigenen, veröffentlichten Lernkarten-App.",
   "order": 1,
   "chapters": [
     "01-wie-das-web-funktioniert",
     "02-html-grundlagen",
     "03-css-grundlagen",
     "04-javascript-grundlagen",
-    "05-erste-web-app-mit-ki"
+    "05-erste-web-app-mit-ki",
+    "06-formulare",
+    "07-layout-flexbox-grid",
+    "08-javascript-daten",
+    "09-dom-dynamisch",
+    "10-daten-speichern",
+    "11-apis-und-fetch",
+    "12-git-und-deployment",
+    "13-react-und-komponenten",
+    "14-backend-und-datenbanken",
+    "15-abschlussprojekt"
   ]
 }

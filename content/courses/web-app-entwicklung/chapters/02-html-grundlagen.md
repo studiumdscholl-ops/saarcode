@@ -258,11 +258,14 @@ pruefungen:
       const h = document.querySelectorAll("h1");
       return h.length === 1 && h[0].textContent.trim().length > 0;
   - text: Eine `<ul>` enthält mindestens drei `<li>`.
-    test: return [...document.querySelectorAll("ul")].some(u => u.querySelectorAll("li").length >= 3);
+    test: |
+      return [...document.querySelectorAll("ul")].some(u => u.querySelectorAll("li").length >= 3);
   - text: Ein Link führt zu `https://moodle.htwsaar.de`.
-    test: return !!document.querySelector('a[href^="https://moodle.htwsaar.de"]');
+    test: |
+      return !!document.querySelector('a[href^="https://moodle.htwsaar.de"]');
   - text: Ein Bild hat einen sinnvollen Alternativtext (mindestens 3 Zeichen).
-    test: return [...document.querySelectorAll("img")].some(i => (i.getAttribute("alt") || "").trim().length >= 3);
+    test: |
+      return [...document.querySelectorAll("img")].some(i => (i.getAttribute("alt") || "").trim().length >= 3);
   - text: Überschrift, Liste, Link und Bild stehen in `<main>`.
     test: |
       const m = document.querySelector("main");
