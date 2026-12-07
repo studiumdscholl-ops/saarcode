@@ -5,6 +5,7 @@ import { getChapter, getCourse, getCourses } from "@/lib/content";
 import { Markdown } from "@/components/markdown";
 import { CompleteButton } from "@/components/progress";
 import { getChapterQuiz } from "@/lib/quiz";
+import { Tutor } from "@/components/tutor";
 
 export function generateStaticParams() {
   return getCourses().flatMap((c) => c.chapters.map((kapitel) => ({ kurs: c.id, kapitel })));
@@ -93,6 +94,8 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
           )}
         </div>
       </footer>
+
+      <Tutor kurs={course.id} kapitel={chapter.id} chapterTitle={`Kapitel ${chapter.number}: ${chapter.title}`} />
     </article>
   );
 }
