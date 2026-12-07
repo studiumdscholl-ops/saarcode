@@ -63,7 +63,9 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [ ] Review der Quizfragen durch Dennis/Kommilitonen
 - [x] Modus **Wiederholen**: Fragen zu abgeschlossenen Kapiteln, falsche öfter (Leitner-Boxen) + Kapitel-Quiz
 - [x] Modus **Prüfungsvorbereitung**: gemischter Test mit Zeitlimit und Auswertung
-- [ ] Lernbuch Web-App-Entwicklung ausbauen (Ziel: 10–15 Kapitel)
+- [x] Lernbuch Web-App-Entwicklung ausbauen: 15 Kapitel bis zur fertigen Lernkarten-App, 164 Quizfragen (2026-12-07, Entwurf)
+- [x] Interaktive Lernelemente: Live-Code-Editor mit Vorschau, Übungen mit automatischer Prüfung, Fragen im Text
+- [ ] Review der Kapitel 6–15 und der neuen Quizfragen durch Dennis/Kommilitonen
 - [ ] ⏸ Kurs **Website-Entwicklung** (vorerst entfernt, 2026-12-05)
 - [ ] Review-Workflow: Kapitelstatus `draft → review → approved`, Review per Pull Request
       durch Kommilitonen, Übersicht über den Review-Stand

@@ -18,7 +18,9 @@ erstellt – sowohl durch **selbst programmieren** als auch durch **Bauen mit KI
 ## Umfang (bewusst eng)
 Aktuell **ein Kurs**, dafür ausführlich:
 - **Web-App-Entwicklung** – der Kern, aufgebaut als komplettes **Lernbuch**, das bei
-  den Grundlagen anfängt.
+  den Grundlagen anfängt: 15 Kapitel (Stand 2026-12-07) von „Wie das Web funktioniert“ bis
+  „Abschlussprojekt“. Roter Faden ist eine **Lernkarten-App** (Kap. 5 mit KI, 9–10 selbst gebaut,
+  13 als React, 14 mit Backend, 15 fertig mit Leitner-System).
 
 > ⏸ **Website-Entwicklung** ist seit 2026-12-05 vorerst aus der App entfernt (Wunsch von Dennis).
 > Die alte `course.json` liegt in der Git-Historie; zurückholen = Ordner wieder anlegen.
@@ -41,6 +43,11 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
   die passende Seite in `node_modules/next/dist/docs/` lesen (siehe `AGENTS.md`).
 - Inhalte: `content/` (Markdown + Frontmatter, `course.json`), geladen in `src/lib/content.ts`.
 - Quizfragen: `*.quiz.json` neben jedem Kapitel, geladen und validiert in `src/lib/quiz.ts`.
+- **Interaktive Lernelemente (2026-12-07):** Codeblöcke `live` (Live-Code-Editor mit Vorschau), `uebung`
+  (Aufgabe mit automatischer Prüfung, Hinweisen, Lösung) und `frage` (Quizfrage im Text) im Kapitel-Markdown.
+  Parser/Validierung `src/lib/interactive.ts`, Darstellung `src/components/chapter-body.tsx` und
+  `src/components/interactive/`. Bewusst **ohne Editor-Bibliothek** (Textarea; Code läuft in `iframe` mit
+  `sandbox` ohne same-origin). Format: `content/README.md`. Übungsstand: `src/lib/exercise-store.ts` (localStorage).
 - **Moodle-Anbindung (LTI 1.3, Pflicht seit 2026-12-05):** eigene Umsetzung mit `jose` in
   `src/app/api/lti/{login,launch,jwks}` und `src/lib/lti/`; Session als signiertes Cookie
   (`src/lib/session.ts`), Plattform-Registrierung in `.env`. Moodle-Kurs → Saarcode-Kurs über

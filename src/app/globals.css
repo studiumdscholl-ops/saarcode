@@ -1833,3 +1833,13 @@ li.is-wrong > .check-mark {
   border: 0;
   padding: 0;
 }
+@media (max-width: 40rem) {
+  .interactive {
+    padding: 0.85rem 0.75rem 0.9rem;
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+  }
+  .code-input {
+    font-size: 0.75rem;
+  }
+}

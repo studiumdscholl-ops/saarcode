@@ -68,6 +68,82 @@ Regeln:
 - Fehler im Format (z. B. keine richtige Antwort) brechen den Build mit einer Meldung ab,
   die Datei und Frage nennt.
 
+## Interaktive Bausteine im Kapitel
+
+Im Kapiteltext können drei besondere Codeblöcke stehen. Sie werden beim Bauen geprüft;
+ein Fehler (z. B. fehlende `id`) bricht den Build mit einer Meldung ab, die Kapitel und Block nennt.
+
+### Live-Code: ```` ```live ````
+
+Editierbarer Code mit Vorschau. Optional oben ein Kopfbereich, dann die Dateien,
+getrennt durch `=== html ===`, `=== css ===`, `=== js ===` (ohne Trenner ist alles HTML).
+
+````
+```live
+---
+title: Box-Modell zum Anfassen   # optional
+height: 230                      # Höhe der Vorschau in px, optional (80–900)
+---
+=== html ===
+<div class="box">Inhalt</div>
+=== css ===
+.box { padding: 20px; }
+```
+````
+
+### Übung: ```` ```uebung ````
+
+Aufgabe mit Startcode, Hinweisen, Lösung und automatischer Prüfung.
+
+````
+```uebung
+---
+id: klickzaehler                 # Pflicht, eindeutig im Kapitel, nicht mehr ändern
+title: Klickzähler
+height: 160
+aufgabe: |
+  Markdown-Text der Aufgabe.
+hinweise:
+  - "Erster Hinweis (wird nach und nach aufgedeckt)"
+pruefungen:
+  - text: Am Anfang steht `0`.
+    test: |
+      return document.querySelector("#zahl").textContent.trim() === "0";
+---
+=== html ===
+<h1 id="zahl">0</h1>
+=== js ===
+// Startcode
+=== loesung js ===
+// Musterlösung
+```
+````
+
+- Jeder `test` ist der Rumpf einer JavaScript-Funktion, die `true` (bestanden) zurückgibt.
+  Er läuft nach dem Laden des Codes in einem versteckten, abgeschotteten Fenster.
+  `await` ist erlaubt. Die Tests laufen nacheinander im selben Fenster (Klicks wirken weiter).
+- `test` **immer** mit `|` als mehrzeiligen Block schreiben, dann stören Doppelpunkte im Code nicht.
+- Texte in `hinweise`, die mit einem Backtick beginnen, in Anführungszeichen setzen.
+- Die Lösung (`=== loesung html/css/js ===`) muss alle Prüfungen bestehen, der Startcode nicht.
+
+### Kurz gecheckt: ```` ```frage ````
+
+Eine einzelne Quizfrage direkt im Text, im selben JSON-Format wie in der Quizdatei
+(alle Typen). Sie zählt nicht für Wiederholen/Prüfung.
+
+````
+```frage
+{ "id": "alt-text", "type": "single", "question": "…", "options": [ … ], "explanation": "…" }
+```
+````
+
+### Technik und Sicherheit
+
+Code der Lernenden läuft in einem `iframe` mit `sandbox` ohne `allow-same-origin`: Er kann
+Saarcode selbst (Cookies, Fortschritt) nicht erreichen. `localStorage` wird im Fenster
+nachgebildet und unter der Vorschau angezeigt. Übungsstand und eigener Code werden im Browser
+gespeichert (`webwerkstatt.exercises.v1`).
+
 ## Review-Ablauf
 
 1. Neue oder KI-erstellte Kapitel starten mit `status: draft`.

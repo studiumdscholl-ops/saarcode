@@ -32,7 +32,7 @@ export function Preview({
         <div className="console" aria-live="polite">
           <div className="preview-label">Konsole</div>
           {lines.length === 0 ? (
-            <p className="console-empty">Noch keine Ausgabe. Nutze `console.log(…)`.</p>
+            <p className="console-empty">Noch keine Ausgabe. Ausgaben von <code>console.log(…)</code> erscheinen hier.</p>
           ) : (
             <ol className="console-lines">
               {lines.map((l, i) => (
