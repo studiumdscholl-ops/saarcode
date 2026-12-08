@@ -34,7 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="page">{children}</main>
         <footer className="footer">
           <div className="footer-inner">
-            Saarcode · Wirtschaftsinformatik-Projekt an der htw saar · Inhalte im Review
+            Saarcode · Wirtschaftsinformatik-Projekt an der htw saar · Inhalte im Review ·{" "}
+            <Link href="/datenschutz">Datenschutz</Link>
           </div>
         </footer>
       </body>
