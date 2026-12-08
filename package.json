@@ -9,7 +9,8 @@
     "lint": "eslint",
     "lti:keys": "node scripts/lti-keygen.mjs",
     "lti:test": "node scripts/lti-mock-platform.mjs",
-    "tutor:test": "node scripts/tutor-mock-api.mjs"
+    "tutor:test": "node scripts/tutor-mock-api.mjs",
+    "lernstand:test": "node scripts/lernstand-mock-db.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
