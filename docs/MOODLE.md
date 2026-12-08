@@ -17,7 +17,7 @@ Saarcode prüft Signatur (Moodle-JWKS), nonce, state → Session-Cookie → Kurs
 | `/api/lti/launch` | Launch (prüft das `id_token`) | Tool URL **und** Redirection URI(s) |
 | `/api/lti/jwks` | Öffentlicher Schlüssel von Saarcode (für Noten/AGS und Deep Linking) | Public keyset URL |
 | `/api/lti/deeplink` | Auswahl der Lehrenden zurück an Moodle (Deep Linking) | – (intern) |
-| `/api/pruefung/start`, `/api/pruefung/abgabe` | Prüfung mit Note: Fragen vom Server, Bewertung, Note an Moodle | – |
+| `/api/uebungen/note` | Gelöste Übungen als Note an Moodle melden (AGS) | – |
 | `/api/session` | Wer ist angemeldet? (Anzeige im Kopf) | – |
 
 Ohne Moodle bleibt die App als **Demo-Zugang** nutzbar (Fortschritt nur im Browser).
@@ -94,12 +94,15 @@ Auth-, Keyset- und Token-URL leitet Saarcode aus `LTI_ISSUER` ab (`/mod/lti/auth
 
 ## Noten ins Bewertungsbuch (AGS)
 
-Die **Prüfungsvorbereitung** schreibt ihr Ergebnis in Prozent (0–100) in das Moodle-Bewertungsbuch.
+**Aufteilung (Entscheidung von Dennis, 2026-12-08):** Quiz-Noten kommen aus den **H5P-Aktivitäten**
+in Moodle. Saarcode meldet, was H5P nicht kann: **gelöste Live-Code-Übungen**.
 
-1. Aktivität anlegen, die die Prüfung öffnet: am einfachsten per **„Inhalt auswählen“** (Deep Linking,
-   siehe unten) → *Prüfungsvorbereitung* wählen. Moodle legt dann automatisch eine Bewertungsspalte
-   (max. 100 Punkte) an. Alternativ von Hand: Custom-Parameter `pfad=/kurse/web-app-entwicklung/pruefung`
-   und in der Aktivität unter *Bewertung* einen Bewertungstyp „Punkt“ wählen.
+1. Aktivität anlegen, am einfachsten per **„Inhalt auswählen“** (Deep Linking, siehe unten):
+   - ein **Kapitel** mit Übung → Note = gelöste Übungen dieses Kapitels,
+   - den **ganzen Kurs** → Note = Anteil aller gelösten Übungen des Kurses (zurzeit 13).
+   Moodle legt die Bewertungsspalte (max. 100 Punkte) dabei selbst an. Von Hand geht es auch:
+   Custom-Parameter `pfad=/kurse/web-app-entwicklung/02-html-grundlagen` (oder nur `kurs=…` für den
+   ganzen Kurs) und in der Aktivität unter *Bewertung* den Typ „Punkt“ wählen.
 2. Im Tool muss *IMS LTI Assignment and Grade Services* auf „Use this service for grade sync and
    column management“ und *Accept grades from the tool* auf „Always“ stehen (siehe Tabelle oben).
 3. Moodle ruft den Schlüssel von Saarcode ab, um die Note anzunehmen. Für das Docker-Moodle deshalb
@@ -107,22 +110,28 @@ Die **Prüfungsvorbereitung** schreibt ihr Ergebnis in Prozent (0–100) in das 
 
 So läuft es ab:
 
-- Beim Start aus Moodle sieht man vor der Prüfung den Hinweis **„Zählt in Moodle“**.
-- Der **Server** wählt die Fragen und stellt einen signierten Prüfungsschein aus (Person, Fragen,
-  Startzeit). Bei der Abgabe bewertet der Server selbst; eine im Browser manipulierte Punktzahl
-  kann also nicht in Moodle landen. Abgaben nach Ablauf der Zeit (plus 1 Minute Kulanz) zählen nicht.
-- **Bester Versuch zählt** (Entscheidung von Dennis, 2026-12-08): Saarcode liest die bisherige Note
-  und überschreibt sie nur mit einem besseren Ergebnis. Umstellen auf „letzter Versuch zählt“ mit
-  `LTI_GRADE_POLICY=latest` in der `.env`.
-- In Moodle steht zur Note ein Kommentar, z. B. „Saarcode-Prüfung: 14 von 20 Fragen richtig (70 %), bestanden.“
-- Die Auswertung in Saarcode zeigt, ob die Note angekommen ist (oder warum nicht).
-- Ohne Moodle (Demo-Zugang) oder in Aktivitäten ohne Bewertung läuft die Prüfung wie bisher nur im Browser.
+- Beim Start aus einer bewerteten Aktivität steht über dem Kapitel bzw. in der Kursübersicht
+  **„Zählt in Moodle“** mit dem aktuellen Stand.
+- Sobald eine Übung zum ersten Mal gelöst ist (und beim Öffnen der Seite), meldet Saarcode
+  „x von y Übungen gelöst“ an Moodle. Der Server zählt dabei nur Übungen, die es im Kapitel bzw.
+  Kurs der Aktivität wirklich gibt.
+- **Die Note sinkt nie** (`LTI_GRADE_POLICY=best`, Standard): Saarcode liest die bisherige Note und
+  überschreibt sie nur mit einem besseren Stand. Wichtig, weil der Übungsstand im Browser liegt: Wer
+  auf einem anderen Gerät weitermacht, verliert in Moodle nichts. `LTI_GRADE_POLICY=latest` meldet immer
+  den aktuellen Stand.
+- In Moodle steht zur Note ein Kommentar, z. B. „Saarcode: 5 von 13 Übungen gelöst (38 %).“
+- Ohne Moodle (Demo-Zugang) oder in Aktivitäten ohne Bewertung bleibt alles wie bisher im Browser.
+
+**Grenze:** Die Übungen werden im Browser geprüft (der Code läuft dort im abgeschotteten iframe).
+Wer es darauf anlegt, kann eine gelöste Übung vortäuschen. Für eine Übungs- bzw. Fleißnote ist das
+vertretbar; eine prüfungsrelevante Note bräuchte eine Prüfung auf dem Server.
 
 ## Deep Linking: Inhalte in Moodle auswählen
 
 Mit Deep Linking legen Lehrende Aktivitäten an, ohne Pfade abzutippen:
 *Aktivität hinzufügen → Saarcode → **Inhalt auswählen***. Saarcode zeigt eine Auswahl
-(Kursübersicht, Prüfungsvorbereitung *mit Note*, Wiederholen, jedes Kapitel). Nach
+(ganzer Kurs, Wiederholen, Prüfungsvorbereitung, jedes Kapitel). Einträge mit Live-Code-Übungen
+tragen das Etikett **„mit Note“**; dafür legt Moodle automatisch eine Bewertungsspalte an. Nach
 „Auswahl übernehmen“ füllt Moodle Titel, Beschreibung und Custom-Parameter selbst aus.
 Nur Lehrende (Rolle Instructor/Admin) können auswählen.
 
@@ -147,10 +156,10 @@ eine Aktivität direkt auf eine Seite, z. B. `pfad=/kurse/web-app-entwicklung/02
 
 ## Ohne Moodle testen
 
-`npm run lti:test` spielt alles gegen ein simuliertes Moodle durch (42 Prüfungen): Launch,
-Noten (Token-Endpunkt, Bewertungsbuch, bester Versuch) und Deep Linking, inklusive Angriffsfällen
-(falsche nonce, gefälschte Signatur, veränderter Prüfungsschein, fremde Person, Zeit abgelaufen,
-fremde Rücksprungadresse). Mit `SESSION_SECRET` in der Umgebung läuft auch der Zeit-Test.
+`npm run lti:test` spielt alles gegen ein simuliertes Moodle durch (38 Prüfungen): Launch,
+Noten (Token-Endpunkt, Bewertungsbuch, Note sinkt nie, Kapitel- und Kursnote) und Deep Linking,
+inklusive Angriffsfällen (falsche nonce, gefälschte Signatur, erfundene Übungen, Bewertungsspalte
+auf fremdem Server, fremde Rücksprungadresse).
 Dazu die App mit den Test-Werten starten, die oben in `scripts/lti-mock-platform.mjs` stehen.
 
 ## Produktion (Vercel + htw-saar-Moodle)
@@ -163,7 +172,5 @@ Dazu die App mit den Test-Werten starten, die oben in `scripts/lti-mock-platform
 
 ## Noch offen
 - Probelauf von Noten und Deep Linking mit dem echten Docker-Moodle (Dennis).
-- Wer schummeln will, findet die Antworten im Browser-Code (die Fragen werden für die Anzeige
-  komplett geladen). Für eine Übungsnote ist das vertretbar; für echte Prüfungen müssten die
-  Lösungen auf dem Server bleiben.
+- Übungsstand in der Datenbank statt im Browser (M5), dann zählt er geräteübergreifend.
 - Mehrere Plattformen gleichzeitig (Registrierungen in der Datenbank statt `.env`).

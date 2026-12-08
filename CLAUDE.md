@@ -53,8 +53,8 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
   (`src/lib/session.ts`), Plattform-Registrierung in `.env`. Moodle-Kurs → Saarcode-Kurs über
   Custom-Parameter `kurs`. Test-Moodle: `moodle-dev/`, Anleitung: [`docs/MOODLE.md`](docs/MOODLE.md).
   Ohne Moodle bleibt ein Demo-Zugang. Test: `npm run lti:test`.
-  Noten (AGS, 2026-12-08): Prüfung aus Moodle über `/api/pruefung/{start,abgabe}` mit signiertem
-  Prüfungsschein, Server bewertet, `src/lib/lti/ags.ts` schreibt die Note; **bester Versuch zählt**
+  Noten (AGS, 2026-12-08): Quiz-Noten kommen aus H5P in Moodle; Saarcode meldet **gelöste Live-Code-Übungen**
+  (Kapitel oder Kurs der Aktivität) über `/api/uebungen/note` und `src/lib/lti/ags.ts`, Note sinkt nie
   (`LTI_GRADE_POLICY`). Deep Linking: `src/lib/lti/deep-linking.ts`, `/api/lti/deeplink`.
 - **KI-Tutor (M4, 2026-12-07):** `src/app/api/tutor/route.ts` ruft Claude über `@anthropic-ai/sdk` auf
   (Modell per `TUTOR_MODEL`, Standard `claude-opus-5-5`, Effort `low`, gestreamte Antwort). Kapiteltext lädt der

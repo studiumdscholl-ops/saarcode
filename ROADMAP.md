@@ -77,8 +77,8 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [x] Anzeige „angemeldet über Moodle“, Demo-Zugang ohne Moodle bleibt
 - [x] Einbettung in Moodle (neues Fenster empfohlen; iframe mit `SameSite=None; Partitioned`-Cookies über HTTPS, `frame-ancestors` nur für das registrierte Moodle)
 - [x] Mehrere Kurse/Module: Moodle-Kurs → Saarcode-Kurs per Custom-Parameter `kurs`
-- [x] Noten an das Moodle-Bewertungsbuch zurückmelden (AGS): Prüfungsvorbereitung, serverseitig bewertet, bester Versuch zählt
-- [x] Deep Linking (Lehrende wählen Kurs, Kapitel, Wiederholen oder bewertete Prüfung als Aktivität)
+- [x] Noten an das Moodle-Bewertungsbuch zurückmelden (AGS): gelöste Live-Code-Übungen pro Kapitel oder Kurs, Note sinkt nie (Quiz-Noten kommen aus H5P)
+- [x] Deep Linking (Lehrende wählen Kurs, Kapitel, Wiederholen oder Prüfungsvorbereitung als Aktivität)
 - [ ] Probelauf Noten + Deep Linking mit dem Docker-Moodle (Dennis)
 - [ ] **Früh klären:** Registrierung als externes Tool im htw-saar-Moodle (Prof. Abawi / Moodle-Admin)
 
