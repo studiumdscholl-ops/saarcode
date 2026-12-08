@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CodeFiles, ExerciseCheck, FileName } from "@/lib/interactive";
 import { getServerSnapshot, getSnapshot, subscribe, updateExercise } from "@/lib/exercise-store";
+import { syncExerciseGrade } from "@/lib/exercise-grade";
 import { RichText } from "@/components/quiz/rich-text";
 import { CodeEditor } from "./code-editor";
 import { Preview } from "./preview";
@@ -65,7 +66,11 @@ export function Exercise({
     const r = await runChecks(files, checks.map((c) => c.test));
     setResults(r);
     setChecking(false);
-    if (r.every((x) => x.ok)) updateExercise(storeKey, { solvedAt: new Date().toISOString(), code: files });
+    if (r.every((x) => x.ok)) {
+      const firstTime = !saved?.solvedAt;
+      updateExercise(storeKey, { solvedAt: new Date().toISOString(), code: files });
+      if (firstTime) syncExerciseGrade(); // Note an Moodle, falls aus bewerteter Aktivität gestartet
+    }
   }
 
   function reset() {
