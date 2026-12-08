@@ -4,6 +4,7 @@ import { appUrl, cookieSecurity, getPlatform } from "@/lib/lti/config";
 import { ltiError } from "@/lib/lti/errors";
 import { DL_CLAIM, html, selectionPage, signPending, type DeepLinkSettings } from "@/lib/lti/deep-linking";
 import { getCourses } from "@/lib/content";
+import { gradeScopeFor } from "@/lib/exercises";
 import { readState, signSession, SESSION_COOKIE, SESSION_MAX_AGE, type SaarcodeSession } from "@/lib/session";
 
 /**
@@ -105,6 +106,9 @@ export async function POST(request: Request) {
   // Custom-Parameter der Moodle-Aktivität (siehe unten und docs/MOODLE.md)
   const custom = claims[`${C}custom`] as Record<string, string> | undefined;
   const kursId = getCourses().find((c) => c.id === custom?.kurs)?.id;
+  const path = custom?.pfad ?? custom?.path;
+  // Noten: gelöste Live-Code-Übungen des Kapitels bzw. Kurses, den die Aktivität öffnet.
+  const gradeScope = canScore ? gradeScopeFor(kursId, typeof path === "string" ? path : undefined) : undefined;
   const session: SaarcodeSession = {
     sub: claims.sub,
     iss: platform.issuer,
@@ -112,7 +116,9 @@ export async function POST(request: Request) {
     role: isTeacher ? "lehrende" : "studierende",
     ...(context?.id ? { course: { id: context.id, title: context.title } } : {}),
     ...(kursId ? { kurs: kursId } : {}),
-    ...(canScore ? { lineitem: ags!.lineitem, canReadResults: (ags!.scope ?? []).includes(AGS_RESULT) } : {}),
+    ...(canScore && gradeScope
+      ? { lineitem: ags!.lineitem, canReadResults: (ags!.scope ?? []).includes(AGS_RESULT), gradeScope }
+      : {}),
   };
 
   jar.delete({ name: stateCookie, path: "/api/lti" });
@@ -126,7 +132,6 @@ export async function POST(request: Request) {
   // Ziel bestimmen. Custom-Parameter in der Moodle-Aktivität:
   //   kurs=web-app-entwicklung   → ordnet diesen Moodle-Kurs einem Saarcode-Kurs zu (mehrere Module möglich)
   //   pfad=/kurse/web-app-entwicklung/02-html-grundlagen → springt direkt auf eine Seite
-  const path = custom?.pfad ?? custom?.path;
   const target =
     typeof path === "string" && path.startsWith("/") && !path.startsWith("//")
       ? path

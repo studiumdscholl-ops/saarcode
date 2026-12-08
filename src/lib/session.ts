@@ -14,8 +14,10 @@ export type SaarcodeSession = {
   kurs?: string; // zugeordneter Saarcode-Kurs (Custom-Parameter „kurs“)
   /** Bewertungsspalte dieser Moodle-Aktivität (AGS). Nur gesetzt, wenn Saarcode Noten schreiben darf. */
   lineitem?: string;
-  /** Darf Saarcode die bisherige Note lesen (AGS-Scope result.readonly)? Nötig für „bester Versuch zählt“. */
+  /** Darf Saarcode die bisherige Note lesen (AGS-Scope result.readonly)? Nötig für „bester Stand zählt“. */
   canReadResults?: boolean;
+  /** Welche Übungen in die Note dieser Aktivität zählen: „<kurs>“ oder „<kurs>/<kapitel>“. */
+  gradeScope?: string;
 };
 
 export const SESSION_COOKIE = "saarcode_session";

@@ -1,9 +1,10 @@
 import "server-only";
 
 /**
- * Welche Prüfung zählt im Moodle-Bewertungsbuch?
- *   best   – Saarcode liest die bisherige Note und überschreibt sie nur mit einem besseren Ergebnis (Standard)
- *   latest – jede abgegebene Prüfung ersetzt die Note
+ * Wie wird die Übungsnote im Moodle-Bewertungsbuch aktualisiert?
+ *   best   – Saarcode liest die bisherige Note und überschreibt sie nur mit einem besseren Stand (Standard).
+ *            So sinkt die Note nicht, wenn jemand auf einem anderen Gerät (leerer Browser-Speicher) weitermacht.
+ *   latest – jede Meldung ersetzt die Note
  * Einstellbar über LTI_GRADE_POLICY in der .env.
  */
 export type GradePolicy = "best" | "latest";
