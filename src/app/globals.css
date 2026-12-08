@@ -2167,3 +2167,15 @@ li.is-wrong > .check-mark {
     align-items: flex-start;
   }
 }
+.sync-line {
+  margin-top: 0.75rem !important;
+  font-size: 0.8125rem;
+}
+.sync-status.sync-gespeichert::before {
+  content: "● ";
+  color: var(--color-success);
+}
+.sync-status.sync-fehler::before {
+  content: "● ";
+  color: var(--color-danger);
+}

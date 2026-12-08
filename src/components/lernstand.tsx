@@ -21,6 +21,7 @@ import {
   type ObjectiveMastery,
 } from "@/lib/mastery";
 import { useCompletedChapters, useCourseQuizState } from "@/components/quiz/use-quiz-state";
+import { SyncStatusNote } from "@/components/lernstand-sync-client";
 
 function useLearningState(courseId: string): LearningState {
   const chapters = useCompletedChapters(courseId);
@@ -146,6 +147,9 @@ export function Lernstand({ map }: { map: CourseObjectives }) {
           <div className="progress-track" aria-hidden="true">
             <div className="progress-fill" style={{ width: `${Math.round(level.toNext * 100)}%` }} />
           </div>
+          <p className="muted sync-line">
+            <SyncStatusNote />
+          </p>
           <dl className="xp-breakdown">
             <div><dt>Lernziele sicher</dt><dd>{xp.objectives}</dd></div>
             <div><dt>Fragen gefestigt</dt><dd>{xp.questions}</dd></div>
@@ -274,7 +278,7 @@ export function Lernstand({ map }: { map: CourseObjectives }) {
           </li>
         </ul>
         <p className="muted">
-          Dein Lernstand liegt nur in diesem Browser. <Link href="/datenschutz">Mehr zum Datenschutz</Link>
+          <SyncStatusNote /> <Link href="/datenschutz">Mehr zum Datenschutz</Link>
         </p>
       </details>
     </div>

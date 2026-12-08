@@ -28,12 +28,20 @@ export default function DatenschutzPage() {
         </p>
       </div>
 
-      <h2>Dein Lernstand: nur in deinem Browser</h2>
+      <h2>Dein Lernstand</h2>
       <p>
         Abgeschlossene Kapitel, Quiz-Antworten (Leitner-Boxen), Prüfungsergebnisse und gelöste Übungen speichert
-        Saarcode im <em>localStorage</em> deines Browsers. Diese Daten verlassen dein Gerät nicht und sind für
-        Lehrende nicht sichtbar. Wechselst du den Browser oder das Gerät, beginnst du dort neu.
+        Saarcode im <em>localStorage</em> deines Browsers. Im Demo-Zugang ohne Moodle bleibt es dabei: die Daten
+        verlassen dein Gerät nicht.
       </p>
+      <p>
+        <strong>Mit Anmeldung über Moodle</strong> wird derselbe Lernstand zusätzlich in der Datenbank von
+        Saarcode gespeichert, damit er auf anderen Geräten verfügbar ist. Gespeichert werden dort nur deine
+        Moodle-Kennung (eine Nummer, kein Name, keine E-Mail) und der Lernstand. Der Code, den du in Übungen
+        schreibst, bleibt im Browser. Die Datenbank läuft bei Supabase in einem Rechenzentrum in der EU. Lehrende
+        haben in Saarcode keine Ansicht auf einzelne Personen.
+      </p>
+      <p>Mit diesem Knopf löschst du deinen Lernstand im Browser und, wenn du über Moodle angemeldet bist, auch in der Datenbank:</p>
       <ClearLocalData />
 
       <h2>Anmeldung über Moodle</h2>
@@ -61,13 +69,6 @@ export default function DatenschutzPage() {
         Beim Aufruf jeder Website verarbeitet der Hosting-Anbieter technisch nötige Daten wie IP-Adresse und
         Zeitpunkt in Server-Logs. Welcher Anbieter das ist und wie lange er Logs aufbewahrt, steht hier, sobald
         Saarcode öffentlich erreichbar ist.
-      </p>
-
-      <h2>Später: Speicherung auf dem Server</h2>
-      <p>
-        Geplant ist, den Lernstand für Moodle-Nutzer:innen auch auf dem Server zu speichern, damit er
-        geräteübergreifend erhalten bleibt. Gespeichert würden dann nur Moodle-Kennung und Lernstand, kein Name.
-        Diese Seite wird vorher angepasst.
       </p>
 
       <p className="muted">Stand: Dezember 2026 · Entwurf, wird vor dem Einsatz im Kurs mit der Hochschule abgestimmt.</p>

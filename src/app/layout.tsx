@@ -5,6 +5,7 @@ import { getCourses } from "@/lib/content";
 import { NavLinks } from "@/components/nav-links";
 import { LogoMark } from "@/components/logo";
 import { SessionBadge } from "@/components/session-badge";
+import { LernstandSync } from "@/components/lernstand-sync-client";
 
 export const metadata: Metadata = {
   title: { default: "Saarcode", template: "%s · Saarcode" },
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="page">{children}</main>
+        <LernstandSync />
         <footer className="footer">
           <div className="footer-inner">
             Saarcode · Wirtschaftsinformatik-Projekt an der htw saar · Inhalte im Review ·{" "}
