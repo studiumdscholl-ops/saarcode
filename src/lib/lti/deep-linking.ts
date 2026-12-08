@@ -1,6 +1,7 @@
 import "server-only";
 import { jwtVerify, SignJWT } from "jose";
 import { getChapters, getCourses } from "@/lib/content";
+import { exerciseKeys } from "@/lib/exercises";
 import { appUrl, type PlatformConfig } from "./config";
 import { getToolKeys } from "./keys";
 
@@ -8,7 +9,8 @@ import { getToolKeys } from "./keys";
  * LTI Deep Linking 2.0: Lehrende legen in Moodle eine Aktivität an und wählen in Saarcode aus,
  * was sie verlinkt (Kursübersicht, ein Kapitel, Wiederholen oder die bewertete Prüfung).
  * Saarcode schickt die Auswahl als signiertes JWT an Moodle zurück; Moodle legt daraus
- * die Aktivität an (bei der Prüfung samt Spalte im Bewertungsbuch).
+ * die Aktivität an. Wo es Live-Code-Übungen gibt, samt Spalte im Bewertungsbuch (Note = gelöste Übungen).
+ * Quiz-Noten kommen seit 2026-12-08 aus H5P in Moodle, nicht aus Saarcode.
  */
 
 export const DL_CLAIM = "https://purl.imsglobal.org/spec/lti-dl/claim/";
@@ -54,34 +56,50 @@ export async function readPending(token: string): Promise<Pending | null> {
 
 /** Alles, was Lehrende als Moodle-Aktivität anlegen können. */
 export function deepLinkOptions(): DeepLinkOption[] {
-  return getCourses().flatMap((c) => [
-    { id: `${c.id}:kurs`, group: c.title, kurs: c.id, pfad: `/kurse/${c.id}`, title: c.title, text: `Kursübersicht: ${c.subtitle}` },
-    {
-      id: `${c.id}:pruefung`,
-      group: c.title,
-      kurs: c.id,
-      pfad: `/kurse/${c.id}/pruefung`,
-      title: `${c.title}: Prüfungsvorbereitung`,
-      text: "Gemischter Test aus allen Kapiteln mit Zeitlimit. Das beste Ergebnis landet im Moodle-Bewertungsbuch.",
-      graded: true,
-    },
-    {
-      id: `${c.id}:wiederholen`,
-      group: c.title,
-      kurs: c.id,
-      pfad: `/kurse/${c.id}/wiederholen`,
-      title: `${c.title}: Wiederholen`,
-      text: "Fällige Fragen nach dem Leitner-System wiederholen.",
-    },
-    ...getChapters(c.id).map((ch) => ({
-      id: `${c.id}:${ch.id}`,
-      group: c.title,
-      kurs: c.id,
-      pfad: `/kurse/${c.id}/${ch.id}`,
-      title: `Kapitel ${ch.number}: ${ch.title}`,
-      text: ch.summary,
-    })),
-  ]);
+  return getCourses().flatMap((c) => {
+    const courseExercises = exerciseKeys(c.id).length;
+    return [
+      {
+        id: `${c.id}:kurs`,
+        group: c.title,
+        kurs: c.id,
+        pfad: `/kurse/${c.id}`,
+        title: c.title,
+        text: courseExercises
+          ? `Ganzer Kurs. Note: Anteil der ${courseExercises} gelösten Live-Code-Übungen.`
+          : `Kursübersicht: ${c.subtitle}`,
+        graded: courseExercises > 0,
+      },
+      {
+        id: `${c.id}:wiederholen`,
+        group: c.title,
+        kurs: c.id,
+        pfad: `/kurse/${c.id}/wiederholen`,
+        title: `${c.title}: Wiederholen`,
+        text: "Fällige Fragen nach dem Leitner-System wiederholen.",
+      },
+      {
+        id: `${c.id}:pruefung`,
+        group: c.title,
+        kurs: c.id,
+        pfad: `/kurse/${c.id}/pruefung`,
+        title: `${c.title}: Prüfungsvorbereitung`,
+        text: "Gemischter Übungstest aus allen Kapiteln mit Zeitlimit (ohne Note).",
+      },
+      ...getChapters(c.id).map((ch) => {
+        const n = exerciseKeys(c.id, ch.id).length;
+        return {
+          id: `${c.id}:${ch.id}`,
+          group: c.title,
+          kurs: c.id,
+          pfad: `/kurse/${c.id}/${ch.id}`,
+          title: `Kapitel ${ch.number}: ${ch.title}`,
+          text: n ? `${ch.summary} Note: ${n === 1 ? "die Live-Code-Übung" : `${n} Live-Code-Übungen`}.` : ch.summary,
+          graded: n > 0,
+        };
+      }),
+    ];
+  });
 }
 
 /** Signierte Antwort an Moodle (LtiDeepLinkingResponse) mit den gewählten Inhalten. */
@@ -93,7 +111,7 @@ export async function buildResponseJwt(platform: PlatformConfig, pending: Pendin
     text: o.text,
     url: `${appUrl()}/api/lti/launch`,
     custom: { kurs: o.kurs, pfad: o.pfad },
-    ...(o.graded ? { lineItem: { scoreMaximum: 100, label: o.title, resourceId: o.id, tag: "saarcode-pruefung" } } : {}),
+    ...(o.graded ? { lineItem: { scoreMaximum: 100, label: `${o.title} (Übungen)`, resourceId: o.id, tag: "saarcode-uebungen" } } : {}),
   }));
   return new SignJWT({
     nonce: crypto.randomUUID(),
