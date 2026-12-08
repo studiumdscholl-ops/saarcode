@@ -12,6 +12,8 @@ import { readState, signSession, SESSION_COOKIE, SESSION_MAX_AGE, type SaarcodeS
  */
 const C = "https://purl.imsglobal.org/spec/lti/claim/";
 const AGS = "https://purl.imsglobal.org/spec/lti-ags/claim/endpoint";
+const AGS_SCORE = "https://purl.imsglobal.org/spec/lti-ags/scope/score";
+const AGS_RESULT = "https://purl.imsglobal.org/spec/lti-ags/scope/result.readonly";
 
 const jwksCache = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
 function platformKeys(url: string) {
@@ -68,7 +70,9 @@ export async function POST(request: Request) {
   const roles = (claims[`${C}roles`] as string[] | undefined) ?? [];
   const isTeacher = roles.some((r) => /membership#(Instructor|ContentDeveloper)|institution#Administrator|system#Administrator/.test(r));
   const context = claims[`${C}context`] as { id?: string; title?: string } | undefined;
-  const ags = claims[AGS] as { lineitem?: string } | undefined;
+  // Noten (AGS): Moodle schickt die Bewertungsspalte nur, wenn die Aktivität Bewertungen annimmt.
+  const ags = claims[AGS] as { lineitem?: string; scope?: string[] } | undefined;
+  const canScore = !!ags?.lineitem && (ags.scope ?? []).includes(AGS_SCORE);
   const name =
     (claims.name as string | undefined) ??
     [claims.given_name, claims.family_name].filter(Boolean).join(" ") ??
@@ -84,7 +88,7 @@ export async function POST(request: Request) {
     role: isTeacher ? "lehrende" : "studierende",
     ...(context?.id ? { course: { id: context.id, title: context.title } } : {}),
     ...(kursId ? { kurs: kursId } : {}),
-    ...(ags?.lineitem ? { lineitem: ags.lineitem } : {}),
+    ...(canScore ? { lineitem: ags!.lineitem, canReadResults: (ags!.scope ?? []).includes(AGS_RESULT) } : {}),
   };
 
   jar.delete({ name: stateCookie, path: "/api/lti" });

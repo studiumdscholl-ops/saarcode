@@ -12,8 +12,10 @@ export type SaarcodeSession = {
   role: "lehrende" | "studierende";
   course?: { id: string; title?: string }; // Moodle-Kurs (LTI-Kontext)
   kurs?: string; // zugeordneter Saarcode-Kurs (Custom-Parameter „kurs“)
-  /** Für Noten-Rückmeldung (AGS, kommt später). */
+  /** Bewertungsspalte dieser Moodle-Aktivität (AGS). Nur gesetzt, wenn Saarcode Noten schreiben darf. */
   lineitem?: string;
+  /** Darf Saarcode die bisherige Note lesen (AGS-Scope result.readonly)? Nötig für „bester Versuch zählt“. */
+  canReadResults?: boolean;
 };
 
 export const SESSION_COOKIE = "saarcode_session";
