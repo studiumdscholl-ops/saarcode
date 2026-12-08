@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { createRemoteJWKSet, decodeJwt, exportJWK, generateKeyPair, jwtVerify, SignJWT } from "jose";
+import { createRemoteJWKSet, exportJWK, generateKeyPair, jwtVerify, SignJWT } from "jose";
 
 const APP = process.env.APP_URL ?? "http://localhost:3000";
 const ISS = "http://localhost:8099";
@@ -135,20 +135,12 @@ async function launchAs(extra = {}, sub = "42") {
   return { res, cookie: cookiesFrom(res).find((c) => c.startsWith("saarcode_session=")) ?? "" };
 }
 
-/** Richtige Antworten direkt aus den Quizdateien (Schlüssel <kapitel>/<frage-id>). */
-function correctAnswers() {
+/** Alle Übungen des Kurses direkt aus den Kapiteldateien (Schlüssel <kurs>/<kapitel>/<übungs-id>). */
+function exerciseKeys() {
   const dir = path.join(process.cwd(), "content/courses/web-app-entwicklung/chapters");
-  const map = new Map();
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".quiz.json"))) {
-    const chapter = f.replace(".quiz.json", "");
-    for (const q of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).questions) {
-      const a = q.type === "gap"
-        ? [...q.text.matchAll(/\{\{(.+?)\}\}/g)].map((m) => m[1].split("|")[0].trim())
-        : q.options.flatMap((o, i) => (o.correct ? [i] : []));
-      map.set(`${chapter}/${q.id}`, a);
-    }
-  }
-  return map;
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort().flatMap((f) =>
+    [...fs.readFileSync(path.join(dir, f), "utf8").matchAll(/```uebung\n---\nid: ([a-z0-9-]+)/g)]
+      .map((m) => `web-app-entwicklung/${f.replace(".md", "")}/${m[1]}`));
 }
 
 const post = (url, cookie, body) =>
@@ -191,75 +183,54 @@ try {
   const wrongIss = await fetch(`${APP}/api/lti/login?iss=http://evil&login_hint=1`, { redirect: "manual" });
   check(wrongIss.status === 400, "Unbekannte Plattform beim Login abgelehnt");
 
-  // --- Noten an Moodle (AGS) -------------------------------------------------------------
+  // --- Noten an Moodle (AGS): gelöste Live-Code-Übungen ----------------------------------
   console.log("\nNoten (AGS)");
   const agsClaim = { [AGS]: { scope: [SCOPE_SCORE, SCOPE_RESULT, "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem.readonly"], lineitem: LINEITEM } };
-  const erika = await launchAs({ ...agsClaim, [`${C}custom`]: { kurs: "web-app-entwicklung", pfad: "/kurse/web-app-entwicklung/pruefung" } });
-  check(new URL(erika.res.headers.get("location")).pathname === "/kurse/web-app-entwicklung/pruefung", "Aktivität mit pfad startet direkt die Prüfung");
+  const all = exerciseKeys();
+  const K = "web-app-entwicklung";
+  check(all.length >= 10, `${all.length} Übungen im Kurs gefunden`);
+  const note = (cookie, solved) => post("/api/uebungen/note", cookie, { solved });
+
+  // Aktivität für den ganzen Kurs
+  const erika = await launchAs(agsClaim);
   const meAgs = await (await fetch(`${APP}/api/session`, { headers: { cookie: erika.cookie } })).json();
-  check(meAgs.user?.grades?.policy === "best", `Session meldet Bewertung an (${JSON.stringify(meAgs.user?.grades)})`);
-
-  const startExam = async (cookie, size = 10) => post("/api/pruefung/start", cookie, { kurs: "web-app-entwicklung", size });
-  const s1 = await (await startExam(erika.cookie)).json();
-  check(s1.ticket && s1.keys?.length === 10 && s1.timeLimitSec === 600, "Server wählt 10 Fragen und stellt Prüfungsschein aus");
-  check(new Set(s1.keys.map((k) => k.split("/")[0])).size >= 5, "Fragen über mehrere Kapitel verteilt");
-
-  const wrong = await post("/api/pruefung/abgabe", erika.cookie, { ticket: s1.ticket, answers: s1.keys.map(() => []) });
-  const wrongBody = await wrong.json();
-  check(wrong.status === 200 && wrongBody.status === "sent" && wrongBody.percent === 0, `Leere Abgabe → 0 % an Moodle (${JSON.stringify(wrongBody)})`);
+  check(meAgs.user?.grades?.policy === "best" && meAgs.user?.grades?.scope === K, `Session meldet Bewertung für den Kurs an (${JSON.stringify(meAgs.user?.grades)})`);
+  const n0 = await (await note(erika.cookie, [])).json();
+  check(n0.status === "sent" && n0.solved === 0 && n0.total === all.length, `Nichts gelöst → 0 an Moodle (${JSON.stringify(n0)})`);
   const g0 = gradebook.get("42");
-  check(g0?.scoreGiven === 0 && g0.scoreMaximum === 100 && g0.gradingProgress === "FullyGraded" && g0.activityProgress === "Completed", "Bewertungsbuch: 0/100, FullyGraded");
+  check(g0?.scoreGiven === 0 && g0.scoreMaximum === all.length && g0.gradingProgress === "FullyGraded" && g0.activityProgress === "Completed", "Bewertungsbuch: 0 von allen Übungen, FullyGraded");
+  const three = all.slice(0, 3);
+  const n1 = await (await note(erika.cookie, [...three, `${K}/99-gibt-es-nicht/fake`, "anderer-kurs/x/y"])).json();
+  check(n1.status === "sent" && n1.solved === 3 && n1.previous === 0, `3 gelöst, erfundene Übungen zählen nicht (${JSON.stringify(n1)})`);
+  check(gradebook.get("42")?.scoreGiven === 3 && /3 von \d+ Übungen gelöst/.test(gradebook.get("42")?.comment ?? ""), `Kommentar im Bewertungsbuch: „${gradebook.get("42")?.comment}“`);
+  const n2 = await (await note(erika.cookie, all.slice(0, 1))).json();
+  check(n2.status === "kept" && gradebook.get("42")?.scoreGiven === 3, "Anderes Gerät mit weniger gelösten Übungen senkt die Note nicht");
+  const n3 = await (await note(erika.cookie, all)).json();
+  check(n3.status === "sent" && n3.percent === 100 && gradebook.get("42")?.scoreGiven === all.length, "Alle gelöst → volle Punktzahl");
 
-  const solutions = correctAnswers();
-  const s2 = await (await startExam(erika.cookie, 20)).json();
-  const half = s2.keys.map((k, i) => (i % 2 === 0 ? solutions.get(k) : []));
-  const r2 = await (await post("/api/pruefung/abgabe", erika.cookie, { ticket: s2.ticket, answers: half })).json();
-  check(r2.status === "sent" && r2.percent === 50 && r2.previous === 0, `Besserer Versuch (50 %) ersetzt 0 % (${JSON.stringify(r2)})`);
-  check(gradebook.get("42")?.scoreGiven === 50 && /10 von 20/.test(gradebook.get("42")?.comment ?? ""), `Kommentar im Bewertungsbuch: „${gradebook.get("42")?.comment}“`);
+  // Aktivität für ein Kapitel
+  const ch = all[0].split("/")[1];
+  const chKeys = all.filter((k) => k.startsWith(`${K}/${ch}/`));
+  const lena = await launchAs({ ...agsClaim, [`${C}custom`]: { kurs: K, pfad: `/kurse/${K}/${ch}` } }, "46");
+  const meCh = await (await fetch(`${APP}/api/session`, { headers: { cookie: lena.cookie } })).json();
+  check(meCh.user?.grades?.scope === `${K}/${ch}`, `Kapitel-Aktivität bewertet nur dieses Kapitel (${meCh.user?.grades?.scope})`);
+  const n4 = await (await note(lena.cookie, all)).json();
+  check(n4.solved === chKeys.length && n4.total === chKeys.length && n4.percent === 100, `Nur Übungen des Kapitels zählen (${JSON.stringify(n4)})`);
 
-  const s3 = await (await startExam(erika.cookie)).json();
-  const r3 = await (await post("/api/pruefung/abgabe", erika.cookie, { ticket: s3.ticket, answers: s3.keys.map(() => []) })).json();
-  check(r3.status === "kept" && r3.previous === 0.5 && gradebook.get("42")?.scoreGiven === 50, "Schlechterer Versuch überschreibt die Note nicht (bester zählt)");
-
-  const s4 = await (await startExam(erika.cookie)).json();
-  const r4 = await (await post("/api/pruefung/abgabe", erika.cookie, { ticket: s4.ticket, answers: s4.keys.map((k) => solutions.get(k)) })).json();
-  check(r4.status === "sent" && r4.percent === 100 && gradebook.get("42")?.scoreGiven === 100, "Alles richtig → 100 % in Moodle");
-
-  // Manipulation
-  const s5 = await (await startExam(erika.cookie)).json();
-  const [h, p, sig] = s5.ticket.split(".");
-  const fakePayload = Buffer.from(JSON.stringify({ ...decodeJwt(s5.ticket), keys: s5.keys.slice(0, 1) })).toString("base64url");
-  const forgedTicket = await post("/api/pruefung/abgabe", erika.cookie, { ticket: `${h}.${fakePayload}.${sig}`, answers: [[]] });
-  check(forgedTicket.status === 400 && p, "Veränderter Prüfungsschein wird abgelehnt");
-  const badShape = await post("/api/pruefung/abgabe", erika.cookie, { ticket: s5.ticket, answers: s5.keys.map(() => [99]) });
-  check(badShape.status === 400, "Antworten mit ungültigem Format werden abgelehnt");
-  const max = await post("/api/pruefung/abgabe", erika.cookie, { ticket: s5.ticket, answers: [] });
-  check(max.status === 400, "Falsche Anzahl Antworten wird abgelehnt");
-  const max2 = await (await fetch(`${APP}/api/pruefung/start`, { method: "POST", headers: { "content-type": "application/json", cookie: erika.cookie }, body: JSON.stringify({ kurs: "web-app-entwicklung", size: 7 }) })).status;
-  check(max2 === 400, "Ungültige Prüfungslänge wird abgelehnt");
-
-  const max3 = await launchAs(agsClaim, "43");
-  const foreign = await post("/api/pruefung/abgabe", max3.cookie, { ticket: s5.ticket, answers: s5.keys.map(() => []) });
-  check(foreign.status === 403 && !gradebook.has("43"), "Prüfungsschein einer anderen Person wird abgelehnt");
-  const noSession = await post("/api/pruefung/abgabe", "", { ticket: s5.ticket, answers: s5.keys.map(() => []) });
-  check(noSession.status === 401, "Ohne Moodle-Sitzung keine Abgabe");
-
-  if (process.env.SESSION_SECRET) {
-    const late = await new SignJWT({ ...decodeJwt(s5.ticket), startedAt: Date.now() - 20 * 60_000, timeLimitSec: 600 })
-      .setProtectedHeader({ alg: "HS256" }).setAudience("saarcode-pruefung").setIssuedAt().setExpirationTime("10m")
-      .sign(new TextEncoder().encode(process.env.SESSION_SECRET));
-    const lateRes = await post("/api/pruefung/abgabe", erika.cookie, { ticket: late, answers: s5.keys.map((k) => solutions.get(k)) });
-    check(lateRes.status === 409, "Abgabe nach Ablauf der Zeit zählt nicht");
-  }
-
+  // Fehlerfälle
+  check((await note("", all)).status === 401, "Ohne Moodle-Sitzung keine Note");
+  check((await post("/api/uebungen/note", erika.cookie, { solved: "alles" })).status === 400, "Ungültige Liste wird abgelehnt");
   const noAgs = await launchAs({}, "44");
   const meNoAgs = await (await fetch(`${APP}/api/session`, { headers: { cookie: noAgs.cookie } })).json();
-  check(meNoAgs.user?.grades === null, "Aktivität ohne Bewertung: keine Notenübermittlung angeboten");
-  check((await startExam(noAgs.cookie)).status === 409, "Prüfungsschein nur, wenn Moodle Noten annimmt");
+  check(meNoAgs.user?.grades === null && (await note(noAgs.cookie, all)).status === 409, "Aktivität ohne Bewertung: keine Note");
+  const noEx = await launchAs({ ...agsClaim, [`${C}custom`]: { kurs: K, pfad: `/kurse/${K}/12-git-und-deployment` } }, "47");
+  const meNoEx = await (await fetch(`${APP}/api/session`, { headers: { cookie: noEx.cookie } })).json();
+  check(meNoEx.user?.grades?.scope === K, "Kapitel ohne Übung: zählt der ganze Kurs");
   const scoreOnly = await launchAs({ [AGS]: { scope: [SCOPE_SCORE], lineitem: LINEITEM } }, "45");
-  const s6 = await (await startExam(scoreOnly.cookie)).json();
-  const r6 = await (await post("/api/pruefung/abgabe", scoreOnly.cookie, { ticket: s6.ticket, answers: s6.keys.map(() => []) })).json();
-  check(r6.status === "sent" && gradebook.get("45")?.scoreGiven === 0, "Ohne Leserecht wird die Note direkt geschrieben");
+  const n5 = await (await note(scoreOnly.cookie, three)).json();
+  check(n5.status === "sent" && gradebook.get("45")?.scoreGiven === 3, "Ohne Leserecht wird die Note direkt geschrieben");
+  const evil = await launchAs({ [AGS]: { scope: [SCOPE_SCORE], lineitem: "https://evil.example/lineitem" } }, "48");
+  check((await note(evil.cookie, three)).status === 502, "Bewertungsspalte auf fremdem Server: kein Token dorthin");
 
   // --- Deep Linking ----------------------------------------------------------------------
   console.log("\nDeep Linking");
@@ -285,14 +256,14 @@ try {
     items.forEach((i) => body.append("item", i));
     return fetch(`${APP}/api/lti/deeplink`, { method: "POST", body });
   };
-  const back = await (await choose(["web-app-entwicklung:pruefung", "web-app-entwicklung:02-html-grundlagen"])).text();
+  const back = await (await choose(["web-app-entwicklung:02-html-grundlagen", "web-app-entwicklung:12-git-und-deployment"])).text();
   const jwtBack = back.match(/name="JWT" value="([^"]+)"/)?.[1];
   check(back.includes(`action="${ISS}/mod/lti/contentitem_return.php?course=7&#38;id=1"`), "Antwort geht per Formular an Moodles Rücksprungadresse");
   const { payload: resp } = await jwtVerify(jwtBack ?? "", toolKeys, { issuer: CLIENT_ID, audience: ISS });
   const items = resp[`${DL}content_items`];
   check(resp[`${C}message_type`] === "LtiDeepLinkingResponse" && resp[`${DL}data`] === "moodle-daten-123" && resp[`${C}deployment_id`] === "1", "Antwort-JWT von Saarcode signiert, data und deployment_id zurückgegeben");
-  check(items?.length === 2 && items[0].custom?.pfad === "/kurse/web-app-entwicklung/pruefung" && items[0].lineItem?.scoreMaximum === 100, "Prüfung als Aktivität mit Bewertungsspalte (100 Punkte)");
-  check(items[1].custom?.pfad === "/kurse/web-app-entwicklung/02-html-grundlagen" && !items[1].lineItem, "Kapitel als Aktivität ohne Note");
+  check(items?.length === 2 && items[0].custom?.pfad === "/kurse/web-app-entwicklung/02-html-grundlagen" && items[0].lineItem?.scoreMaximum === 100, "Kapitel mit Übung als Aktivität mit Bewertungsspalte");
+  check(items[1].custom?.pfad === "/kurse/web-app-entwicklung/12-git-und-deployment" && !items[1].lineItem, "Kapitel ohne Übung als Aktivität ohne Note");
   const cancel = await (await choose([], "cancel")).text();
   const { payload: cancelResp } = await jwtVerify(cancel.match(/name="JWT" value="([^"]+)"/)?.[1] ?? "", toolKeys, { issuer: CLIENT_ID, audience: ISS });
   check(Array.isArray(cancelResp[`${DL}content_items`]) && cancelResp[`${DL}content_items`].length === 0, "Abbrechen schickt leere Auswahl zurück");
