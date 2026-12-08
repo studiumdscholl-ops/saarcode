@@ -49,3 +49,8 @@ export function updateExercise(key: string, patch: Partial<ExerciseState> | null
   else next[key] = { ...current[key], ...patch };
   write(next);
 }
+
+/** Replaces the whole state (used by the database sync, see lernstand-sync-client.tsx). */
+export function replaceAll(next: ExerciseStore) {
+  write(next);
+}

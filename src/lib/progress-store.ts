@@ -65,3 +65,8 @@ export function resetCourse(courseId: string) {
   delete next[courseId];
   write(next);
 }
+
+/** Replaces the whole state (used by the database sync, see lernstand-sync-client.tsx). */
+export function replaceAll(next: Progress) {
+  write(next);
+}
