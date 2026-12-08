@@ -339,6 +339,8 @@ function buildChapter(courseId, course, chapterId) {
 
   const params = deepMerge(defaults(LIBS.book), {
     showCoverPage: false,
+    // in language/de.json noch unübersetzt
+    page: "Seite", next: "Weiter", previous: "Zurück", submitReport: "Bericht senden",
     chapters,
     behaviour: { baseColor: "#0f5f6b", defaultTableOfContents: true, progressIndicators: true, progressAuto: true, displaySummary: true, enableRetry: true },
   });
