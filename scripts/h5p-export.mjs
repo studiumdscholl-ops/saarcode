@@ -33,7 +33,7 @@ const arg = (name) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const TOOL_URL = (arg("url") ?? process.env.APP_URL ?? "https://saarcode.vercel.app").replace(/\/$/, "");
+const TOOL_URL = (arg("url") ?? process.env.APP_URL ?? "https://saarcode-seven.vercel.app").replace(/\/$/, "");
 const OUT_DIR = path.resolve(arg("out") ?? path.join(ROOT, "h5p", "dist"));
 const ONLY = arg("kapitel");
 

@@ -1,6 +1,6 @@
 # Saarcode online stellen (GitHub + Vercel)
 
-Ziel: Saarcode ist unter einer festen Adresse wie `https://saarcode.vercel.app` erreichbar,
+Ziel: Saarcode ist unter einer festen Adresse wie `https://saarcode-seven.vercel.app` erreichbar,
 damit Prof. Abawi und Kommilitonen es ohne Installation testen können. Jeder Push auf
 `main` geht danach automatisch online, jeder Pull Request bekommt einen eigenen Vorschau-Link.
 
