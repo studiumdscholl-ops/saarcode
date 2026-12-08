@@ -91,11 +91,15 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [ ] Review des Systemprompts durch Dennis/Kommilitonen
 - [ ] Ab M5: Limits in der Datenbank statt im Serverspeicher
 
-## M5 – Fortschritt & Level
-- [ ] Datenbank (Supabase) für Nutzer aus Moodle-Launches und Plattform-Registrierungen
-- [ ] Fortschritt in der Datenbank statt nur im Browser
-- [ ] XP für abgeschlossene Kapitel und Quizze, Level-Stufen, Badges
-- [ ] Datenschutz: minimale Daten, kurze Datenschutzinfo
+## M5 – Fortschritt & Level (2026-12-08, Details: `docs/LERNSTAND.md`)
+- [x] Lernziele als Messpunkte: alle 164 Fragen und 13 Übungen einem Lernziel zugeordnet (Review offen)
+- [x] „Mein Lernstand“: Stand pro Lernziel (Noch nicht geübt → Begonnen → Gefestigt → Sicher), Als-Nächstes-üben
+- [x] Leitner-Box steigt nur bei fälligen Fragen (verteilte Wiederholung, kein Hochpauken)
+- [x] XP, 10 Level und 9 Abzeichen, alle an Lernnachweise gebunden
+- [x] Datenbank Supabase (Entscheidung Dennis 2026-12-08): Tabellen, API, Abgleich für Moodle-Personen
+- [ ] Supabase-Projekt anlegen (EU), SQL ausführen, Keys eintragen (Dennis)
+- [x] Datenschutzinfo `/datenschutz` mit Löschknopf (Entwurf, mit Hochschule abstimmen)
+- [ ] Review der Lernziel-Zuordnung und der Schwellenwerte
 
 ## M6 – Gruppen & Chat
 - [ ] Gruppen anlegen / per Einladungslink beitreten (ggf. Moodle-Kurs als Gruppe nutzen)

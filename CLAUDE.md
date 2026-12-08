@@ -58,8 +58,13 @@ Reihenfolge und Meilensteine: siehe [`ROADMAP.md`](ROADMAP.md).
   Server selbst; Regeln/Didaktik stehen in `content/tutor/systemprompt.md` (reviewbar). Kostenschutz in
   `src/lib/tutor/rate-limit.ts` (im Speicher, ab M5 Datenbank). Oberfläche: `src/components/tutor.tsx`
   (Knopf unten rechts im Kapitel). Test ohne Kosten: `npm run tutor:test`. Details: [`docs/TUTOR.md`](docs/TUTOR.md).
-- Fortschritt: vorerst im Browser (`src/lib/progress-store.ts` für Kapitel, `src/lib/quiz-store.ts`
-  für Quiz-Lernstand und Prüfungsergebnisse, beides localStorage), ab M5 Supabase.
+- Fortschritt: im Browser (`src/lib/progress-store.ts` für Kapitel, `src/lib/quiz-store.ts`
+  für Quiz-Lernstand und Prüfungsergebnisse, `src/lib/exercise-store.ts`, alles localStorage).
+- **Lernstand (M5, 2026-12-08):** Fragen/Übungen sind Lernzielen zugeordnet (`objective` / `lernziel`),
+  Stand pro Lernziel, XP, Level, Abzeichen in `src/lib/mastery.ts`, Seite `/kurse/[kurs]/lernstand`.
+  Mit Moodle-Login zusätzlich in **Supabase** (`supabase/migrations/`, `src/lib/db/`, `/api/lernstand`,
+  Abgleich `src/components/lernstand-sync-client.tsx`), ohne Keys rein lokal. Test: `npm run lernstand:test`.
+  Datenschutzinfo `/datenschutz`. Details: [`docs/LERNSTAND.md`](docs/LERNSTAND.md).
 - Details und Alternativen: [`docs/STACK.md`](docs/STACK.md).
 
 ### Befehle
@@ -71,6 +76,7 @@ npm run lint     # ESLint
 npm run lti:keys # Schlüssel/Secret für LTI und Session erzeugen (→ .env)
 npm run lti:test # LTI-Launch gegen simulierte Plattform testen
 npm run tutor:test # KI-Tutor gegen simulierte Claude-API testen (keine Kosten)
+npm run lernstand:test # Lernstand-API gegen simulierte Datenbank testen
 ```
 
 ### Struktur
