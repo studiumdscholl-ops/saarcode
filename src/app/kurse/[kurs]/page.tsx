@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MoodleGradeStatus } from "@/components/moodle-grade-status";
 import { notFound } from "next/navigation";
 import { getChapters, getCourse, getCourses } from "@/lib/content";
 import { ChapterCheck, ContinueLink, CourseProgress } from "@/components/progress";
@@ -33,6 +34,7 @@ export default async function CoursePage({ params }: PageProps<"/kurse/[kurs]">)
       </header>
 
       <ModeTabs courseId={course.id} active="lernen" />
+      <MoodleGradeStatus here={course.id} />
 
       <div className="course-layout">
         <section aria-labelledby="chapters-title">

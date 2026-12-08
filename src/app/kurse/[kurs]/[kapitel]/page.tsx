@@ -7,6 +7,7 @@ import { parseChapterBody } from "@/lib/interactive";
 import { CompleteButton } from "@/components/progress";
 import { getChapterQuiz } from "@/lib/quiz";
 import { Tutor } from "@/components/tutor";
+import { MoodleGradeStatus } from "@/components/moodle-grade-status";
 
 export function generateStaticParams() {
   return getCourses().flatMap((c) => c.chapters.map((kapitel) => ({ kurs: c.id, kapitel })));
@@ -60,6 +61,8 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
           </ul>
         </section>
       )}
+
+      <MoodleGradeStatus here={`${kurs}/${kapitel}`} />
 
       <ChapterBody
         segments={parseChapterBody(`${kurs}/${kapitel}.md`, chapter.id, chapter.title, chapter.body)}

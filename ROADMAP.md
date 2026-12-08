@@ -75,10 +75,11 @@ Ziel: Man kann einen Kurs öffnen, Kapitel lesen und sieht den eigenen Fortschri
 - [x] LTI-Endpunkte: Login-Initiierung (OIDC), Launch (`id_token` prüfen), JWKS
 - [x] Session nach dem Launch (signiertes Cookie): Name, Rolle, Moodle-Kurs
 - [x] Anzeige „angemeldet über Moodle“, Demo-Zugang ohne Moodle bleibt
-- [ ] Einbettung in Moodle (neues Fenster; iframe nur mit `SameSite=None`-Cookies über HTTPS)
+- [x] Einbettung in Moodle (neues Fenster empfohlen; iframe mit `SameSite=None; Partitioned`-Cookies über HTTPS, `frame-ancestors` nur für das registrierte Moodle)
 - [x] Mehrere Kurse/Module: Moodle-Kurs → Saarcode-Kurs per Custom-Parameter `kurs`
-- [ ] Noten an das Moodle-Bewertungsbuch zurückmelden (AGS), z. B. Ergebnis der Prüfungsvorbereitung
-- [ ] Optional: Deep Linking (Lehrende wählen ein Kapitel als Aktivität)
+- [x] Noten an das Moodle-Bewertungsbuch zurückmelden (AGS): gelöste Live-Code-Übungen pro Kapitel oder Kurs, Note sinkt nie (Quiz-Noten kommen aus H5P)
+- [x] Deep Linking (Lehrende wählen Kurs, Kapitel, Wiederholen oder Prüfungsvorbereitung als Aktivität)
+- [ ] Probelauf Noten + Deep Linking mit dem Docker-Moodle (Dennis)
 - [ ] **Früh klären:** Registrierung als externes Tool im htw-saar-Moodle (Prof. Abawi / Moodle-Admin)
 
 ## M4 – KI-Tutor

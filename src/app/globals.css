@@ -1248,6 +1248,22 @@ button:disabled {
 .result-hero .quiz-note {
   color: var(--color-danger);
 }
+/* Hinweis „Zählt in Moodle“ (Übungsnote) */
+.moodle-grade {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--color-heading);
+  background: var(--color-info-soft);
+}
+.moodle-grade.is-success {
+  border-left-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+.moodle-grade.is-error {
+  border-left-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
 .result-percent {
   font-size: 3rem;
   font-weight: 800;
