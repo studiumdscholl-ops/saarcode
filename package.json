@@ -10,6 +10,7 @@
     "lti:keys": "node scripts/lti-keygen.mjs",
     "lti:test": "node scripts/lti-mock-platform.mjs",
     "tutor:test": "node scripts/tutor-mock-api.mjs",
+    "lernstand:test": "node scripts/lernstand-mock-db.mjs",
     "h5p:export": "node scripts/h5p-export.mjs"
   },
   "dependencies": {

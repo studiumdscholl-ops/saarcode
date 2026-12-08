@@ -4,6 +4,9 @@
  *
  * Spaced repetition (Leitner system): every question sits in a box 1–5.
  * Correct → one box up, wrong → back to box 1. Higher boxes come back later.
+ * A box only goes up when the question is due: answering the same question correctly twice
+ * in a row (e.g. repeating a chapter quiz) is counted, but does not move it up. That way a
+ * high box really means "remembered over days" (spacing effect), see src/lib/mastery.ts.
  *
  * Shape: { [courseId]: { cards: { [questionKey]: Card }, exams: ExamResult[] } }
  */
@@ -14,6 +17,8 @@ export interface Card {
   due: string;
   correct: number;
   wrong: number;
+  /** Highest box ever reached (for XP, which should not drop after a mistake). */
+  best?: number;
 }
 
 export interface ExamResult {
@@ -103,11 +108,15 @@ export function recordAnswers(courseId: string, results: { key: string; correct:
   const cards = { ...c.cards };
   const now = new Date();
   for (const { key, correct } of results) {
-    const prev = cards[key] ?? { box: 1, due: now.toISOString(), correct: 0, wrong: 0 };
-    const box = correct ? Math.min(prev.box + 1, MAX_BOX) : 1;
+    const old = cards[key];
+    const prev = old ?? { box: 1, due: now.toISOString(), correct: 0, wrong: 0 };
+    const due = isDue(old, now.getTime());
+    const box = !correct ? 1 : due ? Math.min(prev.box + 1, MAX_BOX) : prev.box;
     cards[key] = {
       box,
-      due: addDays(now, INTERVAL_DAYS[box]).toISOString(),
+      best: Math.max(prev.best ?? prev.box, box),
+      // Not due and correct: keep the existing schedule.
+      due: correct && !due ? prev.due : addDays(now, INTERVAL_DAYS[box]).toISOString(),
       correct: prev.correct + (correct ? 1 : 0),
       wrong: prev.wrong + (correct ? 0 : 1),
     };
@@ -124,5 +133,10 @@ export function recordExam(courseId: string, result: ExamResult) {
 export function resetQuiz(courseId: string) {
   const next = { ...read() };
   delete next[courseId];
+  write(next);
+}
+
+/** Replaces the whole state (used by the database sync, see lernstand-sync-client.tsx). */
+export function replaceAll(next: QuizState) {
   write(next);
 }

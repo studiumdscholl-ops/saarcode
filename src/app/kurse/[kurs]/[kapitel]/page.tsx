@@ -8,6 +8,8 @@ import { CompleteButton } from "@/components/progress";
 import { getChapterQuiz } from "@/lib/quiz";
 import { Tutor } from "@/components/tutor";
 import { MoodleGradeStatus } from "@/components/moodle-grade-status";
+import { ChapterObjectiveList } from "@/components/lernstand";
+import { getCourseObjectives } from "@/lib/objectives";
 
 export function generateStaticParams() {
   return getCourses().flatMap((c) => c.chapters.map((kapitel) => ({ kurs: c.id, kapitel })));
@@ -34,6 +36,7 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
   const prev = prevId ? getChapter(kurs, prevId) : undefined;
   const next = nextId ? getChapter(kurs, nextId) : undefined;
   const quiz = getChapterQuiz(kurs, kapitel);
+  const objectives = getCourseObjectives(kurs).chapters.find((c) => c.id === kapitel)!;
 
   return (
     <article className="chapter">
@@ -54,11 +57,7 @@ export default async function ChapterPage({ params }: PageProps<"/kurse/[kurs]/[
       {chapter.objectives.length > 0 && (
         <section className="objectives" aria-labelledby="objectives-title">
           <h2 id="objectives-title">Lernziele</h2>
-          <ul>
-            {chapter.objectives.map((o) => (
-              <li key={o}>{o}</li>
-            ))}
-          </ul>
+          <ChapterObjectiveList courseId={course.id} chapter={objectives} />
         </section>
       )}
 

@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "komponente",
+      "objective": 2,
       "type": "single",
       "question": "Was ist eine Komponente in React?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "classname",
+      "objective": 3,
       "type": "single",
       "question": "Wie heißt das HTML-Attribut `class` in JSX?",
       "options": [
@@ -45,6 +47,7 @@
     },
     {
       "id": "grossbuchstabe",
+      "objective": 3,
       "type": "single",
       "question": "Warum beginnen Komponenten-Namen mit einem Großbuchstaben (`Karte`)?",
       "options": [
@@ -66,6 +69,7 @@
     },
     {
       "id": "props",
+      "objective": 2,
       "type": "single",
       "question": "Was sind Props?",
       "options": [
@@ -87,6 +91,7 @@
     },
     {
       "id": "key",
+      "objective": 3,
       "type": "single",
       "question": "Warum braucht jedes Element einer Liste in React einen `key`?",
       "options": [
@@ -108,6 +113,7 @@
     },
     {
       "id": "jsx-bedingung",
+      "objective": 3,
       "type": "code",
       "question": "Was wird angezeigt, wenn `gelernt` den Wert `false` hat?",
       "code": "<p>{gelernt && \"✓ \"}{frage}</p>",
@@ -131,6 +137,7 @@
     },
     {
       "id": "usestate-klick",
+      "objective": 2,
       "type": "code",
       "question": "Was zeigt der Button nach zwei Klicks?",
       "code": "function Zaehler() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{n}</button>;\n}",
@@ -154,6 +161,7 @@
     },
     {
       "id": "render-automatisch",
+      "objective": 1,
       "type": "single",
       "question": "Was übernimmt React im Vergleich zu deinem `render()` aus Kapitel 9?",
       "options": [
@@ -175,6 +183,7 @@
     },
     {
       "id": "nextjs",
+      "objective": 4,
       "type": "single",
       "question": "Was ist Next.js?",
       "options": [
@@ -196,6 +205,7 @@
     },
     {
       "id": "framework-noetig",
+      "objective": 4,
       "type": "single",
       "question": "Wann lohnt sich ein Framework wie React eher nicht?",
       "options": [

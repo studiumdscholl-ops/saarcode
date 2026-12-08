@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "object-object",
+      "objective": 1,
       "type": "single",
       "question": "Was steht im Speicher nach `localStorage.setItem(\"k\", [{ a: 1 }])`?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "getitem-null",
+      "objective": 1,
       "type": "single",
       "question": "Was liefert `localStorage.getItem(\"gibtsnicht\")`?",
       "options": [
@@ -45,6 +47,7 @@
     },
     {
       "id": "try-catch",
+      "objective": 3,
       "type": "single",
       "question": "Warum steht `JSON.parse` beim Laden in einem `try`/`catch`?",
       "options": [
@@ -66,6 +69,7 @@
     },
     {
       "id": "schluessel-version",
+      "objective": 3,
       "type": "single",
       "question": "Warum enthält ein Speicher-Schlüssel wie `lernkarten.v1` eine Version?",
       "options": [
@@ -87,6 +91,7 @@
     },
     {
       "id": "grenzen-localstorage",
+      "objective": 4,
       "type": "multiple",
       "question": "Welche Aussagen über `localStorage` stimmen? Wähle alle passenden aus.",
       "options": [
@@ -110,6 +115,7 @@
     },
     {
       "id": "sessionstorage",
+      "objective": 4,
       "type": "single",
       "question": "Was unterscheidet `sessionStorage` von `localStorage`?",
       "options": [
@@ -131,6 +137,7 @@
     },
     {
       "id": "cookies",
+      "objective": 4,
       "type": "single",
       "question": "Was ist das Besondere an Cookies im Vergleich zu `localStorage`?",
       "options": [
@@ -152,6 +159,7 @@
     },
     {
       "id": "aendern-funktion",
+      "objective": 2,
       "type": "code",
       "question": "Warum ist diese Funktion praktisch?",
       "code": "function aendern(neueKarten) {\n  karten = neueKarten;\n  speichern(karten);\n  render();\n}",

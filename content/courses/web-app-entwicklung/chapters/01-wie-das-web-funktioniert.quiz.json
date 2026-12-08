@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "client-server",
+      "objective": 1,
       "type": "single",
       "question": "Wer stellt beim Aufruf einer Webseite die Anfrage?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "dns",
+      "objective": 2,
       "type": "single",
       "question": "Welche Aufgabe hat das DNS?",
       "options": [
@@ -45,6 +47,7 @@
     },
     {
       "id": "ablauf",
+      "objective": 2,
       "type": "single",
       "question": "In welcher Reihenfolge laufen die Schritte beim Aufruf einer Webseite ab?",
       "options": [
@@ -66,6 +69,7 @@
     },
     {
       "id": "url-teile",
+      "objective": 2,
       "type": "gap",
       "question": "Ergänze die Bestandteile der URL `https://www.htwsaar.de/studium?fach=dbit#bewerbung`.",
       "text": "`https` ist das {{Protokoll}}, `www.htwsaar.de` ist die {{Domain}}, `/studium` ist der {{Pfad}} und `#bewerbung` ist der {{Anker}}.",
@@ -73,6 +77,7 @@
     },
     {
       "id": "https",
+      "objective": 2,
       "type": "single",
       "question": "Was unterscheidet HTTPS von HTTP?",
       "options": [
@@ -94,6 +99,7 @@
     },
     {
       "id": "drei-sprachen",
+      "objective": 4,
       "type": "multiple",
       "question": "Welche Sprachen versteht der Browser direkt? Wähle alle passenden aus.",
       "options": [
@@ -120,6 +126,7 @@
     },
     {
       "id": "sprachen-rollen",
+      "objective": 4,
       "type": "single",
       "question": "Welche Zuordnung stimmt?",
       "options": [
@@ -141,6 +148,7 @@
     },
     {
       "id": "web-app",
+      "objective": 4,
       "type": "multiple",
       "question": "Was spricht eher für eine **Web-App** als für eine reine Website? Wähle alle passenden aus.",
       "options": [
@@ -164,6 +172,7 @@
     },
     {
       "id": "internet-web",
+      "objective": 1,
       "type": "single",
       "question": "Was ist der Unterschied zwischen Internet und Web?",
       "options": [
@@ -185,6 +194,7 @@
     },
     {
       "id": "http-methode-post",
+      "objective": 3,
       "type": "single",
       "question": "Mit welcher HTTP-Methode schickt man typischerweise ein Formular ab, das etwas Neues anlegt?",
       "options": [
@@ -206,6 +216,7 @@
     },
     {
       "id": "statuscodes",
+      "objective": 3,
       "type": "multiple",
       "question": "Welche Aussagen über Statuscodes stimmen? Wähle alle passenden aus.",
       "options": [
@@ -229,6 +240,7 @@
     },
     {
       "id": "zustandslos",
+      "objective": 2,
       "type": "single",
       "question": "HTTP ist zustandslos. Wie erkennt eine Web-App trotzdem, dass du angemeldet bist?",
       "options": [
@@ -250,6 +262,7 @@
     },
     {
       "id": "frontend-backend",
+      "objective": 4,
       "type": "single",
       "question": "Wo darf ein geheimer API-Schlüssel stehen?",
       "options": [

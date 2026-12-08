@@ -247,6 +247,7 @@ So funktioniert auch das Design dieser App: Alle Farben stehen an einer Stelle. 
 ```uebung
 ---
 id: button-styling
+lernziel: 1
 title: Button gestalten
 height: 200
 aufgabe: |

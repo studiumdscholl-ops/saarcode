@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { getChapters, getCourse, getCourses } from "@/lib/content";
 import { ChapterCheck, ContinueLink, CourseProgress } from "@/components/progress";
 import { ModeTabs } from "@/components/mode-tabs";
+import { LevelSummary } from "@/components/lernstand";
+import { getCourseObjectives } from "@/lib/objectives";
 
 export function generateStaticParams() {
   return getCourses().map((c) => ({ kurs: c.id }));
@@ -71,6 +73,7 @@ export default async function CoursePage({ params }: PageProps<"/kurse/[kurs]">)
               chapterIds={ids}
               chapterTitles={chapters.map((c) => c.title)}
             />
+            <LevelSummary map={getCourseObjectives(course.id)} />
           </div>
         </aside>
       </div>

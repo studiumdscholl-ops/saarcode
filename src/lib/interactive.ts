@@ -35,6 +35,8 @@ export interface ExerciseBlock {
   kind: "uebung";
   id: string;
   title: string;
+  /** Learning objective this exercise practises (1-based, field `lernziel`). */
+  objective?: number;
   task: string;
   hints: string[];
   checks: ExerciseCheck[];
@@ -120,6 +122,8 @@ function parseExercise(where: string, raw: string, seen: Set<string>): ExerciseB
   const at = `${where} (Übung "${data.id}")`;
   if (typeof data.title !== "string") throw new BlockError(`${at}: Feld "title" fehlt.`);
   if (typeof data.aufgabe !== "string") throw new BlockError(`${at}: Feld "aufgabe" fehlt.`);
+  if (data.lernziel !== undefined && !(Number.isInteger(data.lernziel) && data.lernziel >= 1))
+    throw new BlockError(`${at}: "lernziel" muss die Nummer eines Lernziels sein (1, 2, 3 …).`);
   const checks = Array.isArray(data.pruefungen) ? data.pruefungen : [];
   if (checks.length === 0) throw new BlockError(`${at}: mindestens eine Prüfung unter "pruefungen" nötig.`);
   const parsedChecks = checks.map((c: { text?: unknown; test?: unknown }, i: number) => {
@@ -139,6 +143,7 @@ function parseExercise(where: string, raw: string, seen: Set<string>): ExerciseB
     kind: "uebung",
     id: data.id,
     title: data.title,
+    ...(data.lernziel !== undefined ? { objective: data.lernziel as number } : {}),
     task: data.aufgabe,
     hints: Array.isArray(data.hinweise) ? data.hinweise.map(String) : [],
     checks: parsedChecks,

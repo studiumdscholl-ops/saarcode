@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "backend-aufgaben",
+      "objective": 1,
       "type": "multiple",
       "question": "Welche Aufgaben hat ein Backend? Wähle alle passenden aus.",
       "options": [
@@ -26,6 +27,7 @@
     },
     {
       "id": "rest-201",
+      "objective": 2,
       "type": "single",
       "question": "Welcher Statuscode passt zur Antwort auf ein erfolgreiches `POST /api/karten`?",
       "options": [
@@ -47,6 +49,7 @@
     },
     {
       "id": "401-403",
+      "objective": 2,
       "type": "single",
       "question": "Was ist der Unterschied zwischen `401` und `403`?",
       "options": [
@@ -68,6 +71,7 @@
     },
     {
       "id": "rest-url",
+      "objective": 2,
       "type": "single",
       "question": "Welche URL entspricht dem REST-Stil für „alle Karten abrufen“?",
       "options": [
@@ -89,6 +93,7 @@
     },
     {
       "id": "fremdschluessel",
+      "objective": 3,
       "type": "single",
       "question": "Was ist ein Fremdschlüssel?",
       "options": [
@@ -110,6 +115,7 @@
     },
     {
       "id": "sql-select",
+      "objective": 3,
       "type": "code",
       "question": "Welche Karten liefert die Abfrage?",
       "code": "SELECT frage FROM karten\nWHERE nutzer_id = 1 AND gelernt = false;",
@@ -133,6 +139,7 @@
     },
     {
       "id": "sql-befehle",
+      "objective": 3,
       "type": "gap",
       "question": "Ordne die SQL-Befehle den REST-Methoden zu.",
       "text": "GET → {{SELECT}}, POST → {{INSERT}}, PATCH → {{UPDATE}}, DELETE → {{DELETE}}",
@@ -140,6 +147,7 @@
     },
     {
       "id": "sql-injection",
+      "objective": 4,
       "type": "code",
       "question": "Warum ist dieser Code gefährlich?",
       "code": "db.query(`SELECT * FROM karten WHERE frage = '${eingabe}'`);",
@@ -163,6 +171,7 @@
     },
     {
       "id": "passwort-speichern",
+      "objective": 4,
       "type": "single",
       "question": "Wie speichert man Passwörter richtig?",
       "options": [
@@ -184,6 +193,7 @@
     },
     {
       "id": "berechtigung-pruefen",
+      "objective": 4,
       "type": "single",
       "question": "Ein Nutzer ändert in der URL `/api/karten/5` die Zahl auf `6` und sieht eine fremde Karte. Was fehlt im Backend?",
       "options": [
@@ -205,6 +215,7 @@
     },
     {
       "id": "baas",
+      "objective": 1,
       "type": "single",
       "question": "Was bietet ein Backend-as-a-Service wie Supabase?",
       "options": [

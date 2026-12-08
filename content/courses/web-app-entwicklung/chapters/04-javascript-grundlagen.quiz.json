@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "const-let",
+      "objective": 1,
       "type": "single",
       "question": "Wann verwendest du `let` statt `const`?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "ausgabe-if",
+      "objective": 1,
       "type": "code",
       "question": "Was gibt dieser Code in der Konsole aus?",
       "code": "let punkte = 5;\npunkte = punkte + 10;\n\nif (punkte >= 10) {\n  console.log(\"Level 1\");\n} else {\n  console.log(\"Weiter so!\");\n}",
@@ -47,6 +49,7 @@
     },
     {
       "id": "funktion-rueckgabe",
+      "objective": 1,
       "type": "code",
       "question": "Was liefert der Aufruf `begruessen(\"Alex\")`?",
       "code": "function begruessen(person) {\n  return `Hallo ${person}!`;\n}",
@@ -70,6 +73,7 @@
     },
     {
       "id": "const-fehler",
+      "objective": 4,
       "type": "code",
       "question": "Was passiert beim Ausführen?",
       "code": "const name = \"Alex\";\nname = \"Sam\";",
@@ -93,6 +97,7 @@
     },
     {
       "id": "dom",
+      "objective": 2,
       "type": "single",
       "question": "Was ist das DOM?",
       "options": [
@@ -114,6 +119,7 @@
     },
     {
       "id": "dom-methoden",
+      "objective": 2,
       "type": "gap",
       "question": "Ergänze die passenden Methoden.",
       "text": "Ein Element suchst du mit der Methode {{querySelector|document.querySelector}}, auf einen Klick wartest du mit der Methode {{addEventListener}}.",
@@ -121,6 +127,7 @@
     },
     {
       "id": "klick-ablauf",
+      "objective": 3,
       "type": "code",
       "question": "Was steht im Absatz, nachdem man zweimal auf den Button geklickt hat?",
       "code": "const status = document.querySelector(\"#status\");\nconst knopf = document.querySelector(\"#knopf\");\nlet klicks = 0;\n\nknopf.addEventListener(\"click\", () => {\n  klicks = klicks + 1;\n  status.textContent = `Klicks: ${klicks}`;\n});",
@@ -144,6 +151,7 @@
     },
     {
       "id": "localstorage",
+      "objective": 1,
       "type": "multiple",
       "question": "Was stimmt über `localStorage`? Wähle alle passenden aus.",
       "options": [
@@ -167,6 +175,7 @@
     },
     {
       "id": "script-defer",
+      "objective": 2,
       "type": "single",
       "question": "Warum bindet man ein Skript mit `defer` im `<head>` ein?",
       "options": [
@@ -188,6 +197,7 @@
     },
     {
       "id": "gleichheit",
+      "objective": 1,
       "type": "single",
       "question": "Was ergibt `5 === \"5\"`?",
       "options": [
@@ -209,6 +219,7 @@
     },
     {
       "id": "plus-text",
+      "objective": 1,
       "type": "code",
       "question": "Was steht in der Konsole?",
       "code": "const a = \"2\";\nconst b = 3;\nconsole.log(a + b);",
@@ -232,6 +243,7 @@
     },
     {
       "id": "input-value",
+      "objective": 3,
       "type": "single",
       "question": "Welchen Typ hat `input.value` bei einem Eingabefeld?",
       "options": [
@@ -253,6 +265,7 @@
     },
     {
       "id": "pfeilfunktion",
+      "objective": 1,
       "type": "single",
       "question": "Was liefert `const doppelt = (x) => x * 2;` beim Aufruf `doppelt(4)`?",
       "options": [
@@ -274,6 +287,7 @@
     },
     {
       "id": "null-fehler",
+      "objective": 4,
       "type": "single",
       "question": "Die Konsole meldet `Cannot read properties of null (reading 'addEventListener')`. Was ist die wahrscheinlichste Ursache?",
       "options": [
@@ -295,6 +309,7 @@
     },
     {
       "id": "classlist-toggle",
+      "objective": 2,
       "type": "single",
       "question": "Was macht `el.classList.toggle(\"aktiv\")`?",
       "options": [

@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "flex-achsen",
+      "objective": 1,
       "type": "single",
       "question": "Ein Container hat `display: flex` und `flex-direction: row`. Worauf wirkt `justify-content`?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "space-between",
+      "objective": 1,
       "type": "single",
       "question": "Was bewirkt `justify-content: space-between`?",
       "options": [
@@ -45,6 +47,7 @@
     },
     {
       "id": "gap",
+      "objective": 1,
       "type": "single",
       "question": "Welche Eigenschaft setzt den Abstand zwischen Flex- oder Grid-Elementen?",
       "options": [
@@ -66,6 +69,7 @@
     },
     {
       "id": "fr-einheit",
+      "objective": 2,
       "type": "code",
       "question": "Wie breit sind die Spalten bei 900px Containerbreite (ohne gap)?",
       "code": ".raster {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n}",
@@ -89,6 +93,7 @@
     },
     {
       "id": "auto-fill",
+      "objective": 2,
       "type": "single",
       "question": "Was bewirkt `grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`?",
       "options": [
@@ -110,6 +115,7 @@
     },
     {
       "id": "flex-oder-grid-menue",
+      "objective": 3,
       "type": "single",
       "question": "Du baust eine Navigationsleiste mit fünf Links nebeneinander. Was passt am besten?",
       "options": [
@@ -131,6 +137,7 @@
     },
     {
       "id": "media-query",
+      "objective": 4,
       "type": "gap",
       "question": "Ergänze die Media Query, die ab 600px Breite gilt.",
       "text": "@media ({{min-width}}: 600px) { … }",
@@ -138,6 +145,7 @@
     },
     {
       "id": "mobile-first",
+      "objective": 4,
       "type": "multiple",
       "question": "Was spricht für Mobile first? Wähle alle passenden aus.",
       "options": [
@@ -161,6 +169,7 @@
     },
     {
       "id": "viewport",
+      "objective": 4,
       "type": "single",
       "question": "Was passiert auf dem Handy, wenn das Viewport-Meta-Tag fehlt?",
       "options": [
@@ -182,6 +191,7 @@
     },
     {
       "id": "flex-1",
+      "objective": 1,
       "type": "code",
       "question": "Was bewirkt `flex: 1` am Eingabefeld?",
       "code": "<div style=\"display: flex\">\n  <input style=\"flex: 1\">\n  <button>Suchen</button>\n</div>",

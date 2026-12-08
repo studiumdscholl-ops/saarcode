@@ -250,6 +250,7 @@ Und für Daten, die auf allen Geräten verfügbar sein und mit anderen geteilt w
 ```uebung
 ---
 id: notizen-speichern
+lernziel: 1
 title: Notizen dauerhaft speichern
 height: 230
 aufgabe: |

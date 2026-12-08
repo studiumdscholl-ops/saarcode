@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "index-null",
+      "objective": 1,
       "type": "single",
       "question": "`const sprachen = [\"HTML\", \"CSS\", \"JS\"];` Was ist `sprachen[1]`?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "const-array",
+      "objective": 1,
       "type": "single",
       "question": "Kann man in ein mit `const` angelegtes Array ein Element einfügen (`push`)?",
       "options": [
@@ -45,6 +47,7 @@
     },
     {
       "id": "find",
+      "objective": 3,
       "type": "code",
       "question": "Was liefert dieser Ausdruck?",
       "code": "const karten = [\n  { id: 1, frage: \"A\" },\n  { id: 2, frage: \"B\" },\n];\nkarten.find((k) => k.id === 3);",
@@ -68,6 +71,7 @@
     },
     {
       "id": "map",
+      "objective": 3,
       "type": "code",
       "question": "Was steht in `ergebnis`?",
       "code": "const karten = [{ frage: \"A\" }, { frage: \"B\" }];\nconst ergebnis = karten.map((k) => k.frage);",
@@ -91,6 +95,7 @@
     },
     {
       "id": "reduce",
+      "objective": 3,
       "type": "code",
       "question": "Was liefert `reduce` hier?",
       "code": "const punkte = [3, 5, 2];\nconst summe = punkte.reduce((s, p) => s + p, 0);",
@@ -114,6 +119,7 @@
     },
     {
       "id": "nicht-veraendern",
+      "objective": 3,
       "type": "multiple",
       "question": "Welche Methoden verändern das ursprüngliche Array **nicht**? Wähle alle passenden aus.",
       "options": [
@@ -136,6 +142,7 @@
     },
     {
       "id": "spread",
+      "objective": 1,
       "type": "single",
       "question": "Was ist `{ ...karte, gelernt: true }`?",
       "options": [
@@ -157,6 +164,7 @@
     },
     {
       "id": "json-regeln",
+      "objective": 4,
       "type": "single",
       "question": "Welcher Text ist gültiges JSON?",
       "options": [
@@ -178,6 +186,7 @@
     },
     {
       "id": "json-methoden",
+      "objective": 4,
       "type": "gap",
       "question": "Ergänze die JSON-Methoden.",
       "text": "Objekt → Text: JSON.{{stringify}}(daten). Text → Objekt: JSON.{{parse}}(text).",
@@ -185,6 +194,7 @@
     },
     {
       "id": "optional-chaining",
+      "objective": 1,
       "type": "code",
       "question": "Was gibt der Code aus?",
       "code": "const karte = { frage: \"A\" };\nconsole.log(karte.kategorie?.name ?? \"ohne\");",

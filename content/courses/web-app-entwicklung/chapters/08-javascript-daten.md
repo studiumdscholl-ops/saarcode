@@ -212,6 +212,7 @@ Du brauchst das gleich zweimal: um Listen in `localStorage` zu speichern (Kapite
 ```uebung
 ---
 id: lernstatistik
+lernziel: 3
 title: Statistik für die Lernkarten
 height: 90
 aufgabe: |

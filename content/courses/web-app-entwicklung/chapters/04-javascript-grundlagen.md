@@ -275,6 +275,7 @@ ziel.textContent = `Anzahl: ${anzahl}`;
 ```uebung
 ---
 id: klickzaehler
+lernziel: 3
 title: Klickzähler
 height: 160
 aufgabe: |
