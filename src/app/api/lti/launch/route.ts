@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from "jose";
 import { appUrl, cookieSecurity, getPlatform } from "@/lib/lti/config";
 import { ltiError } from "@/lib/lti/errors";
+import { DL_CLAIM, html, selectionPage, signPending, type DeepLinkSettings } from "@/lib/lti/deep-linking";
 import { getCourses } from "@/lib/content";
 import { readState, signSession, SESSION_COOKIE, SESSION_MAX_AGE, type SaarcodeSession } from "@/lib/session";
 
@@ -60,15 +61,38 @@ export async function POST(request: Request) {
     return ltiError("azp passt nicht.");
   }
   if (claims[`${C}version`] !== "1.3.0") return ltiError("Nur LTI 1.3 wird unterstützt.");
-  if (claims[`${C}message_type`] !== "LtiResourceLinkRequest") {
-    return ltiError(`Nachrichtentyp ${String(claims[`${C}message_type`])} wird noch nicht unterstützt.`);
+  const messageType = claims[`${C}message_type`];
+  if (messageType !== "LtiResourceLinkRequest" && messageType !== "LtiDeepLinkingRequest") {
+    return ltiError(`Nachrichtentyp ${String(messageType)} wird nicht unterstützt.`);
   }
   const deploymentId = claims[`${C}deployment_id`];
   if (platform.deploymentId && deploymentId !== platform.deploymentId) return ltiError("Unbekannte Bereitstellung (deployment_id).");
+  if (typeof deploymentId !== "string" || !deploymentId) return ltiError("deployment_id fehlt.");
   if (typeof claims.sub !== "string" || !claims.sub) return ltiError("Anonyme Starts werden nicht unterstützt (sub fehlt).");
 
   const roles = (claims[`${C}roles`] as string[] | undefined) ?? [];
   const isTeacher = roles.some((r) => /membership#(Instructor|ContentDeveloper)|institution#Administrator|system#Administrator/.test(r));
+
+  // Deep Linking: Lehrende wählen beim Anlegen der Moodle-Aktivität, was sie öffnen soll.
+  if (messageType === "LtiDeepLinkingRequest") {
+    if (!isTeacher) return ltiError("Nur Lehrende können Saarcode-Inhalte in Moodle einbinden.", 403);
+    const settings = claims[`${DL_CLAIM}deep_link_settings`] as DeepLinkSettings | undefined;
+    if (!settings?.deep_link_return_url) return ltiError("deep_link_return_url fehlt.");
+    if (settings.accept_types && !settings.accept_types.includes("ltiResourceLink")) {
+      return ltiError("Moodle akzeptiert an dieser Stelle keine Aktivitäts-Links.");
+    }
+    if (new URL(settings.deep_link_return_url).origin !== new URL(platform.authUrl).origin) {
+      return ltiError("Rücksprungadresse gehört nicht zur registrierten Moodle-Plattform.");
+    }
+    jar.delete({ name: stateCookie, path: "/api/lti" });
+    const pending = await signPending({
+      returnUrl: settings.deep_link_return_url,
+      deploymentId,
+      multiple: settings.accept_multiple === true,
+      ...(settings.data ? { data: settings.data } : {}),
+    });
+    return html(selectionPage(pending, settings.accept_multiple === true));
+  }
   const context = claims[`${C}context`] as { id?: string; title?: string } | undefined;
   // Noten (AGS): Moodle schickt die Bewertungsspalte nur, wenn die Aktivität Bewertungen annimmt.
   const ags = claims[AGS] as { lineitem?: string; scope?: string[] } | undefined;
