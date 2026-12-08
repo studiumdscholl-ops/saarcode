@@ -33,7 +33,7 @@ const tokenCache = new Map<string, CachedToken>();
 /** Zugriffstoken für die AGS-Schnittstelle (gecacht bis kurz vor Ablauf). */
 export async function getAccessToken(platform: PlatformConfig, scopes: string[]): Promise<string> {
   const scope = [...scopes].sort().join(" ");
-  const cacheKey = `${platform.issuer}|${platform.clientId}|${scope}`;
+  const cacheKey = cacheKeyFor(platform, scopes);
   const hit = tokenCache.get(cacheKey);
   if (hit && hit.expiresAt > Date.now() + 30_000) return hit.token;
 
@@ -68,6 +68,27 @@ export async function getAccessToken(platform: PlatformConfig, scopes: string[])
   return data.access_token;
 }
 
+/**
+ * Aufruf mit Zugriffstoken. Lehnt Moodle das (gecachte) Token ab, z. B. nach einem Neustart
+ * oder weil es widerrufen wurde, wird einmal ein neues geholt.
+ */
+async function withToken(platform: PlatformConfig, scopes: string[], call: (token: string) => Promise<Response>) {
+  let res = await call(await getAccessToken(platform, scopes));
+  if (res.status === 401) {
+    forgetToken(platform, scopes);
+    res = await call(await getAccessToken(platform, scopes));
+  }
+  return res;
+}
+
+function cacheKeyFor(platform: PlatformConfig, scopes: string[]) {
+  return `${platform.issuer}|${platform.clientId}|${[...scopes].sort().join(" ")}`;
+}
+
+function forgetToken(platform: PlatformConfig, scopes: string[]) {
+  tokenCache.delete(cacheKeyFor(platform, scopes));
+}
+
 /** Hängt einen Unterpfad an die Lineitem-Adresse, Query-Parameter bleiben erhalten (Moodle: …/lineitem?type_id=1). */
 export function lineitemUrl(lineitem: string, sub: "scores" | "results", query?: Record<string, string>) {
   const url = new URL(lineitem);
@@ -91,21 +112,20 @@ export type Score = {
 
 export async function postScore(platform: PlatformConfig, lineitem: string, score: Score) {
   assertSameOrigin(platform, lineitem);
-  const token = await getAccessToken(platform, [SCOPE_SCORE]);
-  const res = await fetch(lineitemUrl(lineitem, "scores"), {
-    method: "POST",
-    headers: {
-      authorization: `Bearer ${token}`,
-      "content-type": "application/vnd.ims.lis.v1.score+json",
-    },
-    body: JSON.stringify({
-      ...score,
-      timestamp: new Date().toISOString(),
-      activityProgress: "Completed",
-      gradingProgress: "FullyGraded",
-    }),
-    cache: "no-store",
+  const body = JSON.stringify({
+    ...score,
+    timestamp: new Date().toISOString(),
+    activityProgress: "Completed",
+    gradingProgress: "FullyGraded",
   });
+  const res = await withToken(platform, [SCOPE_SCORE], (token) =>
+    fetch(lineitemUrl(lineitem, "scores"), {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/vnd.ims.lis.v1.score+json" },
+      body,
+      cache: "no-store",
+    }),
+  );
   if (!res.ok) {
     throw new AgsError(`Moodle hat die Note nicht angenommen (${res.status}): ${(await res.text()).slice(0, 200)}`, res.status);
   }
@@ -114,11 +134,12 @@ export async function postScore(platform: PlatformConfig, lineitem: string, scor
 /** Bisherige Note dieser Person in der Spalte als Anteil 0…1, oder null, wenn es noch keine gibt. */
 export async function getCurrentResult(platform: PlatformConfig, lineitem: string, userId: string): Promise<number | null> {
   assertSameOrigin(platform, lineitem);
-  const token = await getAccessToken(platform, [SCOPE_RESULT]);
-  const res = await fetch(lineitemUrl(lineitem, "results", { user_id: userId }), {
-    headers: { authorization: `Bearer ${token}`, accept: "application/vnd.ims.lis.v2.resultcontainer+json" },
-    cache: "no-store",
-  });
+  const res = await withToken(platform, [SCOPE_RESULT], (token) =>
+    fetch(lineitemUrl(lineitem, "results", { user_id: userId }), {
+      headers: { authorization: `Bearer ${token}`, accept: "application/vnd.ims.lis.v2.resultcontainer+json" },
+      cache: "no-store",
+    }),
+  );
   if (!res.ok) throw new AgsError(`Bisherige Note nicht lesbar (${res.status}).`, res.status);
   const results = (await res.json()) as { userId?: string; resultScore?: number; resultMaximum?: number }[];
   const mine = results.find((r) => r.userId === userId && typeof r.resultScore === "number");
