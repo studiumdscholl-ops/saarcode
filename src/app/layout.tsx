@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
-import { getCourses } from "@/lib/content";
 import { NavLinks } from "@/components/nav-links";
 import { LogoMark } from "@/components/logo";
 import { SessionBadge } from "@/components/session-badge";
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const navItems = [
     { href: "/", label: "Startseite" },
-    ...getCourses().map((c) => ({ href: `/kurse/${c.id}`, label: c.title })),
+    { href: "/kurse", label: "Kurse" },
   ];
 
   return (

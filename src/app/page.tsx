@@ -1,32 +1,13 @@
 import Link from "next/link";
 import { getChapters, getCourses } from "@/lib/content";
 import { CourseProgress } from "@/components/progress";
+import { CourseArt } from "@/components/course-art";
 
 const MODES = [
   { label: "Lernen", text: "Kapitel lesen, Beispiele ausprobieren, Lernziele abhaken.", color: "#f7a824" },
   { label: "Wiederholen", text: "Karteikasten-Prinzip: Fragen kommen wieder, bis sie sitzen.", color: "#ed5d67" },
   { label: "Prüfung", text: "Gemischte Fragen auf Zeit, mit Auswertung pro Kapitel.", color: "#109ee1" },
 ];
-
-function CourseArt({ variant, big }: { variant: number; big?: string }) {
-  const code = variant % 2 === 1;
-  return (
-    <div className={`art art-${variant} ${code ? "art-code" : ""}`} aria-hidden="true">
-      {big ? (
-        <span className="art-big">{big}</span>
-      ) : (
-        <div className="art-window">
-          <div className="art-lines">
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function Home() {
   const courses = getCourses();

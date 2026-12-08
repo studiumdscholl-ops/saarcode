@@ -10,7 +10,7 @@ import {
   subscribe,
 } from "@/lib/progress-store";
 
-function useProgress() {
+export function useProgress() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
