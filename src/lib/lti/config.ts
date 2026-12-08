@@ -21,7 +21,10 @@ function env(name: string): string | undefined {
 
 /** Öffentliche Basis-URL dieser App, z. B. http://localhost:3000 oder https://saarcode.vercel.app */
 export function appUrl(): string {
-  return (env("APP_URL") ?? "http://localhost:3000").replace(/\/$/, "");
+  // Auf Vercel ohne APP_URL: automatisch die feste Produktionsadresse (z. B. saarcode.vercel.app)
+  const vercel = env("VERCEL_PROJECT_PRODUCTION_URL");
+  const fallback = vercel ? `https://${vercel}` : "http://localhost:3000";
+  return (env("APP_URL") ?? fallback).replace(/\/$/, "");
 }
 
 export function getPlatform(): PlatformConfig | null {

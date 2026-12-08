@@ -6,6 +6,7 @@ WINF-Projekt an der htw saar.
 - Projektkontext: [CLAUDE.md](CLAUDE.md)
 - Meilensteine: [ROADMAP.md](ROADMAP.md)
 - Stack-Vorschlag: [docs/STACK.md](docs/STACK.md)
+- Online stellen (GitHub + Vercel): [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 ## Lokal starten
 
