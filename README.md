@@ -7,6 +7,9 @@ WINF-Projekt an der htw saar.
 - Meilensteine: [ROADMAP.md](ROADMAP.md)
 - Stack-Vorschlag: [docs/STACK.md](docs/STACK.md)
 - Online stellen (GitHub + Vercel): [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Konzept (Idee, Didaktik, Abgrenzung): [docs/KONZEPT.md](docs/KONZEPT.md)
+- Projektdoku, Entscheidungen, Datenschutz: [docs/PROJEKTDOKU.md](docs/PROJEKTDOKU.md)
+- Evaluation (Nutzertest, Tutor-Leitplankentest): [docs/EVALUATION.md](docs/EVALUATION.md)
 
 ## Lokal starten
 
