@@ -198,7 +198,7 @@ function choiceQuestion(q, title) {
       correct: !!o.correct,
       tipsAndFeedback: { tip: "", chosenFeedback: o.correct && explanation ? `<div>${explanation}</div>` : "", notChosenFeedback: "" },
     })),
-    overallFeedback: [{ from: 0, to: 100, feedback: q.explanation ? q.explanation.replace(/`/g, "") : "" }],
+    overallFeedback: [{ from: 0, to: 100, feedback: q.explanation ? esc(q.explanation.replace(/`/g, "")) : "" }],
     behaviour: { type: q.type === "multiple" || correct > 1 ? "multi" : "single", singlePoint: true, randomAnswers: true },
   }, title);
 }
@@ -217,7 +217,7 @@ function gapQuestion(q, title) {
   return sub(LIBS.blanks, {
     text: `<p>${mdInline(q.question)}</p>`,
     questions: [`<p>${html}</p>`],
-    overallFeedback: [{ from: 0, to: 100, feedback: q.explanation ? q.explanation.replace(/`/g, "") : "" }],
+    overallFeedback: [{ from: 0, to: 100, feedback: q.explanation ? esc(q.explanation.replace(/`/g, "")) : "" }],
     behaviour: { caseSensitive: false, enableRetry: true, enableSolutionsButton: true },
   }, title);
 }
