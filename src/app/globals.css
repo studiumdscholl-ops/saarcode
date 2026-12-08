@@ -1248,6 +1248,23 @@ button:disabled {
 .result-hero .quiz-note {
   color: var(--color-danger);
 }
+/* Hinweis zur Notenübermittlung an Moodle (Prüfung) */
+.exam-moodle-note {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--color-heading);
+  background: var(--color-info-soft);
+  text-align: left;
+}
+.exam-moodle-note.is-success {
+  border-left-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+.exam-moodle-note.is-error {
+  border-left-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
 .result-percent {
   font-size: 3rem;
   font-weight: 800;

@@ -5,13 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { emptyAnswer, grade, isAnswered, type Answer, type Question } from "@/lib/quiz-types";
 import { recordAnswers, recordExam } from "@/lib/quiz-store";
 import { QuestionView } from "./question-view";
-import { optionOrders, shuffle } from "./shuffle";
+import { optionOrders } from "./shuffle";
 import { useCourseQuizState } from "./use-quiz-state";
-
-const SECONDS_PER_QUESTION = 60;
-/** Share of correct answers needed to pass, as in most htw saar exams. */
-const PASS_RATIO = 0.5;
-const SIZES = [10, 20, 40] as const;
+import { allowedSizes, PASS_RATIO, pickQuestions, SECONDS_PER_QUESTION, SIZES } from "@/lib/exam";
 
 interface Exam {
   questions: Question[];
@@ -22,18 +18,31 @@ interface Exam {
   timeLimitSec: number;
   finishedAt?: number;
   timedOut?: boolean;
+  /** Prüfungsschein vom Server: nur bei Start aus Moodle mit Bewertung. */
+  ticket?: string;
+  /** Warum diese Prüfung nicht an Moodle geht (Start aus Moodle, aber Schein nicht erhalten). */
+  ticketError?: string;
+  moodle?: MoodleStatus;
 }
 
-/** Picks n questions spread evenly over the chapters (round robin over shuffled chapter lists). */
-function pickQuestions(all: Question[], n: number) {
-  const byChapter = new Map<string, Question[]>();
-  for (const q of all) byChapter.set(q.chapterId, [...(byChapter.get(q.chapterId) ?? []), q]);
-  const lists = shuffle([...byChapter.values()].map((l) => shuffle(l)));
-  const picked: Question[] = [];
-  while (picked.length < n && lists.some((l) => l.length > 0)) {
-    for (const l of lists) if (l.length && picked.length < n) picked.push(l.shift()!);
-  }
-  return shuffle(picked);
+/** Stand der Notenübermittlung an Moodle. */
+type MoodleStatus =
+  | { state: "sending" }
+  | { state: "sent" | "kept"; percent: number; previous: number | null }
+  | { state: "error"; message: string };
+
+type GradeInfo = { policy: "best" | "latest" } | null;
+
+/** Nimmt die Moodle-Aktivität Noten an? (null = Demo-Zugang oder Aktivität ohne Bewertung) */
+function useGradeInfo() {
+  const [info, setInfo] = useState<GradeInfo | undefined>(undefined);
+  useEffect(() => {
+    fetch("/api/session", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d: { user: { grades?: GradeInfo } | null }) => setInfo(d.user?.grades ?? null))
+      .catch(() => setInfo(null));
+  }, []);
+  return info;
 }
 
 const formatTime = (sec: number) =>
@@ -42,9 +51,10 @@ const formatTime = (sec: number) =>
 export function ExamMode({ courseId, questions }: { courseId: string; questions: Question[] }) {
   const [exam, setExam] = useState<Exam | null>(null);
   const [size, setSize] = useState<number>(Math.min(SIZES[0], questions.length));
+  const [starting, setStarting] = useState(false);
+  const grades = useGradeInfo();
 
-  function start() {
-    const picked = pickQuestions(questions, size);
+  function begin(picked: Question[], extra: Partial<Exam> = {}) {
     setExam({
       questions: picked,
       answers: picked.map(emptyAnswer),
@@ -52,10 +62,34 @@ export function ExamMode({ courseId, questions }: { courseId: string; questions:
       current: 0,
       startedAt: Date.now(),
       timeLimitSec: picked.length * SECONDS_PER_QUESTION,
+      ...extra,
     });
   }
 
-  if (!exam) return <ExamSetup {...{ courseId, questions, size, setSize, start }} />;
+  async function start() {
+    if (!grades) return begin(pickQuestions(questions, size));
+    // Aus Moodle mit Bewertung: Der Server wählt die Fragen und stellt einen Prüfungsschein aus.
+    setStarting(true);
+    try {
+      const res = await fetch("/api/pruefung/start", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ kurs: courseId, size }),
+      });
+      const data = (await res.json()) as { ticket?: string; keys?: string[]; timeLimitSec?: number; error?: string };
+      if (!res.ok || !data.ticket || !data.keys) throw new Error(data.error ?? `Fehler ${res.status}`);
+      const byKey = new Map(questions.map((q) => [q.key, q]));
+      const picked = data.keys.map((k) => byKey.get(k)).filter((q): q is Question => !!q);
+      if (picked.length !== data.keys.length) throw new Error("Fragen auf dem Server und im Browser passen nicht zusammen. Seite neu laden.");
+      begin(picked, { ticket: data.ticket, timeLimitSec: data.timeLimitSec ?? picked.length * SECONDS_PER_QUESTION });
+    } catch (e) {
+      begin(pickQuestions(questions, size), { ticketError: (e as Error).message });
+    } finally {
+      setStarting(false);
+    }
+  }
+
+  if (!exam) return <ExamSetup {...{ courseId, questions, size, setSize, start, starting, grades }} />;
   if (exam.finishedAt) return <ExamResultView exam={exam} courseId={courseId} onRestart={() => setExam(null)} />;
   return <ExamRunning exam={exam} setExam={setExam} courseId={courseId} />;
 }
@@ -66,15 +100,19 @@ function ExamSetup({
   size,
   setSize,
   start,
+  starting,
+  grades,
 }: {
   courseId: string;
   questions: Question[];
   size: number;
   setSize: (n: number) => void;
   start: () => void;
+  starting: boolean;
+  grades: GradeInfo | undefined;
 }) {
   const { exams } = useCourseQuizState(courseId);
-  const sizes = [...SIZES.filter((s) => s < questions.length), questions.length];
+  const sizes = allowedSizes(questions.length);
 
   return (
     <div className="card quiz-start">
@@ -97,9 +135,18 @@ function ExamSetup({
           Zeitlimit: <strong>{(size * SECONDS_PER_QUESTION) / 60} Minuten</strong> · Bestanden ab{" "}
           <strong>{PASS_RATIO * 100} %</strong>
         </p>
+        {grades && (
+          <p className="exam-moodle-note">
+            <strong>Zählt in Moodle:</strong> Dein Ergebnis wird nach der Abgabe automatisch ins Moodle-Bewertungsbuch
+            übertragen.{" "}
+            {grades.policy === "best"
+              ? "Es zählt dein bester Versuch, Üben schadet also nie."
+              : "Es zählt immer dein letzter Versuch."}
+          </p>
+        )}
         <div className="quiz-actions">
-          <button type="button" className="button button-primary" onClick={start}>
-            Prüfung starten
+          <button type="button" className="button button-primary" onClick={start} disabled={starting || grades === undefined}>
+            {starting ? "Wird vorbereitet …" : "Prüfung starten"}
           </button>
         </div>
 
@@ -158,8 +205,12 @@ function ExamRunning({
       durationSec: Math.round((finishedAt - e.startedAt) / 1000),
       timeLimitSec: e.timeLimitSec,
     });
-    setExam({ ...e, finishedAt, timedOut });
+    const done: Exam = { ...e, finishedAt, timedOut, ...(e.ticket ? { moodle: { state: "sending" } } : {}) };
+    setExam(done);
     window.scrollTo({ top: 0 });
+    if (e.ticket) {
+      submitToMoodle(e.ticket, e.answers).then((moodle) => setExam({ ...done, moodle }));
+    }
   }
   const finishRef = useRef(finish);
   useEffect(() => {
@@ -272,6 +323,59 @@ function ExamRunning({
   );
 }
 
+async function submitToMoodle(ticket: string, answers: Answer[]): Promise<MoodleStatus> {
+  try {
+    const res = await fetch("/api/pruefung/abgabe", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ticket, answers }),
+    });
+    const data = (await res.json()) as {
+      status?: "sent" | "kept";
+      percent?: number;
+      previous?: number | null;
+      error?: string;
+    };
+    if (!res.ok || !data.status) return { state: "error", message: data.error ?? `Fehler ${res.status}` };
+    return { state: data.status, percent: data.percent ?? 0, previous: data.previous ?? null };
+  } catch {
+    return { state: "error", message: "Keine Verbindung zu Saarcode." };
+  }
+}
+
+function MoodleNotice({ exam }: { exam: Exam }) {
+  if (exam.ticketError) {
+    return (
+      <p className="exam-moodle-note is-error">
+        Diese Prüfung wird nicht an Moodle übertragen: {exam.ticketError}
+      </p>
+    );
+  }
+  const m = exam.moodle;
+  if (!m) return null;
+  if (m.state === "sending") return <p className="exam-moodle-note">Ergebnis wird an Moodle übertragen …</p>;
+  if (m.state === "error") {
+    return (
+      <p className="exam-moodle-note is-error" role="alert">
+        Übertragung an Moodle fehlgeschlagen: {m.message}
+      </p>
+    );
+  }
+  if (m.state === "kept") {
+    return (
+      <p className="exam-moodle-note">
+        In Moodle bleibt dein besserer Versuch mit <strong>{Math.round((m.previous ?? 0) * 100)} %</strong> stehen.
+      </p>
+    );
+  }
+  return (
+    <p className="exam-moodle-note is-success" role="status">
+      ✓ <strong>{m.percent} %</strong> stehen jetzt im Moodle-Bewertungsbuch
+      {m.previous !== null ? ` (vorher ${Math.round(m.previous * 100)} %)` : ""}.
+    </p>
+  );
+}
+
 function ExamResultView({ exam, courseId, onRestart }: { exam: Exam; courseId: string; onRestart: () => void }) {
   const results = exam.questions.map((q, i) => grade(q, exam.answers[i]));
   const right = results.filter(Boolean).length;
@@ -297,6 +401,7 @@ function ExamResultView({ exam, courseId, onRestart }: { exam: Exam; courseId: s
             {right} von {results.length} Fragen richtig · Zeit {formatTime(duration)} von{" "}
             {formatTime(exam.timeLimitSec)}
           </p>
+          <MoodleNotice exam={exam} />
           <div className="quiz-actions">
             <button type="button" className="button button-primary" onClick={onRestart}>
               Neue Prüfung
