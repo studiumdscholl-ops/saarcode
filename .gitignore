@@ -38,3 +38,6 @@ coverage/
 # Next.js generated
 next-env.d.ts
 *.pem
+
+# H5P-Export (erzeugt mit npm run h5p:export)
+h5p/dist/

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Fremde H5P-Bibliotheken und erzeugte Pakete
+    "h5p/**",
   ]),
 ]);
 
