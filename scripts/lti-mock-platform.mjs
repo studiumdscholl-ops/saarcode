@@ -21,7 +21,8 @@ const SCOPE_RESULT = "https://purl.imsglobal.org/spec/lti-ags/scope/result.reado
 const DL = "https://purl.imsglobal.org/spec/lti-dl/claim/";
 
 const { publicKey, privateKey } = await generateKeyPair("RS256");
-const jwk = { ...(await exportJWK(publicKey)), kid: "mock-1", alg: "RS256", use: "sig" };
+const KID = `mock-${Date.now()}`; // neuer kid pro Lauf, damit die App den neuen Schlüssel nachlädt
+const jwk = { ...(await exportJWK(publicKey)), kid: KID, alg: "RS256", use: "sig" };
 
 // --- Simuliertes Moodle: JWKS, OAuth2-Token, Bewertungsbuch (AGS) ---------------------------
 const LINEITEM = `${ISS}/mod/lti/services.php/7/lineitems/3/lineitem?type_id=1`;
@@ -113,7 +114,7 @@ function idToken(nonce, extra = {}, sub = "42") {
     [`${C}custom`]: { kurs: "web-app-entwicklung" },
     ...extra,
   })
-    .setProtectedHeader({ alg: "RS256", kid: "mock-1" })
+    .setProtectedHeader({ alg: "RS256", kid: KID })
     .setIssuer(ISS).setAudience(CLIENT_ID).setSubject(sub).setIssuedAt().setExpirationTime("5m")
     .sign(privateKey);
 }
@@ -180,7 +181,7 @@ try {
   check(noCookie.status === 400, "Fehlendes state-Cookie wird abgelehnt");
   const d = await login();
   const { privateKey: fremd } = await generateKeyPair("RS256");
-  const forged = await new SignJWT({ nonce: d.loc.searchParams.get("nonce") }).setProtectedHeader({ alg: "RS256", kid: "mock-1" })
+  const forged = await new SignJWT({ nonce: d.loc.searchParams.get("nonce") }).setProtectedHeader({ alg: "RS256", kid: KID })
     .setIssuer(ISS).setAudience(CLIENT_ID).setSubject("1").setIssuedAt().setExpirationTime("5m").sign(fremd);
   const bad = await launch(forged, d.loc.searchParams.get("state"), d.cookies);
   check(bad.status === 400, "Gefälschte Signatur wird abgelehnt");
@@ -259,6 +260,51 @@ try {
   const s6 = await (await startExam(scoreOnly.cookie)).json();
   const r6 = await (await post("/api/pruefung/abgabe", scoreOnly.cookie, { ticket: s6.ticket, answers: s6.keys.map(() => []) })).json();
   check(r6.status === "sent" && gradebook.get("45")?.scoreGiven === 0, "Ohne Leserecht wird die Note direkt geschrieben");
+
+  // --- Deep Linking ----------------------------------------------------------------------
+  console.log("\nDeep Linking");
+  const teacherRole = ["http://purl.imsglobal.org/vocab/lis/v2/membership#Instructor"];
+  const dlClaims = (settings = {}) => ({
+    [`${C}message_type`]: "LtiDeepLinkingRequest",
+    [`${C}roles`]: teacherRole,
+    [`${DL}deep_link_settings`]: {
+      deep_link_return_url: `${ISS}/mod/lti/contentitem_return.php?course=7&id=1`,
+      accept_types: ["ltiResourceLink"],
+      accept_presentation_document_targets: ["iframe", "window"],
+      accept_multiple: true,
+      data: "moodle-daten-123",
+      ...settings,
+    },
+  });
+  const dl = await launchAs(dlClaims(), "7");
+  const page = await dl.res.text();
+  check(dl.res.status === 200 && page.includes("Prüfungsvorbereitung") && page.includes("Kapitel 15"), "Auswahlseite listet Kurs, Prüfung und alle Kapitel");
+  const pending = page.match(/name="pending" value="([^"]+)"/)?.[1];
+  const choose = (items, action = "add") => {
+    const body = new URLSearchParams({ pending, action });
+    items.forEach((i) => body.append("item", i));
+    return fetch(`${APP}/api/lti/deeplink`, { method: "POST", body });
+  };
+  const back = await (await choose(["web-app-entwicklung:pruefung", "web-app-entwicklung:02-html-grundlagen"])).text();
+  const jwtBack = back.match(/name="JWT" value="([^"]+)"/)?.[1];
+  check(back.includes(`action="${ISS}/mod/lti/contentitem_return.php?course=7&#38;id=1"`), "Antwort geht per Formular an Moodles Rücksprungadresse");
+  const { payload: resp } = await jwtVerify(jwtBack ?? "", toolKeys, { issuer: CLIENT_ID, audience: ISS });
+  const items = resp[`${DL}content_items`];
+  check(resp[`${C}message_type`] === "LtiDeepLinkingResponse" && resp[`${DL}data`] === "moodle-daten-123" && resp[`${C}deployment_id`] === "1", "Antwort-JWT von Saarcode signiert, data und deployment_id zurückgegeben");
+  check(items?.length === 2 && items[0].custom?.pfad === "/kurse/web-app-entwicklung/pruefung" && items[0].lineItem?.scoreMaximum === 100, "Prüfung als Aktivität mit Bewertungsspalte (100 Punkte)");
+  check(items[1].custom?.pfad === "/kurse/web-app-entwicklung/02-html-grundlagen" && !items[1].lineItem, "Kapitel als Aktivität ohne Note");
+  const cancel = await (await choose([], "cancel")).text();
+  const { payload: cancelResp } = await jwtVerify(cancel.match(/name="JWT" value="([^"]+)"/)?.[1] ?? "", toolKeys, { issuer: CLIENT_ID, audience: ISS });
+  check(Array.isArray(cancelResp[`${DL}content_items`]) && cancelResp[`${DL}content_items`].length === 0, "Abbrechen schickt leere Auswahl zurück");
+  const single = await launchAs(dlClaims({ accept_multiple: false }), "7");
+  const singlePage = await single.res.text();
+  check(singlePage.includes('type="radio"') && !singlePage.includes('type="checkbox"'), "Nur eine Auswahl, wenn Moodle nur eine annimmt");
+  const student = await launchAs({ ...dlClaims(), [`${C}roles`]: ["http://purl.imsglobal.org/vocab/lis/v2/membership#Learner"] }, "42");
+  check(student.res.status === 403, "Studierende dürfen keine Inhalte einbinden");
+  const evilReturn = await launchAs(dlClaims({ deep_link_return_url: "https://evil.example/steal" }), "7");
+  check(evilReturn.res.status === 400, "Fremde Rücksprungadresse wird abgelehnt");
+  const fakePending = await fetch(`${APP}/api/lti/deeplink`, { method: "POST", body: new URLSearchParams({ pending: "x.y.z", action: "add", item: "web-app-entwicklung:kurs" }) });
+  check(fakePending.status === 400, "Gefälschte Auswahl wird abgelehnt");
 } finally {
   server.close();
 }
