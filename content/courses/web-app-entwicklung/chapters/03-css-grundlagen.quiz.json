@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "regel-teile",
+      "objective": 1,
       "type": "gap",
       "question": "Benenne die Teile dieser CSS-Regel: `h1 { color: #333333; }`",
       "text": "`h1` ist der {{Selektor}}, `color: #333333;` ist eine {{Deklaration}} aus Eigenschaft und Wert.",
@@ -10,6 +11,7 @@
     },
     {
       "id": "klassen-selektor",
+      "objective": 2,
       "type": "single",
       "question": "Welcher Selektor trifft alle Elemente mit `class=\"hinweis\"`?",
       "options": [
@@ -31,6 +33,7 @@
     },
     {
       "id": "nav-a",
+      "objective": 2,
       "type": "code",
       "question": "Welche Elemente trifft diese Regel?",
       "code": "nav a {\n  text-decoration: none;\n}",
@@ -54,6 +57,7 @@
     },
     {
       "id": "box-modell",
+      "objective": 3,
       "type": "single",
       "question": "Welche Reihenfolge hat das Box-Modell von **innen nach außen**?",
       "options": [
@@ -75,6 +79,7 @@
     },
     {
       "id": "padding-margin",
+      "objective": 3,
       "type": "gap",
       "question": "Ergänze die passenden Eigenschaften.",
       "text": "Den Innenabstand zwischen Inhalt und Rahmen setzt du mit {{padding}}, den Außenabstand zu anderen Elementen mit {{margin}}.",
@@ -82,6 +87,7 @@
     },
     {
       "id": "box-sizing",
+      "objective": 3,
       "type": "single",
       "question": "Was bewirkt `* { box-sizing: border-box; }`?",
       "options": [
@@ -103,6 +109,7 @@
     },
     {
       "id": "flexbox",
+      "objective": 4,
       "type": "code",
       "question": "Was passiert mit den Karten in `.karten`, wenn der Bildschirm schmal wird?",
       "code": ".karten {\n  display: flex;\n  gap: 1rem;\n  flex-wrap: wrap;\n}\n.karte {\n  flex: 1 1 250px;\n}",
@@ -126,6 +133,7 @@
     },
     {
       "id": "variablen",
+      "objective": 4,
       "type": "multiple",
       "question": "Was stimmt über CSS-Variablen wie `--farbe-akzent`? Wähle alle passenden aus.",
       "options": [
@@ -149,6 +157,7 @@
     },
     {
       "id": "einbinden",
+      "objective": 1,
       "type": "single",
       "question": "Wie bindest du eine externe CSS-Datei in HTML ein?",
       "options": [
@@ -170,6 +179,7 @@
     },
     {
       "id": "spezifitaet-id",
+      "objective": 2,
       "type": "single",
       "question": "Ein Element hat `id=\"intro\"` und `class=\"hinweis\"`. `#intro { color: green }` und `.hinweis { color: orange }` stehen im CSS. Welche Farbe gewinnt?",
       "options": [
@@ -191,6 +201,7 @@
     },
     {
       "id": "rem",
+      "objective": 3,
       "type": "single",
       "question": "Warum ist `rem` eine gute Einheit für Schriftgrößen?",
       "options": [
@@ -212,6 +223,7 @@
     },
     {
       "id": "hover",
+      "objective": 2,
       "type": "single",
       "question": "Welcher Selektor trifft einen Link, über dem gerade die Maus ist?",
       "options": [
@@ -233,6 +245,7 @@
     },
     {
       "id": "inline-block",
+      "objective": 3,
       "type": "single",
       "question": "Was gilt für Inline-Elemente wie `<span>` oder `<a>`?",
       "options": [
@@ -254,6 +267,7 @@
     },
     {
       "id": "vererbung",
+      "objective": 2,
       "type": "gap",
       "question": "Ergänze den Satz zur Vererbung in CSS.",
       "text": "Eigenschaften wie `color` werden an Kinder {{vererbt|weitergegeben}}, `padding` dagegen nicht.",

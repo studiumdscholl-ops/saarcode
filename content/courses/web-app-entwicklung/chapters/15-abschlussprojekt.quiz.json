@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "user-story",
+      "objective": 1,
       "type": "single",
       "question": "Welche Formulierung ist eine User Story?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "leitner-prinzip",
+      "objective": 2,
       "type": "single",
       "question": "Was passiert im Leitner-System mit einer Karte, die man nicht wusste?",
       "options": [
@@ -45,6 +47,7 @@
     },
     {
       "id": "spacing",
+      "objective": 2,
       "type": "single",
       "question": "Auf welchem Effekt beruht das Leitner-System?",
       "options": [
@@ -66,6 +69,7 @@
     },
     {
       "id": "reine-funktion",
+      "objective": 3,
       "type": "single",
       "question": "Was ist eine reine Funktion?",
       "options": [
@@ -87,6 +91,7 @@
     },
     {
       "id": "leitner-code",
+      "objective": 2,
       "type": "code",
       "question": "Welche Box hat die Karte danach?",
       "code": "const box = gewusst ? Math.min(karte.box + 1, 5) : 1;\n// karte.box ist 5, gewusst ist true",
@@ -110,6 +115,7 @@
     },
     {
       "id": "testen",
+      "objective": 3,
       "type": "multiple",
       "question": "Was gehört zum systematischen Testen einer App? Wähle alle passenden aus.",
       "options": [
@@ -133,6 +139,7 @@
     },
     {
       "id": "ki-projekt",
+      "objective": 4,
       "type": "single",
       "question": "Wie setzt du KI im Abschlussprojekt am besten ein?",
       "options": [
@@ -154,6 +161,7 @@
     },
     {
       "id": "praesentation",
+      "objective": 4,
       "type": "single",
       "question": "Was gehört an den Anfang einer guten Projektpräsentation?",
       "options": [

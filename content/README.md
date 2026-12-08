@@ -42,6 +42,7 @@ In Fragen, Antworten und Erklärungen darf `Code` in Backticks und **fett** steh
   "questions": [
     {
       "id": "dns",
+      "objective": 2,
       "type": "single",
       "question": "Welche Aufgabe hat das DNS?",
       "options": [
@@ -64,6 +65,11 @@ In Fragen, Antworten und Erklärungen darf `Code` in Backticks und **fett** steh
 Regeln:
 - Die `id` ist innerhalb der Datei eindeutig und wird **nicht mehr geändert**, sobald
   jemand geübt hat (der Lernstand hängt an der ID). Neue Frage = neue ID.
+- `objective` ist die **Nummer des Lernziels** aus dem Kapitelkopf (`objectives`, gezählt ab 1),
+  das die Frage prüft. Daraus berechnet „Mein Lernstand“, wie sicher jemand ein Lernziel beherrscht.
+  Beim Review bitte mitprüfen: Passt die Frage wirklich zu diesem Lernziel? Wer die Reihenfolge der
+  Lernziele ändert, muss die Nummern in Quiz und Übungen mit anpassen (der Build meldet Nummern,
+  die es nicht gibt).
 - Antwortoptionen werden beim Üben gemischt, die Reihenfolge in der Datei ist egal.
 - Fehler im Format (z. B. keine richtige Antwort) brechen den Build mit einer Meldung ab,
   die Datei und Frage nennt.
@@ -99,6 +105,7 @@ Aufgabe mit Startcode, Hinweisen, Lösung und automatischer Prüfung.
 ```uebung
 ---
 id: klickzaehler                 # Pflicht, eindeutig im Kapitel, nicht mehr ändern
+lernziel: 3                      # Nummer des Lernziels aus dem Kapitelkopf, das die Übung prüft
 title: Klickzähler
 height: 160
 aufgabe: |

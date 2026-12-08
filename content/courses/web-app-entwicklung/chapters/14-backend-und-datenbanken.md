@@ -103,6 +103,7 @@ Hier gibt es keinen echten Server, aber das Prinzip lässt sich simulieren: Eine
 ```uebung
 ---
 id: mini-api
+lernziel: 2
 title: REST-Endpunkt für Lernkarten
 height: 100
 aufgabe: |

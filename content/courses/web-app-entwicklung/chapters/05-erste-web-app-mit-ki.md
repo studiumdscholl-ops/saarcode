@@ -183,6 +183,7 @@ Ein Kommilitone hat die KI um einen Zähler gebeten. Leider zeigt die App Unsinn
 ```uebung
 ---
 id: ki-code-reparieren
+lernziel: 3
 title: Den Fehler im KI-Code finden
 height: 170
 aufgabe: |

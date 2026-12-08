@@ -182,6 +182,7 @@ Das ist kein Fehler in deinem Code, sondern eine Entscheidung des Servers. Lösu
 ```uebung
 ---
 id: karten-laden
+lernziel: 4
 title: Karten mit fetch laden
 height: 220
 aufgabe: |

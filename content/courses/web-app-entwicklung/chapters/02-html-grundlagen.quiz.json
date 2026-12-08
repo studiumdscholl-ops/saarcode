@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "head-body",
+      "objective": 1,
       "type": "gap",
       "question": "Ergänze den Satz zum Grundgerüst einer HTML-Seite.",
       "text": "Informationen über die Seite wie Titel und Zeichensatz stehen im {{head|<head>}}, alles Sichtbare steht im {{body|<body>}}.",
@@ -10,6 +11,7 @@
     },
     {
       "id": "absatz-tag",
+      "objective": 2,
       "type": "gap",
       "question": "Mit welchem Tag schließt du einen Absatz?",
       "text": "Ein Absatz beginnt mit `<p>` und endet mit {{</p>}}.",
@@ -17,6 +19,7 @@
     },
     {
       "id": "attribut",
+      "objective": 1,
       "type": "code",
       "question": "Was ist in diesem Element `href`?",
       "code": "<a href=\"https://www.htwsaar.de\">Zur htw saar</a>",
@@ -40,6 +43,7 @@
     },
     {
       "id": "alt",
+      "objective": 2,
       "type": "single",
       "question": "Wozu dient das Attribut `alt` bei `<img>`?",
       "options": [
@@ -61,6 +65,7 @@
     },
     {
       "id": "listen",
+      "objective": 2,
       "type": "single",
       "question": "Mit welchen Elementen baust du eine **nummerierte** Liste?",
       "options": [
@@ -82,6 +87,7 @@
     },
     {
       "id": "wichtigste-ueberschrift",
+      "objective": 2,
       "type": "single",
       "question": "Welche Überschrift ist die wichtigste?",
       "options": [
@@ -103,6 +109,7 @@
     },
     {
       "id": "semantisch",
+      "objective": 3,
       "type": "multiple",
       "question": "Welche Elemente sind **semantische** Elemente, die ihre Bedeutung ausdrücken? Wähle alle passenden aus.",
       "options": [
@@ -129,6 +136,7 @@
     },
     {
       "id": "warum-semantisch",
+      "objective": 3,
       "type": "multiple",
       "question": "Wem hilft semantisches HTML? Wähle alle passenden aus.",
       "options": [
@@ -152,6 +160,7 @@
     },
     {
       "id": "fehler-finden",
+      "objective": 4,
       "type": "code",
       "question": "Wo liegt der Fehler in diesem Ausschnitt?",
       "code": "<ul>\n  <li>HTML</li>\n  <li>CSS\n  <li>JavaScript</li>\n</ul>",
@@ -175,6 +184,7 @@
     },
     {
       "id": "leeres-element",
+      "objective": 1,
       "type": "single",
       "question": "Welches Element ist ein leeres Element ohne schließendes Tag?",
       "options": [
@@ -196,6 +206,7 @@
     },
     {
       "id": "verschachtelung",
+      "objective": 4,
       "type": "code",
       "question": "Was ist an diesem HTML falsch?",
       "code": "<p>Das ist <strong>sehr</p> wichtig.</strong>",
@@ -219,6 +230,7 @@
     },
     {
       "id": "ol-ul",
+      "objective": 2,
       "type": "single",
       "question": "Du schreibst eine Schritt-für-Schritt-Anleitung. Welche Liste passt?",
       "options": [
@@ -240,6 +252,7 @@
     },
     {
       "id": "tabelle-layout",
+      "objective": 3,
       "type": "single",
       "question": "Wofür sind HTML-Tabellen gedacht?",
       "options": [
@@ -261,6 +274,7 @@
     },
     {
       "id": "anker-link",
+      "objective": 2,
       "type": "gap",
       "question": "Ergänze den Link, der zu dem Element mit `id=\"kontakt\"` auf derselben Seite springt.",
       "text": "<a href=\"{{#kontakt}}\">Zum Kontakt</a>",
@@ -268,6 +282,7 @@
     },
     {
       "id": "div-button",
+      "objective": 3,
       "type": "single",
       "question": "Warum sollte man für eine klickbare Aktion `<button>` statt `<div>` verwenden?",
       "options": [

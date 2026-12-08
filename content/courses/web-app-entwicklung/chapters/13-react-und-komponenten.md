@@ -225,6 +225,7 @@ Und: Wer die Grundlagen aus den Kapiteln 2 bis 11 verstanden hat, lernt jedes Fr
 ```uebung
 ---
 id: komponente-fortschritt
+lernziel: 3
 title: Komponente für den Fortschrittsbalken
 height: 200
 aufgabe: |

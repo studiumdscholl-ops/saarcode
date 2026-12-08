@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "createelement",
+      "objective": 1,
       "type": "single",
       "question": "Wann erscheint ein mit `document.createElement(\"li\")` erzeugtes Element auf der Seite?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "xss",
+      "objective": 4,
       "type": "single",
       "question": "Warum ist `element.innerHTML = eingabe` mit Nutzereingaben gefährlich?",
       "options": [
@@ -45,6 +47,7 @@
     },
     {
       "id": "render-muster",
+      "objective": 2,
       "type": "multiple",
       "question": "Was gehört zum Muster „Zustand → render()“? Wähle alle passenden aus.",
       "options": [
@@ -68,6 +71,7 @@
     },
     {
       "id": "bubbling",
+      "objective": 3,
       "type": "single",
       "question": "Was bedeutet „Event-Bubbling“?",
       "options": [
@@ -89,6 +93,7 @@
     },
     {
       "id": "closest",
+      "objective": 3,
       "type": "code",
       "question": "Ein Nutzer klickt auf das `<span>` im Button. Was ist `el`?",
       "code": "liste.addEventListener(\"click\", (event) => {\n  const el = event.target.closest(\"button\");\n});\n// HTML: <li><button><span>×</span></button></li>",
@@ -112,6 +117,7 @@
     },
     {
       "id": "dataset",
+      "objective": 3,
       "type": "gap",
       "question": "Ergänze, wie du das Attribut `data-id=\"7\"` in JavaScript liest.",
       "text": "element.{{dataset}}.id",
@@ -119,6 +125,7 @@
     },
     {
       "id": "replacechildren",
+      "objective": 1,
       "type": "single",
       "question": "Was macht `liste.replaceChildren()` ohne Argumente?",
       "options": [
@@ -140,6 +147,7 @@
     },
     {
       "id": "dataset-typ",
+      "objective": 3,
       "type": "single",
       "question": "Welchen Typ hat `li.dataset.id`, wenn im HTML `data-id=\"7\"` steht?",
       "options": [

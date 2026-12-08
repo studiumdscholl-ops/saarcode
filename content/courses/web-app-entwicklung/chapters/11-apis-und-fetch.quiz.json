@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "async-reihenfolge",
+      "objective": 1,
       "type": "code",
       "question": "In welcher Reihenfolge erscheinen die Ausgaben?",
       "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
@@ -26,6 +27,7 @@
     },
     {
       "id": "promise-zustaende",
+      "objective": 2,
       "type": "multiple",
       "question": "Welche Zustände kann ein Promise haben? Wähle alle passenden aus.",
       "options": [
@@ -49,6 +51,7 @@
     },
     {
       "id": "await-async",
+      "objective": 2,
       "type": "single",
       "question": "Wo darf `await` stehen?",
       "options": [
@@ -70,6 +73,7 @@
     },
     {
       "id": "api-begriff",
+      "objective": 3,
       "type": "single",
       "question": "Was ist eine Web-API?",
       "options": [
@@ -91,6 +95,7 @@
     },
     {
       "id": "fetch-ablauf",
+      "objective": 3,
       "type": "gap",
       "question": "Ergänze den typischen fetch-Ablauf.",
       "text": "const antwort = {{await}} fetch(url); if (!antwort.{{ok}}) throw new Error(\"Fehler\"); const daten = await antwort.{{json}}();",
@@ -98,6 +103,7 @@
     },
     {
       "id": "antwort-json",
+      "objective": 3,
       "type": "single",
       "question": "Was macht `await antwort.json()`?",
       "options": [
@@ -119,6 +125,7 @@
     },
     {
       "id": "drei-zustaende",
+      "objective": 4,
       "type": "multiple",
       "question": "Welche Zustände sollte eine App beim Laden von Daten zeigen? Wähle alle passenden aus.",
       "options": [
@@ -142,6 +149,7 @@
     },
     {
       "id": "post-body",
+      "objective": 3,
       "type": "code",
       "question": "Was fehlt, damit der Server die Daten als JSON versteht?",
       "code": "fetch(\"/api/karten\", {\n  method: \"POST\",\n  body: { frage: \"Was ist fetch?\" },\n});",
@@ -165,6 +173,7 @@
     },
     {
       "id": "cors",
+      "objective": 4,
       "type": "single",
       "question": "In der Konsole steht ein CORS-Fehler. Was bedeutet das?",
       "options": [
@@ -186,6 +195,7 @@
     },
     {
       "id": "api-schluessel-frontend",
+      "objective": 3,
       "type": "single",
       "question": "Eine API braucht einen geheimen Schlüssel. Wie bindest du sie richtig ein?",
       "options": [

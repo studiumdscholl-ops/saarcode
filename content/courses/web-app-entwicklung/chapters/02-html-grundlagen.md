@@ -236,6 +236,7 @@ Ein guter Helfer ist der **Validator** des W3C (validator.w3.org). Er prüft dei
 ```uebung
 ---
 id: lerngruppe
+lernziel: 2
 title: Steckbrief der Lerngruppe
 height: 320
 aufgabe: |

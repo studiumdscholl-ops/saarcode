@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "commit",
+      "objective": 1,
       "type": "single",
       "question": "Was ist ein Commit?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "git-befehle",
+      "objective": 1,
       "type": "gap",
       "question": "Ergänze die Befehle für den Alltag mit Git.",
       "text": "git {{add}} app.js, dann git {{commit}} -m \"Nachricht\", dann git {{push}}.",
@@ -31,6 +33,7 @@
     },
     {
       "id": "gute-commit-nachricht",
+      "objective": 1,
       "type": "single",
       "question": "Welche Commit-Nachricht ist am besten?",
       "options": [
@@ -52,6 +55,7 @@
     },
     {
       "id": "gitignore",
+      "objective": 4,
       "type": "multiple",
       "question": "Was gehört typischerweise in die `.gitignore`? Wähle alle passenden aus.",
       "options": [
@@ -74,6 +78,7 @@
     },
     {
       "id": "branch",
+      "objective": 2,
       "type": "single",
       "question": "Wozu dient ein Branch?",
       "options": [
@@ -95,6 +100,7 @@
     },
     {
       "id": "pull-request",
+      "objective": 2,
       "type": "single",
       "question": "Was passiert in einem Pull Request?",
       "options": [
@@ -116,6 +122,7 @@
     },
     {
       "id": "merge-konflikt",
+      "objective": 2,
       "type": "single",
       "question": "Wann entsteht ein Merge-Konflikt?",
       "options": [
@@ -137,6 +144,7 @@
     },
     {
       "id": "statisches-hosting",
+      "objective": 3,
       "type": "single",
       "question": "Welche Art Hosting reicht für eine App aus reinem HTML, CSS und JavaScript mit `localStorage`?",
       "options": [
@@ -158,6 +166,7 @@
     },
     {
       "id": "continuous-deployment",
+      "objective": 3,
       "type": "single",
       "question": "Was bedeutet Continuous Deployment?",
       "options": [
@@ -179,6 +188,7 @@
     },
     {
       "id": "env-example",
+      "objective": 4,
       "type": "single",
       "question": "Was steht in einer `.env.example`?",
       "options": [

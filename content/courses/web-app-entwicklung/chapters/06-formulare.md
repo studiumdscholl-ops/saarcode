@@ -226,6 +226,7 @@ Für Fehlermeldungen, die per JavaScript erscheinen, hilft `aria-live`: Screenre
 ```uebung
 ---
 id: anmeldeformular
+lernziel: 4
 title: Barrierefreies Anmeldeformular
 height: 300
 aufgabe: |

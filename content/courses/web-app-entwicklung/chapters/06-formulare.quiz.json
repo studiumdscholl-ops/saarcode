@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "label-zweck",
+      "objective": 4,
       "type": "single",
       "question": "Warum braucht jedes Eingabefeld ein `<label>`?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "label-for",
+      "objective": 1,
       "type": "gap",
       "question": "Ergänze, damit Label und Feld verbunden sind.",
       "text": "<label {{for}}=\"email\">E-Mail</label> <input {{id}}=\"email\" type=\"email\">",
@@ -31,6 +33,7 @@
     },
     {
       "id": "placeholder",
+      "objective": 4,
       "type": "single",
       "question": "Ist ein `placeholder` ein Ersatz für ein Label?",
       "options": [
@@ -52,6 +55,7 @@
     },
     {
       "id": "name-attribut",
+      "objective": 3,
       "type": "single",
       "question": "Wozu dient das Attribut `name` an einem Formularfeld?",
       "options": [
@@ -73,6 +77,7 @@
     },
     {
       "id": "eingabetypen",
+      "objective": 2,
       "type": "multiple",
       "question": "Was bewirkt `type=\"email\"`? Wähle alle passenden aus.",
       "options": [
@@ -95,6 +100,7 @@
     },
     {
       "id": "prevent-default",
+      "objective": 3,
       "type": "code",
       "question": "Was passiert beim Abschicken dieses Formulars?",
       "code": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  console.log(new FormData(form).get(\"frage\"));\n});",
@@ -118,6 +124,7 @@
     },
     {
       "id": "submit-statt-click",
+      "objective": 3,
       "type": "single",
       "question": "Warum reagiert man besser auf `submit` am Formular als auf `click` am Button?",
       "options": [
@@ -139,6 +146,7 @@
     },
     {
       "id": "radio-gruppe",
+      "objective": 1,
       "type": "single",
       "question": "Wie bilden mehrere Radio-Buttons eine Gruppe, aus der nur einer gewählt werden kann?",
       "options": [
@@ -160,6 +168,7 @@
     },
     {
       "id": "barrierefrei",
+      "objective": 4,
       "type": "multiple",
       "question": "Was gehört zu einem barrierefreien Formular? Wähle alle passenden aus.",
       "options": [
@@ -183,6 +192,7 @@
     },
     {
       "id": "aria-live",
+      "objective": 4,
       "type": "single",
       "question": "Wofür ist `aria-live=\"polite\"` an einem Element gut?",
       "options": [

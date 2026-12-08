@@ -3,6 +3,7 @@
   "questions": [
     {
       "id": "reihenfolge",
+      "objective": 1,
       "type": "single",
       "question": "Womit beginnst du, wenn du eine Web-App mit KI bauen willst?",
       "options": [
@@ -24,6 +25,7 @@
     },
     {
       "id": "prompt-teile",
+      "objective": 2,
       "type": "gap",
       "question": "Ergänze die vier Bestandteile eines guten Prompts.",
       "text": "Ein guter Prompt nennt die {{Rolle}} (wer antwortet), das {{Ziel}} (was entstehen soll), den {{Rahmen}} (welche Technik erlaubt ist) und das {{Format}} (wie die Antwort aussehen soll).",
@@ -31,6 +33,7 @@
     },
     {
       "id": "prompt-rahmen",
+      "objective": 2,
       "type": "code",
       "question": "Welcher Teil dieses Prompts legt den **Rahmen** fest?",
       "code": "Du bist ein erfahrener Webentwickler und erklärst Anfängern.\nBaue eine Lernkarten-App mit reinem HTML, CSS und JavaScript (ohne Frameworks).\nKommentiere den Code auf Deutsch.",
@@ -54,6 +57,7 @@
     },
     {
       "id": "web-app-bausteine",
+      "objective": 1,
       "type": "multiple",
       "question": "Welche Bausteine einer Web-App stecken schon in der Lernkarten-App? Wähle alle passenden aus.",
       "options": [
@@ -81,6 +85,7 @@
     },
     {
       "id": "fallen",
+      "objective": 3,
       "type": "multiple",
       "question": "Welche typischen Fallen gibt es bei KI-generiertem Code? Wähle alle passenden aus.",
       "options": [
@@ -104,6 +109,7 @@
     },
     {
       "id": "api-key",
+      "objective": 3,
       "type": "single",
       "question": "Wo gehört ein API-Schlüssel hin?",
       "options": [
@@ -125,6 +131,7 @@
     },
     {
       "id": "fehlersuche",
+      "objective": 3,
       "type": "single",
       "question": "Deine App funktioniert nicht und du weißt nicht, warum. Was ist der beste erste Schritt?",
       "options": [
@@ -146,6 +153,7 @@
     },
     {
       "id": "ki-oder-selbst",
+      "objective": 2,
       "type": "single",
       "question": "Selbst programmieren oder KI nutzen?",
       "options": [
@@ -167,6 +175,7 @@
     },
     {
       "id": "iterativ",
+      "objective": 2,
       "type": "single",
       "question": "Warum ist es besser, eine App mit KI in kleinen Schritten zu bauen?",
       "options": [
@@ -188,6 +197,7 @@
     },
     {
       "id": "pruefbar",
+      "objective": 1,
       "type": "single",
       "question": "Welche Anforderung ist am besten prüfbar?",
       "options": [
@@ -209,6 +219,7 @@
     },
     {
       "id": "ki-grenzen",
+      "objective": 3,
       "type": "multiple",
       "question": "Was gilt für KI-Assistenten beim Programmieren? Wähle alle passenden aus.",
       "options": [
@@ -232,6 +243,7 @@
     },
     {
       "id": "modulo-ki",
+      "objective": 3,
       "type": "code",
       "question": "Es gibt 4 Karten, `index` ist `3`. Welchen Wert hat `index` danach?",
       "code": "index = (index + 1) % karten.length;",

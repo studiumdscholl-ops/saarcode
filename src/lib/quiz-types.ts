@@ -18,6 +18,8 @@ interface QuestionBase {
   key: string;
   chapterId: string;
   chapterTitle: string;
+  /** Learning objective of the chapter this question checks (1-based, see chapter frontmatter). */
+  objective?: number;
   question: string;
   explanation: string;
 }

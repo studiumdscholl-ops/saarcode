@@ -275,6 +275,7 @@ Lädst du die Vorschau neu („Neu ausführen“), sind deine Karten weg: Der Zu
 ```uebung
 ---
 id: render-liste
+lernziel: 2
 title: Liste aus Daten rendern
 height: 230
 aufgabe: |

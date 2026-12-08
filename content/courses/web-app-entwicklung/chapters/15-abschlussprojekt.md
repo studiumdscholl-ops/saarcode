@@ -99,6 +99,7 @@ Diese Logik ist das Herz der App. Darum schreibst du sie als **reine Funktionen*
 ```uebung
 ---
 id: leitner-logik
+lernziel: 2
 title: Die Leitner-Logik programmieren
 height: 90
 aufgabe: |

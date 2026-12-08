@@ -242,6 +242,7 @@ Schreib zuerst das CSS für das **Handy** und ergänze mit `min-width` schrittwe
 ```uebung
 ---
 id: responsive-karten
+lernziel: 4
 title: Karten nebeneinander, auf dem Handy untereinander
 height: 260
 aufgabe: |

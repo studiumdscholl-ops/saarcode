@@ -23,6 +23,7 @@ export interface RawQuestion {
   text?: unknown;
   code?: unknown;
   language?: unknown;
+  objective?: unknown;
 }
 
 export interface ChapterQuiz {
@@ -93,10 +94,13 @@ function highlight(code: string, language: string) {
 export function parseQuestion(file: string, chapterId: string, chapterTitle: string, q: RawQuestion): Question {
   if (typeof q.id !== "string" || !q.id.trim()) fail(file, undefined, 'eine Frage hat keine "id".');
   if (typeof q.question !== "string" || !q.question.trim()) fail(file, q.id, 'Feld "question" fehlt.');
+  if (q.objective !== undefined && !(Number.isInteger(q.objective) && (q.objective as number) >= 1))
+    fail(file, q.id, '"objective" muss die Nummer eines Lernziels sein (1, 2, 3 …).');
   const base = {
     key: `${chapterId}/${q.id}`,
     chapterId,
     chapterTitle,
+    ...(q.objective !== undefined ? { objective: q.objective as number } : {}),
     question: q.question,
     explanation: typeof q.explanation === "string" ? q.explanation : "",
   };
@@ -135,6 +139,8 @@ export function getChapterQuiz(courseId: string, chapterId: string): ChapterQuiz
   const questions = raw.questions.map((q: RawQuestion) => parseQuestion(rel, chapterId, chapter.title, q));
   const seen = new Set<string>();
   for (const q of questions) {
+    if (q.objective !== undefined && q.objective > chapter.objectives.length)
+      fail(rel, q.key.split("/")[1], `Lernziel ${q.objective} gibt es nicht (Kapitel hat ${chapter.objectives.length}).`);
     if (seen.has(q.key)) fail(rel, q.key.split("/")[1], "die ID kommt doppelt vor.");
     seen.add(q.key);
   }
